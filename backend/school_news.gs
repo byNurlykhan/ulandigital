@@ -132,12 +132,193 @@ function migrate() {
   Logger.log('Көшірілді. Өшірілген сынақ жолдары: ' + removed);
 }
 
+// ======================= «Жүректен жүрекке» – атсыз хаттар =======================
+// Хат авторы мен алушысы аты-жөнсіз, тек сипаттамамен жазылады. Оқырманға автор көрінбейді,
+// бірақ хатты тек тіркелген оқушы жібереді: қауіпті хат келсе, редакция баланы таба алады.
+// Әр хат редакция тексергеннен кейін ғана шығады. Редакция мәтінді өңдей алады (түпнұсқасы сақталады).
+const LETTERS = 'Хаттар';
+const LT_KINDS = ['love', 'sorry', 'thanks', 'regret'];
+const LT_MIN = 30, LT_MAX = 600, LT_PER_DAY = 3, LT_PENDING = 3, LT_HIDE_REPORTS = 5;
+const LETTER_COLS = [
+  ['id', 'ID'], ['created', 'Жіберілді'], ['kind', 'Түрі'], ['fromDesc', 'Кімнен (сипаттама)'], ['toDesc', 'Кімге (сипаттама)'],
+  ['text', 'Мәтіні'], ['status', 'ЖАРИЯЛАУ (тізімнен таңдаңыз)'], ['flags', 'Белгілер (жүйе тапқан)'], ['pick', 'Ай хаты (мыс. 2026-12)'],
+  ['reports', 'Шағым саны'], ['moderator', 'Тексерген'], ['moderatedAt', 'Тексерілген уақыты'],
+  ['login', 'Автордың логині'], ['name', 'Автордың аты-жөні'], ['school', 'Мектебі'], ['grade', 'Сыныбы'],
+  ['origText', 'Түпнұсқа мәтін (өңделсе)']
+];
+const LT_CRISIS = /өзімді\s*өлтір|өлгім\s*келеді|өмір\s*сүргім\s*келмейді|өмірдің\s*мәні\s*жоқ|жоқ\s*болғым\s*келеді|асылып|тамырымды\s*кес|суицид|өзіме\s*қол\s*жұмса|не\s*хочу\s*жить|покончить\s*с\s*собой|убить\s*себя|хочу\s*умереть|самоубий|вскрыть\s*вены|порезать\s*вены/i;
+const LT_DANGER = /мені\s*ұрады|ұрып-соғ|зорла|зорлық|қорқытады|бопсала|меня\s*бьют|избива|насили|домога|шантаж/i;
+
+// Хаттан адамды тануға болатын белгілерді іздейміз (редакцияға ескерту ретінде)
+function letterFlags_(fromDesc, toDesc, text) {
+  const all = [fromDesc, toDesc, text].join('\n');
+  const f = [];
+  if (LT_CRISIS.test(all)) f.push('ДАҒДАРЫС: өзіне зиян келтіру белгісі');
+  if (LT_DANGER.test(all)) f.push('ҚАУІП: зорлық-зомбылық белгісі');
+  if (/\d{1,2}\s*[-–]?\s*[«"'“]\s*[А-ЯӘҒҚҢӨҰҮҺІЁA-Z]\s*[»"'”]|\d{1,2}\s*[А-ЯӘҒҚҢӨҰҮҺІЁA-Z](?![а-яәғқңөұүһіёa-z])/.test(all)) f.push('сынып әрпі');
+  if (/№\s*\d+|\d+\s*-?\s*(мектеп|гимназия|лицей)/i.test(all)) f.push('мектеп нөмірі');
+  if (/(\+?7|8)[\s(-]*7\d{2}|@[a-z0-9_.]{3,}|https?:\/\/|www\./i.test(all)) f.push('байланыс / сілтеме');
+  const names = [];
+  String(all).replace(/[^.!?\s«"(—–-][ \t,]+([А-ЯӘҒҚҢӨҰҮҺІЁ][а-яәғқңөұүһіё]{2,})/g, function (m, w) { if (names.indexOf(w) < 0) names.push(w); return m; });
+  if (names.length) f.push('есім болуы мүмкін: ' + names.slice(0, 5).join(', '));
+  return f;
+}
+
+function lettersSheet_() {
+  const ss = ss_();
+  let sh = ss.getSheetByName(LETTERS);
+  if (sh) return sh;
+  sh = ss.insertSheet(LETTERS);
+  sh.getRange(1, 1, 1, LETTER_COLS.length).setValues([LETTER_COLS.map(function (c) { return c[1]; })]);
+  sh.setFrozenRows(1);
+  sh.getRange(1, 1, 1, LETTER_COLS.length).setFontWeight('bold').setBackground('#1C1633').setFontColor('#FFFFFF').setWrap(true);
+  const col = function (key) { return KEYS(LETTER_COLS).indexOf(key) + 1; };
+  sh.setColumnWidth(col('text'), 420);
+  sh.getRange(2, col('text'), sh.getMaxRows() - 1, 1).setWrap(true);
+  sh.getRange(1, col('pick'), sh.getMaxRows(), 1).setNumberFormat('@');   // «2026-12» күнге айналмасын
+  sh.setColumnWidth(col('flags'), 220);
+  sh.getRange(2, col('flags'), sh.getMaxRows() - 1, 1).setWrap(true).setFontColor('#8A4B00');
+  const stRange = sh.getRange(2, col('status'), sh.getMaxRows() - 1, 1);
+  stRange.setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList([ST.pending, ST.approved, ST.rejected], true).setAllowInvalid(false).build());
+  sh.setConditionalFormatRules([[ST.pending, '#FFF1D0', '#8A6A00'], [ST.approved, '#DDF7E7', '#11893F'], [ST.rejected, '#ECE8F5', '#5A5574']]
+    .map(function (r) { return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(r[0]).setBackground(r[1]).setFontColor(r[2]).setRanges([stRange]).build(); }));
+  return sh;
+}
+function letterText_(s) {
+  return String(s == null ? '' : s).replace(/\r\n/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ')
+    .replace(/\n{3,}/g, '\n\n').trim().slice(0, LT_MAX);
+}
+function publicLetter_(r) {
+  const pick = r.pick instanceof Date ? Utilities.formatDate(r.pick, 'Asia/Almaty', 'yyyy-MM') : String(r.pick || '');
+  return { id: r.id, date: r.created, kind: r.kind, fromDesc: r.fromDesc, toDesc: r.toDesc, text: r.text, pick: pick };
+}
+
+function letterSubmit(p) {
+  const u = userByToken_(p.token);
+  if (!u) return { ok: false, error: 'Қайта кіру керек.', relogin: true };
+  if (p.agree !== true) return { ok: false, error: 'Хаттың атсыз жариялануына келісім бер.' };
+  const kind = LT_KINDS.indexOf(p.kind) >= 0 ? p.kind : '';
+  const fromDesc = clean_(p.fromDesc, 60), toDesc = clean_(p.toDesc, 60), text = letterText_(p.text);
+  if (!kind) return { ok: false, error: 'Хаттың түрін таңда.' };
+  if (fromDesc.length < 3) return { ok: false, error: 'Өзің туралы қысқа сипаттама жаз (мыс. «11-сынып оқушысы»).' };
+  if (toDesc.length < 3) return { ok: false, error: 'Хат кімге арналғанын сипатта (мыс. «бір кездегі досыма»).' };
+  if (text.length < LT_MIN) return { ok: false, error: 'Хат кемінде ' + LT_MIN + ' таңба болсын.' };
+  const sh = lettersSheet_();
+  const mine = rows_(sh, LETTER_COLS).filter(function (r) { return r.login === u.login; });
+  if (mine.filter(function (r) { return stCode_(r.status) === 'pending'; }).length >= LT_PENDING)
+    return { ok: false, error: 'Тексерілуді күтіп тұрған хаттарың көп. Редакция қарағанша күте тұр.' };
+  const day = Date.now() - 864e5;
+  if (mine.filter(function (r) { return new Date(r.created).getTime() > day; }).length >= LT_PER_DAY)
+    return { ok: false, error: 'Бір күнде ' + LT_PER_DAY + ' хаттан артық жіберуге болмайды.' };
+  const flags = letterFlags_(fromDesc, toDesc, text);
+  const crisis = flags.some(function (f) { return /^(ДАҒДАРЫС|ҚАУІП)/.test(f); });
+  return withLock_(function () {
+    const id = 'L' + Date.now() + Math.floor(Math.random() * 1000);
+    sh.appendRow(rowOf_(LETTER_COLS, { id: id, created: new Date(), kind: kind, fromDesc: fromDesc, toDesc: toDesc, text: text,
+      status: ST.pending, flags: flags.join('; '), pick: '', reports: 0, moderator: '', moderatedAt: '',
+      login: u.login, name: u.name, school: u.school, grade: u.grade, origText: '' }));
+    return { ok: true, id: id, status: 'pending', crisis: crisis };
+  });
+}
+
+function myLetters_(login) {
+  const sh = ss_().getSheetByName(LETTERS);
+  if (!sh) return [];
+  return rows_(sh, LETTER_COLS).filter(function (r) { return r.login === login; })
+    .sort(function (a, b) { return new Date(b.created) - new Date(a.created); }).slice(0, 20)
+    .map(function (r) { return { id: r.id, date: r.created, toDesc: r.toDesc, text: r.text, status: stCode_(r.status) }; });
+}
+
+function lettersPublic() {
+  const c = CacheService.getScriptCache();
+  const hit = c.get('public_letters');
+  if (hit) return JSON.parse(hit);
+  const sh = ss_().getSheetByName(LETTERS);
+  const letters = !sh ? [] : rows_(sh, LETTER_COLS)
+    .filter(function (r) { return stCode_(r.status) === 'approved'; })
+    .sort(function (a, b) { return new Date(b.created) - new Date(a.created); })
+    .slice(0, 80).map(publicLetter_);
+  const out = { ok: true, letters: letters };
+  c.put('public_letters', JSON.stringify(out), 60);
+  return out;
+}
+
+// Оқырман шағымы: белгілі саннан асса, хат тексеруге қайтады
+function letterReport(p) {
+  rateLimit_('lt_rep_all', 120, 3600);
+  const id = clean_(p.id, 40);
+  if (!id) return { ok: false, error: 'Хат табылмады.' };
+  return withLock_(function () {
+    const sh = lettersSheet_();
+    const r = rows_(sh, LETTER_COLS).filter(function (x) { return x.id === id; })[0];
+    if (!r || stCode_(r.status) !== 'approved') return { ok: true };
+    const n = Number(r.reports || 0) + 1;
+    setCell_(sh, r._row, LETTER_COLS, 'reports', n);
+    if (n >= LT_HIDE_REPORTS) {
+      setCell_(sh, r._row, LETTER_COLS, 'status', ST.pending);
+      setCell_(sh, r._row, LETTER_COLS, 'flags', [r.flags, 'ШАҒЫМ: ' + n + ' рет, қайта тексеруге қайтты'].filter(Boolean).join('; '));
+      CacheService.getScriptCache().remove('public_letters');
+    }
+    return { ok: true };
+  });
+}
+
+// Редакция: тексеретін хаттар + соңғы 4 айдағы жарияланғандар (ай хатын таңдау үшін)
+function modLetters(p) {
+  if (!isModerator_(p.modLogin, p.modPass)) return { ok: false, error: 'Редакция логині қате.' };
+  const since = Date.now() - 124 * 864e5;
+  const all = rows_(lettersSheet_(), LETTER_COLS);
+  const full = function (r) {
+    const o = publicLetter_(r);
+    o.flags = String(r.flags || ''); o.reports = Number(r.reports || 0);
+    o.author = { login: r.login, name: r.name, school: r.school, grade: r.grade };
+    return o;
+  };
+  const pending = all.filter(function (r) { return stCode_(r.status) === 'pending'; })
+    .sort(function (a, b) { return new Date(a.created) - new Date(b.created); }).slice(0, 40).map(full);
+  const approved = all.filter(function (r) { return stCode_(r.status) === 'approved' && new Date(r.created).getTime() > since; })
+    .sort(function (a, b) { return new Date(b.created) - new Date(a.created); }).map(full);
+  return { ok: true, pending: pending, approved: approved };
+}
+
+// Редакция: жариялау / қабылдамау / мәтінді түзету / ай хатына белгілеу
+function modLetterSet(p) {
+  if (!isModerator_(p.modLogin, p.modPass)) return { ok: false, error: 'Редакция логині қате.' };
+  if (p.status && ['approved', 'rejected'].indexOf(p.status) < 0) return { ok: false, error: 'Күй қате.' };
+  if (p.pick != null && p.pick !== '' && !/^\d{4}-\d{2}$/.test(String(p.pick))) return { ok: false, error: 'Ай форматы қате.' };
+  return withLock_(function () {
+    const sh = lettersSheet_();
+    const r = rows_(sh, LETTER_COLS).filter(function (x) { return x.id === p.id; })[0];
+    if (!r) return { ok: false, error: 'Хат табылмады.' };
+    if (p.text != null) {
+      const t = letterText_(p.text);
+      if (t.length < 10) return { ok: false, error: 'Мәтін тым қысқа.' };
+      if (t !== r.text) {
+        if (!r.origText) setCell_(sh, r._row, LETTER_COLS, 'origText', r.text);
+        setCell_(sh, r._row, LETTER_COLS, 'text', t);
+      }
+    }
+    if (p.fromDesc != null && clean_(p.fromDesc, 60).length >= 3) setCell_(sh, r._row, LETTER_COLS, 'fromDesc', clean_(p.fromDesc, 60));
+    if (p.toDesc != null && clean_(p.toDesc, 60).length >= 3) setCell_(sh, r._row, LETTER_COLS, 'toDesc', clean_(p.toDesc, 60));
+    if (p.pick != null) setCell_(sh, r._row, LETTER_COLS, 'pick', String(p.pick));
+    if (p.status) {
+      setCell_(sh, r._row, LETTER_COLS, 'status', ST[p.status]);
+      setCell_(sh, r._row, LETTER_COLS, 'moderator', clean_(p.modLogin, 40));
+      setCell_(sh, r._row, LETTER_COLS, 'moderatedAt', new Date());
+      if (p.status === 'approved') setCell_(sh, r._row, LETTER_COLS, 'reports', 0);
+    }
+    CacheService.getScriptCache().remove('public_letters');
+    return { ok: true };
+  });
+}
+
 // ======================= Кіру нүктелері =======================
 function doGet(e) {
   const p = (e && e.parameter) || {};
   let out;
   try {
-    out = (p.action === 'list') ? listPublic() : { ok: false, error: 'Белгісіз әрекет' };
+    out = (p.action === 'list') ? listPublic() : (p.action === 'letters') ? lettersPublic() : { ok: false, error: 'Белгісіз әрекет' };
   } catch (err) {
     out = { ok: false, error: String(err && err.message || err) };
   }
@@ -149,7 +330,8 @@ function doPost(e) {
   try { p = JSON.parse(e.postData.contents || '{}'); } catch (x) {}
   let out;
   try {
-    const routes = { register, login, me, submit, modList, modSet, modResetPass, list: listPublic };
+    const routes = { register, login, me, submit, modList, modSet, modResetPass, list: listPublic,
+      letterSubmit, letterReport, modLetters, modLetterSet, letters: lettersPublic };
     const fn = routes[p.action];
     out = fn ? fn(p) : { ok: false, error: 'Белгісіз әрекет' };
   } catch (err) {
@@ -267,7 +449,9 @@ function me(p) {
     .sort(function (a, b) { return new Date(b.created) - new Date(a.created); })
     .slice(0, 20)
     .map(function (r) { const c = stCode_(r.status); return { id: r.id, date: r.created, text: r.text, status: c, photo: c === 'approved' ? photoUrl_(r.photoId) : '' }; });
-  return { ok: true, user: publicUser_(u), posts: posts };
+  let letters = [];
+  try { letters = myLetters_(u.login); } catch (x) {}
+  return { ok: true, user: publicUser_(u), posts: posts, letters: letters };
 }
 
 function submit(p) {

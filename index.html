@@ -552,6 +552,69 @@
         .u-sos { display: flex; align-items: center; gap: 10px; background: #FFF0EE; color: #A3281C; border-radius: 18px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; }
         .u-sos a { background: var(--red); color: #fff; padding: 4px 12px; border-radius: 999px; margin-left: auto; font-weight: 900; }
 
+        /* --- Жүректен жүрекке --- */
+        .jh-band { background: linear-gradient(180deg, #FFF1F7 0%, #F3EDFF 100%); }
+        .jh-top { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 26px; }
+        @media (min-width: 900px) { .jh-top { grid-template-columns: 1.25fr 1fr; gap: 20px; } }
+        .jh-cta { padding: 24px; display: flex; flex-direction: column; gap: 14px; background: linear-gradient(140deg, #2D2152 0%, #1C1633 100%); color: #fff; border: 0; }
+        .jh-cta h3 { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.25; }
+        .jh-cta p { color: rgba(255,255,255,.72); font-weight: 600; font-size: 14.5px; line-height: 1.55; }
+        .jh-cta .u-btn { align-self: flex-start; background: #BFFF00; color: #111; box-shadow: 0 12px 24px -12px rgba(191,255,0,.7); }
+        .jh-cta .u-btn:hover { transform: translateY(-2px); }
+        .jh-steps { list-style: none; display: flex; flex-direction: column; gap: 12px; padding: 22px; margin: 0; }
+        .jh-steps li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; font-weight: 600; color: var(--ink2); line-height: 1.5; }
+        .jh-steps b { color: var(--ink); font-weight: 900; }
+        .jh-steps .n { width: 28px; height: 28px; border-radius: 50%; background: #EEE7FF; color: #6D3FE0; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; }
+        .jh-steps .n .ic { width: 15px; height: 15px; margin: 0; }
+        .jh-filters { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin-bottom: 14px; scrollbar-width: none; }
+        .jh-filters::-webkit-scrollbar { display: none; }
+        .jh-f { flex-shrink: 0; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px; font-family: inherit; font-weight: 800; font-size: 14px; color: var(--ink2); cursor: pointer; display: flex; align-items: center; gap: 7px; }
+        .jh-f.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+        .jh-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+        .jh-feed { columns: 1; column-gap: 14px; }
+        @media (min-width: 640px) { .jh-feed { columns: 2; } }
+        @media (min-width: 1050px) { .jh-feed { columns: 3; column-gap: 18px; } }
+        .jh-card { break-inside: avoid; margin-bottom: 14px; background: #fff; border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow); padding: 20px 20px 12px; position: relative; }
+        .jh-card::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--k, #8B5CF6); }
+        .jh-kind { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--k); }
+        .jh-route { margin: 10px 0 12px; display: grid; gap: 3px; font-size: 13px; font-weight: 700; color: var(--ink3); }
+        .jh-route b { color: var(--ink); font-weight: 900; }
+        .jh-text { font-family: 'Nunito', sans-serif; font-size: 16.5px; line-height: 1.62; font-weight: 700; color: #2E2945; white-space: pre-line; overflow-wrap: anywhere; }
+        .jh-text.clamp { display: -webkit-box; -webkit-line-clamp: 9; -webkit-box-orient: vertical; overflow: hidden; }
+        .jh-more { border: 0; background: none; font-family: inherit; font-weight: 900; color: #6D3FE0; padding: 6px 0 0; cursor: pointer; font-size: 13.5px; }
+        .jh-foot { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 12px; font-weight: 800; color: var(--ink3); }
+        .jh-star { background: #1C1633; color: #BFFF00; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; }
+        .jh-rep { margin-left: auto; border: 0; background: none; color: var(--ink3); font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+        .jh-rep:hover:not(:disabled) { background: var(--soft); color: var(--ink2); }
+        .jh-rep:disabled { cursor: default; opacity: .7; }
+        #jhModal:not(.hidden) { display: flex; align-items: flex-end; justify-content: center; overflow-y: auto; }
+        @media (min-width: 640px) { #jhModal:not(.hidden) { align-items: center; padding: 20px; } }
+        .jh-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .jh-kbtn { display: flex; align-items: center; gap: 9px; padding: 12px; border-radius: 16px; background: var(--soft); border: 2px solid transparent; font-family: inherit; font-weight: 800; font-size: 14.5px; color: var(--ink2); cursor: pointer; text-align: left; }
+        .jh-kbtn.is-active { background: #fff; border-color: var(--k); color: var(--ink); box-shadow: 0 0 0 4px rgba(139,92,246,.12); }
+        .jh-sugg { display: flex; flex-wrap: wrap; gap: 6px; }
+        .jh-sugg button { border: 0; background: #F1ECFF; color: #5B2FD6; border-radius: 999px; padding: 6px 11px; font-family: inherit; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+        .jh-warn { background: #FFF4DA; color: #7A5200; border-radius: 16px; padding: 12px 14px; font-size: 13.5px; font-weight: 800; line-height: 1.5; }
+        .jh-rules { background: var(--soft); border-radius: 18px; padding: 12px 14px; font-size: 13px; font-weight: 700; color: var(--ink2); line-height: 1.55; }
+        .jh-rules summary { font-weight: 900; color: var(--ink); cursor: pointer; }
+        .jh-rules ul { margin: 8px 0 0 18px; list-style: disc; display: grid; gap: 4px; }
+        .jh-help { background: #EEF4FF; color: #183F94; border-radius: 18px; padding: 13px 14px; font-size: 13.5px; font-weight: 800; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .jh-help span { flex: 1 1 200px; }
+        .jh-help a { background: #2F6BFF; color: #fff; padding: 5px 14px; border-radius: 999px; font-weight: 900; }
+        /* редакция кабинеті (қараңғы фон) */
+        .jhm-flags { background: rgba(255,201,60,.14); color: #FFD27A; border-radius: 10px; padding: 8px 10px; font-size: 12.5px; font-weight: 700; line-height: 1.45; }
+        .jhm-flags.crisis { background: #FF9F1C; color: #1C1633; font-weight: 900; }
+        .jhm-l { display: grid; gap: 4px; color: rgba(255,255,255,.5); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+        .jhm-in { width: 100%; background: rgba(0,0,0,.35); color: #fff; border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 8px 10px; font-size: 14px; font-family: inherit; line-height: 1.5; text-transform: none; letter-spacing: 0; font-weight: 500; }
+        .jhm-in:focus { outline: none; border-color: #B0FB26; }
+        .jhm-row { display: flex; gap: 10px; align-items: flex-start; background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 10px; }
+        .jhm-row b { display: block; color: #fff; font-size: 13px; }
+        .jhm-row span { color: rgba(255,255,255,.55); font-size: 12px; line-height: 1.4; }
+        .jhm-star { width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: none; color: rgba(255,255,255,.35); font-size: 18px; cursor: pointer; }
+        .jhm-star.on { background: #BFFF00; color: #111; border-color: #BFFF00; }
+        .jhm-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .jhm-cards img { width: 100%; border-radius: 8px; display: block; }
+
         /* --- Тарих --- */
         .u-about { display: grid; grid-template-columns: 1fr; gap: 16px; }
         @media (min-width: 1000px) { .u-about { grid-template-columns: 1.4fr 1fr; gap: 20px; } }
@@ -730,6 +793,7 @@
                 <a href="#news" onclick="scOpen(); return false;">Біздің мектепте</a>
                 <a href="#school">Медиа мектеп</a>
                 <a href="#anonymous-zone">Сырласу</a>
+                <a href="#heart">Жүректен жүрекке</a>
                 <a href="#about">Тарихы</a>
                 <a href="#subscribe">Жазылу</a>
             </div>
@@ -1113,6 +1177,33 @@
         </div>
     </section>
 
+    <!-- ============ ЖҮРЕКТЕН ЖҮРЕККЕ (атсыз хаттар) ============ -->
+    <section id="heart" class="u-section jh-band">
+        <div class="u-wrap">
+            <div class="u-head center">
+                <span class="u-chip pink"><svg class="ic"><use href="#i-heart"/></svg> Жүректен жүрекке</span>
+                <h2 class="u-h2">Айтылмай қалған сөзіңді жаз</h2>
+                <p class="u-lead">Есімсіз хат: өзің туралы да, хатың арналған адам туралы да тек сипаттама жазасың. Ең әсерлі хаттар ай сайын «Ұлан» газетінде және Instagram-да жарияланады.</p>
+            </div>
+            <div class="jh-top">
+                <div class="u-card jh-cta">
+                    <h3>«11-сынып оқушысынан ұнататын қызына». «Ұстаздан бір кезде ренжітіп алған оқушысына».</h3>
+                    <p>Сезім, кешірім, алғыс, өкініш... Жүрегіңде жүрген сөзді бүгін жаз. Хатта сенің де, оның да аты көрінбейді.</p>
+                    <button type="button" class="u-btn" onclick="jhOpen()"><svg class="ic"><use href="#i-pen"/></svg> Хат жазу</button>
+                </div>
+                <ol class="u-card jh-steps">
+                    <li><span class="n">1</span><span><b>Есім жазба.</b> «Бір досыма», «7-сынып оқушысы» сияқты сипаттама жеткілікті.</span></li>
+                    <li><span class="n">2</span><span><b>Редакция оқиды.</b> Хат тексерілген соң ғана шығады, адамды танытатын белгілер алынып тасталады.</span></li>
+                    <li><span class="n">3</span><span><b>Ай сайын</b> ең әсерлі хаттар газетте және Instagram-да жарияланады.</span></li>
+                    <li><span class="n"><svg class="ic"><use href="#i-lock"/></svg></span><span><b>Атың тек редакцияға белгілі.</b> Оқырман оны ешқашан көрмейді.</span></li>
+                </ol>
+            </div>
+            <div class="jh-filters" id="jhFilters" role="tablist" aria-label="Хат түрлері"></div>
+            <div class="jh-feed" id="jhFeed"></div>
+            <p class="u-empty hidden" id="jhEmpty">Әзірге жарияланған хат жоқ. Бірінші болып жаз!</p>
+        </div>
+    </section>
+
     <!-- ============ ТАРИХ ============ -->
     <section id="about" class="u-section">
         <div class="u-wrap">
@@ -1388,6 +1479,58 @@
         </div>
     </div>
 
+    <!-- ============ ЖҮРЕКТЕН ЖҮРЕККЕ: ХАТ ЖАЗУ ============ -->
+    <div id="jhModal" class="u-modal-bg fixed inset-0 hidden" style="z-index:66" onclick="if(event.target===this)jhClose()">
+        <div class="u-sheet sc-sheet">
+            <button type="button" class="u-x sc-close" onclick="jhClose()" aria-label="Жабу">✕</button>
+            <div class="u-form-head">
+                <span class="u-avatar sc-ini" style="background:#FFE3F1;color:#D42A7F"><svg class="ic" style="width:28px;height:28px;margin:0"><use href="#i-heart"/></svg></span>
+                <div><h3 class="u-h3">Жүректен жүрекке</h3><p class="u-muted" style="font-size:13px;font-weight:700">Есімсіз хат. Атың тек редакцияға белгілі.</p></div>
+            </div>
+            <div id="jhAuth" class="u-form hidden">
+                <p class="jh-rules">Хат жазу үшін «Ұлан» аккаунтыңа кір немесе тіркел. Бұл біреу сенің атыңнан жазып жібермеуі үшін керек. Сайтта және газетте атың ешқашан көрінбейді.</p>
+                <button type="button" class="u-btn u-btn-grad u-btn-block" onclick="jhLogin()">Кіру / Тіркелу</button>
+            </div>
+            <form id="jhForm" class="u-form hidden" onsubmit="jhSubmit(event)">
+                <div class="u-field"><span class="u-label">Хаттың түрі *</span><div class="jh-kinds" id="jhKinds"></div></div>
+                <div class="u-field">
+                    <label class="u-label" for="jhFrom">Кімнен? Өзің туралы сипаттама *</label>
+                    <input id="jhFrom" class="u-input" maxlength="60" required placeholder="мысалы: 11-сынып оқушысы" oninput="jhCheck()">
+                    <div class="jh-sugg" data-for="jhFrom"></div>
+                </div>
+                <div class="u-field">
+                    <label class="u-label" for="jhTo">Кімге? Есімсіз сипаттама *</label>
+                    <input id="jhTo" class="u-input" maxlength="60" required placeholder="мысалы: ұнататын сыныптасыма" oninput="jhCheck()">
+                    <div class="jh-sugg" data-for="jhTo"></div>
+                </div>
+                <div class="u-field">
+                    <label class="u-label" for="jhText">Хатың *</label>
+                    <textarea id="jhText" class="u-input" rows="7" maxlength="600" required placeholder="Айта алмай жүрген сөзіңді осында жаз..." oninput="jhCheck()"></textarea>
+                    <div class="sc-count" id="jhCount">0 / 600</div>
+                </div>
+                <div class="jh-warn hidden" id="jhWarn" role="status"></div>
+                <details class="jh-rules">
+                    <summary>Хат жазу ережесі</summary>
+                    <ul>
+                        <li>Ешкімнің атын, тегін, лақап атын жазба.</li>
+                        <li>Сынып әрпін («11 Б»), мектеп нөмірін, сыртқы белгісін (шашы, киімі, сөмкесі) жазба: адамды тауып қоюға болады.</li>
+                        <li>Телефон, Instagram не сілтеме қалдырма.</li>
+                        <li>Біреуді мазақтайтын, қорлайтын хат жарияланбайды.</li>
+                        <li>Редакция хатты қысқартуы не адамды танытатын жерін өзгертуі мүмкін.</li>
+                    </ul>
+                </details>
+                <label class="sc-check"><input type="checkbox" id="jhAgree" required> <span>Хатымның атымсыз газетте, сайтта және Instagram-да жариялануына келісемін</span></label>
+                <button type="submit" class="u-btn u-btn-grad u-btn-block" id="jhSendBtn">Хатты жолдау</button>
+                <div class="jh-help"><span>Жүрегің ауыр болса, жалғыз қалма. Тегін әрі құпия сенім телефондары:</span><a href="tel:150">150</a><a href="tel:111">111</a></div>
+            </form>
+            <p id="jhMsg" class="sc-msg hidden"></p>
+            <div id="jhMineWrap" class="hidden">
+                <h4 style="font-weight:900;margin:18px 0 8px">Менің хаттарым</h4>
+                <div id="jhMine" class="sc-mine-list"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- ============ СУРЕТТІ ҮЛКЕЙТУ ============ -->
     <div id="imgLightbox" class="u-lightbox hidden" onclick="closeLightbox()">
         <img id="imgLightboxImg" alt="">
@@ -1586,6 +1729,30 @@
                         <button onclick="scModReset()" class="bg-[#0000CC] text-white font-bold px-4 rounded-xl text-sm">Жаңарту</button>
                     </div>
                     <p id="scResetMsg" class="text-sm text-[#B0FB26] hidden"></p>
+                </div>
+
+                <!-- ЖҮРЕКТЕН ЖҮРЕККЕ: ТЕКСЕРУ ЖӘНЕ АЙ ХАТТАРЫ -->
+                <div class="space-y-3 border-t border-white/10 pt-6">
+                    <div class="flex items-center justify-between gap-3">
+                        <h4 class="text-lg font-black uppercase text-[#B0FB26]">«Жүректен жүрекке»: тексеру</h4>
+                        <button onclick="jhModLoad()" class="text-xs font-mono text-white/50 hover:text-[#B0FB26] underline">Жаңарту</button>
+                    </div>
+                    <p class="text-[11px] text-white/40">Атсыз хаттар. Сары жолақ – жүйе тапқан ескерту. Жарияламас бұрын «Кімнен», «Кімге» мен мәтінді түзетуге болады (түпнұсқасы кестеде сақталады). ДАҒДАРЫС не ҚАУІП белгісі бар хат авторына мектеп психологы арқылы көмек ұйымдастырыңыз.</p>
+                    <div id="jhModList" class="space-y-3"></div>
+                    <div class="space-y-3 border-t border-white/10 pt-5">
+                        <div class="flex items-center justify-between gap-3">
+                            <h5 class="text-sm font-black uppercase text-white">Ай хаттары</h5>
+                            <input type="month" id="jhMonth" onchange="jhMonthRender()" class="bg-black/40 text-white px-3 py-2.5 rounded-xl border-2 border-white/10 text-sm" style="color-scheme:dark">
+                        </div>
+                        <p class="text-[11px] text-white/40">Осы айда жарияланған хаттар. ★ басып айдың хаттарын таңдаңыз (сайтта «Ай хаттары» белгісі шығады), сосын карточка мен газет бетін жасаңыз. Таңдалғаны: <span id="jhPickCount" class="text-[#B0FB26] font-black">0</span></p>
+                        <div id="jhMonthList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                            <button onclick="jhExportCards()" class="bg-[#B0FB26] text-[#111111] font-black py-2.5 rounded-xl text-sm">Instagram карточкалары</button>
+                            <button onclick="jhExportPdf()" class="bg-[#0000CC] text-white font-bold py-2.5 rounded-xl text-sm">Газет беті (PDF)</button>
+                        </div>
+                        <p id="jhExportMsg" class="text-sm text-[#B0FB26] hidden"></p>
+                        <div id="jhExportBox" class="space-y-2"></div>
+                    </div>
                 </div>
 
                 <!-- СЕРТИФИКАТ АЛҒАНДАР -->
@@ -3325,6 +3492,7 @@
                     loadNews();
                     loadBestReporter();
                     if (typeof scModLoad === "function") scModLoad();
+                    if (typeof jhModLoad === "function") jhModLoad();
                 } else {
                     errEl.textContent = 'Логин не құпиясөз қате.';
                     errEl.classList.remove('hidden');
@@ -3634,6 +3802,8 @@
                 const s = st[p.status] || ['', ''];
                 return '<div class="sc-mine-item"><span class="st ' + s[1] + '">' + s[0] + '</span><div>' + escapeHtml(p.text).slice(0, 160) + (String(p.text).length > 160 ? '…' : '') + '</div></div>';
             }).join('') : '<p class="u-muted" style="font-size:13px;font-weight:700">Әзірге жаңалық жібермедің.</p>';
+            // «Жүректен жүрекке» терезесінен кіруге келсе – хат жазуға қайтарамыз
+            if (typeof jhAfterAuth !== 'undefined' && jhAfterAuth) { jhAfterAuth = false; scClose(); jhOpen(); }
         }
         function scShowAuth() {
             document.getElementById('scAuth').classList.remove('hidden');
@@ -3813,6 +3983,393 @@
                 msg.classList.remove('hidden');
             } catch (e) { msg.textContent = 'Байланыс қатесі.'; msg.classList.remove('hidden'); }
         }
+
+        // ============ «ЖҮРЕКТЕН ЖҮРЕККЕ» – АТСЫЗ ХАТТАР ============
+        const JH_KINDS = {
+            love:   { label: 'Сезім',   color: '#E0459B' },
+            sorry:  { label: 'Кешірім', color: '#2F6BFF' },
+            thanks: { label: 'Алғыс',   color: '#11893F' },
+            regret: { label: 'Өкініш',  color: '#8B5CF6' }
+        };
+        const JH_MONTHS = ['Қаңтар', 'Ақпан', 'Наурыз', 'Сәуір', 'Мамыр', 'Маусым', 'Шілде', 'Тамыз', 'Қыркүйек', 'Қазан', 'Қараша', 'Желтоқсан'];
+        const JH_FROM = ['11-сынып оқушысы', 'бір оқушы', 'бастауыш сынып мұғалімі', 'бір ұстаз', 'бір ана', 'бір әке'];
+        const JH_TO = ['ұнататын сыныптасыма', 'бір кездегі жақын досыма', 'ренжітіп алған оқушыма', 'сүйікті ұстазыма', 'анама', 'әкеме'];
+        const JH_CRISIS = /өзімді\s*өлтір|өлгім\s*келеді|өмір\s*сүргім\s*келмейді|жоқ\s*болғым\s*келеді|суицид|асылып|тамырымды\s*кес|не\s*хочу\s*жить|хочу\s*умереть|покончить/i;
+        let jhLetters = [], jhFilter = 'all', jhKind = '', jhAfterAuth = false, jhModData = null;
+
+        function jhMonthLabel(ym) { const m = /^(\d{4})-(\d{2})$/.exec(ym || ''); return m ? JH_MONTHS[+m[2] - 1] + ' ' + m[1] : ''; }
+        function jhYm(d) { const x = new Date(d); return isNaN(x) ? '' : x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0'); }
+        const jhVal = id => document.getElementById(id).value.trim();
+
+        // Адамды танытатын белгілер (бэкендтегі тексерудің жеңіл нұсқасы – оқушыға бірден ескерту)
+        function jhIssues(from, to, text) {
+            const all = [from, to, text].join('\n'), out = [];
+            if (/\d{1,2}\s*[-–]?\s*[«"'“]\s*[А-ЯӘҒҚҢӨҰҮҺІЁA-Z]\s*[»"'”]|\d{1,2}\s*[А-ЯӘҒҚҢӨҰҮҺІЁA-Z](?![а-яәғқңөұүһіёa-z])/.test(all)) out.push('сынып әрпін');
+            if (/№\s*\d+|\d+\s*-?\s*(мектеп|гимназия|лицей)/i.test(all)) out.push('мектеп нөмірін');
+            if (/(\+?7|8)[\s(-]*7\d{2}|@[a-z0-9_.]{3,}|https?:\/\/|www\./i.test(all)) out.push('телефон, Instagram не сілтемені');
+            const names = [];
+            all.replace(/[^.!?\s«"(—–-][ \t,]+([А-ЯӘҒҚҢӨҰҮҺІЁ][а-яәғқңөұүһіё]{2,})/g, (m, w) => { if (!names.includes(w)) names.push(w); return m; });
+            if (names.length) out.push('есімді («' + names.slice(0, 3).join('», «') + '», егер бұл есім болса)');
+            return out;
+        }
+        function jhCheck() {
+            const text = document.getElementById('jhText').value;
+            document.getElementById('jhCount').textContent = text.length + ' / 600';
+            const w = document.getElementById('jhWarn');
+            if (JH_CRISIS.test(text)) {
+                w.textContent = 'Жүрегің ауыр сияқты. Хатыңды жібере бер, бірақ дәл қазір сөйлесетін адам керек болса, 150 не 111 нөміріне тегін қоңырау шал. Сен жалғыз емессің.';
+                w.classList.remove('hidden'); return;
+            }
+            const iss = jhIssues(jhVal('jhFrom'), jhVal('jhTo'), text);
+            if (iss.length) { w.textContent = 'Ескерту: хатыңда ' + iss.join(', ') + ' жазған сияқтысың. Адам танылып қалмауы үшін алып таста.'; w.classList.remove('hidden'); }
+            else w.classList.add('hidden');
+        }
+        function jhRenderKinds() {
+            document.getElementById('jhKinds').innerHTML = Object.keys(JH_KINDS).map(k =>
+                `<button type="button" class="jh-kbtn${jhKind === k ? ' is-active' : ''}" style="--k:${JH_KINDS[k].color}" onclick="jhPickKind('${k}')" aria-pressed="${jhKind === k}"><span class="jh-dot" style="background:${JH_KINDS[k].color}"></span>${JH_KINDS[k].label}</button>`).join('');
+        }
+        function jhPickKind(k) { jhKind = k; jhRenderKinds(); }
+        function jhRenderSugg() {
+            document.querySelectorAll('.jh-sugg').forEach(box => {
+                const list = box.dataset.for === 'jhFrom' ? JH_FROM : JH_TO;
+                box.innerHTML = list.map(s => `<button type="button">${escapeHtml(s)}</button>`).join('');
+                box.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { document.getElementById(box.dataset.for).value = list[i]; jhCheck(); }; });
+            });
+        }
+
+        function jhShow(loggedIn) {
+            document.getElementById('jhAuth').classList.toggle('hidden', loggedIn);
+            document.getElementById('jhForm').classList.toggle('hidden', !loggedIn);
+            if (!loggedIn) document.getElementById('jhMineWrap').classList.add('hidden');
+        }
+        function jhShowMine(list) {
+            const st = { pending: ['Тексерілуде', 'st-pending'], approved: ['Жарияланды', 'st-approved'], rejected: ['Жарияланбады', 'st-rejected'] };
+            document.getElementById('jhMineWrap').classList.toggle('hidden', !list.length);
+            document.getElementById('jhMine').innerHTML = list.map(l => {
+                const s = st[l.status] || ['', ''];
+                return '<div class="sc-mine-item"><span class="st ' + s[1] + '">' + s[0] + '</span><div><b>' + escapeHtml(l.toDesc) + ':</b> ' + escapeHtml(String(l.text).slice(0, 120)) + (String(l.text).length > 120 ? '…' : '') + '</div></div>';
+            }).join('');
+        }
+        async function jhOpen() {
+            document.getElementById('jhModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('jhMsg').classList.add('hidden');
+            jhRenderKinds(); jhRenderSugg();
+            const token = scTokenGet();
+            jhShow(!!token);
+            if (!token) return;
+            try {
+                const r = await scApi('me', { token });
+                if (r.ok) jhShowMine(r.letters || []);
+                else if (r.relogin) { scTokenSet(''); jhShow(false); }
+            } catch (e) { /* байланыс болмаса, форма бәрібір ашық */ }
+        }
+        function jhClose() {
+            document.getElementById('jhModal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        function jhLogin() { jhAfterAuth = true; jhClose(); scOpen(); }
+
+        async function jhSubmit(e) {
+            e.preventDefault();
+            if (!jhKind) { scMsg('jhMsg', 'Хаттың түрін таңда.', false); return; }
+            const text = document.getElementById('jhText').value.trim();
+            if (text.length < 30) { scMsg('jhMsg', 'Хат кемінде 30 таңба болсын.', false); return; }
+            const btn = document.getElementById('jhSendBtn'); btn.disabled = true; btn.textContent = 'Жіберілуде...';
+            try {
+                const r = await scApi('letterSubmit', { token: scTokenGet(), kind: jhKind, fromDesc: jhVal('jhFrom'), toDesc: jhVal('jhTo'), text,
+                                                       agree: document.getElementById('jhAgree').checked });
+                if (r.ok) {
+                    scMsg('jhMsg', r.crisis
+                        ? 'Хатың редакцияға жетті. Сен біз үшін маңыздысың: дәл қазір қиын болса, 150 не 111 нөміріне тегін қоңырау шал. Сені тыңдайтын адамдар бар.'
+                        : 'Рақмет! Хатың редакцияға жетті. Тексерілген соң «Жүректен жүрекке» бөлімінде шығады.', true);
+                    document.getElementById('jhForm').reset(); jhKind = ''; jhRenderKinds(); jhCheck();
+                    try { const m = await scApi('me', { token: scTokenGet() }); if (m.ok) jhShowMine(m.letters || []); } catch (x) {}
+                } else {
+                    if (r.relogin) { scTokenSet(''); jhShow(false); }
+                    scMsg('jhMsg', r.error || 'Жіберу мүмкін болмады.', false);
+                }
+            } catch (err) { scMsg('jhMsg', 'Байланыс үзілді. Қайталап көр.', false); }
+            btn.disabled = false; btn.textContent = 'Хатты жолдау';
+        }
+
+        // ----- Көпшілікке ашық лента -----
+        async function jhLoadFeed() {
+            try { const r = await jsonp({ action: 'letters' }, 20000, SCHOOL_URL); jhLetters = (r && r.letters) || []; }
+            catch (e) { jhLetters = []; }
+            jhRenderFilters(); jhRenderFeed();
+        }
+        function jhRenderFilters() {
+            const items = [['all', 'Барлығы', ''], ['pick', '★ Ай хаттары', '']].concat(Object.keys(JH_KINDS).map(k => [k, JH_KINDS[k].label, JH_KINDS[k].color]));
+            document.getElementById('jhFilters').innerHTML = items.map(([k, l, c]) =>
+                `<button type="button" class="jh-f${jhFilter === k ? ' is-active' : ''}" onclick="jhSetFilter('${k}')" aria-pressed="${jhFilter === k}">${c ? `<span class="jh-dot" style="background:${c}"></span>` : ''}${l}</button>`).join('');
+        }
+        function jhSetFilter(k) { jhFilter = k; jhRenderFilters(); jhRenderFeed(); }
+        function jhReported() { try { return JSON.parse(localStorage.getItem('ulan_jh_rep') || '[]'); } catch (e) { return []; } }
+        function jhRenderFeed() {
+            const list = jhLetters.filter(l => jhFilter === 'all' || (jhFilter === 'pick' ? !!l.pick : l.kind === jhFilter));
+            const rep = jhReported();
+            document.getElementById('jhFeed').innerHTML = list.map(l => {
+                const k = JH_KINDS[l.kind] || JH_KINDS.love, long = String(l.text).length > 360, done = rep.includes(l.id), id = escapeHtml(l.id);
+                return `<article class="jh-card" style="--k:${k.color}">
+                    <span class="jh-kind"><span class="jh-dot" style="background:${k.color}"></span>${k.label}</span>
+                    <div class="jh-route"><span>Кімнен: <b>${escapeHtml(l.fromDesc)}</b></span><span>Кімге: <b>${escapeHtml(l.toDesc)}</b></span></div>
+                    <p class="jh-text${long ? ' clamp' : ''}">${escapeHtml(l.text)}</p>
+                    ${long ? `<button type="button" class="jh-more" onclick="this.previousElementSibling.classList.remove('clamp');this.remove()">Толық оқу</button>` : ''}
+                    <div class="jh-foot">${l.pick ? `<span class="jh-star">★ ${escapeHtml(jhMonthLabel(l.pick))} хаты</span>` : `<span>${escapeHtml(jhMonthLabel(jhYm(l.date)))}</span>`}
+                        <button type="button" class="jh-rep" ${done ? 'disabled' : ''} onclick="jhReport('${id}', this)">${done ? 'Хабарланды' : 'Шағым'}</button></div>
+                </article>`;
+            }).join('');
+            const empty = document.getElementById('jhEmpty');
+            empty.textContent = jhFilter === 'all' ? 'Әзірге жарияланған хат жоқ. Бірінші болып жаз!' : 'Бұл бөлімде әзірге хат жоқ.';
+            empty.classList.toggle('hidden', list.length > 0);
+        }
+        async function jhReport(id, btn) {
+            if (!confirm('Бұл хатта біреуді танытатын, қорлайтын не қауіпті нәрсе бар ма? Редакцияға хабарлаймыз.')) return;
+            btn.disabled = true;
+            try { await scApi('letterReport', { id }); } catch (e) {}
+            const r = jhReported(); r.push(id);
+            try { localStorage.setItem('ulan_jh_rep', JSON.stringify(r.slice(-200))); } catch (e) {}
+            btn.textContent = 'Хабарланды';
+        }
+
+        // ----- Редакция кабинеті -----
+        const jhMod = () => ({ modLogin: currentAdmin.login, modPass: currentAdmin.pass });
+        async function jhModLoad() {
+            const box = document.getElementById('jhModList');
+            if (!box || !currentAdmin) return;
+            const m = document.getElementById('jhMonth');
+            if (!m.value) m.value = jhYm(new Date());
+            box.innerHTML = '<p class="text-white/40 text-sm">Жүктелуде...</p>';
+            try {
+                const r = await scApi('modLetters', jhMod());
+                if (!r.ok) { box.innerHTML = '<p class="text-white/60 text-sm">' + escapeHtml(r.error || 'Қате') + '</p>'; return; }
+                jhModData = r;
+                box.innerHTML = r.pending.length ? r.pending.map(jhModItem).join('') : '<p class="text-white/40 text-sm">Тексеретін хат жоқ.</p>';
+                jhMonthRender();
+            } catch (e) { box.innerHTML = '<p class="text-white/60 text-sm">Байланыс қатесі.</p>'; }
+        }
+        function jhModItem(l) {
+            const k = JH_KINDS[l.kind] || JH_KINDS.love, a = l.author || {}, crisis = /ДАҒДАРЫС|ҚАУІП/.test(l.flags), id = escapeHtml(l.id);
+            return `<div class="scm-item" data-id="${id}">
+                ${l.flags ? `<div class="jhm-flags${crisis ? ' crisis' : ''}">${crisis ? '⚠ ' : ''}${escapeHtml(l.flags)}</div>` : ''}
+                <span style="color:${k.color};font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.06em">${k.label}</span>
+                <label class="jhm-l">Кімнен<input class="jhm-in" data-f="fromDesc" maxlength="60" value="${escapeHtml(l.fromDesc)}"></label>
+                <label class="jhm-l">Кімге<input class="jhm-in" data-f="toDesc" maxlength="60" value="${escapeHtml(l.toDesc)}"></label>
+                <textarea class="jhm-in" data-f="text" rows="6" maxlength="600">${escapeHtml(l.text)}</textarea>
+                <small>Автор (тек редакцияға): ${escapeHtml(a.name)} · ${escapeHtml(a.school)}, ${escapeHtml(a.grade)} · логин: ${escapeHtml(a.login)} · ${escapeHtml(formatKkDate(l.date))}${l.reports ? ' · шағым: ' + l.reports : ''}</small>
+                <div class="scm-btns">
+                    <button style="background:#B0FB26;color:#111" onclick="jhModSet('${id}','approved',this)">Жариялау</button>
+                    <button style="background:rgba(255,255,255,.12);color:#fff" onclick="jhModSet('${id}','rejected',this)">Қабылдамау</button>
+                </div>
+            </div>`;
+        }
+        async function jhModSet(id, status, btn) {
+            if (status === 'rejected' && !confirm('Бұл хатты қабылдамайсыз ба?')) return;
+            const item = btn.closest('.scm-item');
+            const data = Object.assign(jhMod(), { id, status });
+            if (status === 'approved') item.querySelectorAll('[data-f]').forEach(el => { data[el.dataset.f] = el.value; });
+            btn.disabled = true;
+            try {
+                const r = await scApi('modLetterSet', data);
+                if (r.ok) { item.remove(); jhModLoad(); jhLoadFeed(); }
+                else { alert(r.error || 'Қате'); btn.disabled = false; }
+            } catch (e) { alert('Байланыс қатесі.'); btn.disabled = false; }
+        }
+        function jhMonthLetters() {
+            const ym = document.getElementById('jhMonth').value;
+            return ((jhModData && jhModData.approved) || []).filter(l => jhYm(l.date) === ym);
+        }
+        function jhPicked() {
+            const ym = document.getElementById('jhMonth').value;
+            return jhMonthLetters().filter(l => l.pick === ym).sort((a, b) => new Date(a.date) - new Date(b.date));
+        }
+        function jhMonthRender() {
+            const box = document.getElementById('jhMonthList');
+            if (!box) return;
+            const ym = document.getElementById('jhMonth').value, list = jhMonthLetters();
+            box.innerHTML = list.length ? list.map(l => `<div class="jhm-row">
+                    <button type="button" class="jhm-star${l.pick === ym ? ' on' : ''}" title="Ай хаты" onclick="jhTogglePick('${escapeHtml(l.id)}', this)">★</button>
+                    <div><b>${escapeHtml(l.fromDesc)} → ${escapeHtml(l.toDesc)}</b><span>${escapeHtml(String(l.text).slice(0, 120))}${String(l.text).length > 120 ? '…' : ''}</span></div>
+                </div>`).join('') : '<p class="text-white/40 text-sm">Бұл айда жарияланған хат жоқ.</p>';
+            document.getElementById('jhPickCount').textContent = jhPicked().length;
+        }
+        async function jhTogglePick(id, btn) {
+            const ym = document.getElementById('jhMonth').value;
+            const l = ((jhModData && jhModData.approved) || []).find(x => x.id === id);
+            if (!l || !ym) return;
+            const next = l.pick === ym ? '' : ym;
+            btn.disabled = true;
+            try {
+                const r = await scApi('modLetterSet', Object.assign(jhMod(), { id, pick: next }));
+                if (r.ok) { l.pick = next; jhMonthRender(); jhLoadFeed(); }
+                else { alert(r.error || 'Қате'); btn.disabled = false; }
+            } catch (e) { alert('Байланыс қатесі.'); btn.disabled = false; }
+        }
+
+        // ----- Instagram карточкалары мен газет беті (canvas) -----
+        function jhLoadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+        async function jhFonts() {
+            try { await Promise.all(['900 40px Nunito', '800 40px Nunito', '600 40px Nunito', '700 40px Nunito', '800 40px Nunito', '900 40px Nunito'].map(f => document.fonts.load(f))); } catch (e) {}
+        }
+        function jhWrap(ctx, text, maxW) {
+            const out = [];
+            String(text).split('\n').forEach(par => {
+                const words = par.split(/\s+/).filter(Boolean);
+                if (!words.length) { out.push(''); return; }
+                let line = '';
+                words.forEach(w => { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+                out.push(line);
+            });
+            return out;
+        }
+        function jhFit(ctx, text, maxW) {
+            let t = String(text);
+            if (ctx.measureText(t).width <= maxW) return t;
+            while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+            return t.trim() + '…';
+        }
+        function jhRound(ctx, x, y, w, h, r) {
+            ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+        }
+        function jhCardBase(color) {
+            const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+            const x = c.getContext('2d');
+            x.fillStyle = '#1C1633'; x.fillRect(0, 0, W, H);
+            const g = x.createRadialGradient(W - 100, 120, 10, W - 100, 120, 820);
+            g.addColorStop(0, color + '99'); g.addColorStop(1, color + '00');
+            x.fillStyle = g; x.fillRect(0, 0, W, H);
+            return { c, x, W, H };
+        }
+        function jhCardFooter(x, W, logo, right1, right2) {
+            x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(80, 1188, W - 160, 2);
+            if (logo) { const h = 70; x.drawImage(logo, 80, 1222, logo.width * h / logo.height, h); }
+            x.textAlign = 'right'; x.textBaseline = 'alphabetic';
+            x.font = '900 30px Nunito'; x.fillStyle = '#BFFF00'; x.fillText(right1, W - 80, 1252);
+            x.font = '700 26px Nunito'; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText(right2, W - 80, 1290);
+            x.textAlign = 'left';
+        }
+        function jhCoverCanvas(ym, n, logo) {
+            const { c, x, W } = jhCardBase('#8B5CF6');
+            x.textBaseline = 'middle';
+            x.font = '900 30px Nunito'; const pill = 'ЖҮРЕКТЕН ЖҮРЕККЕ', pw = x.measureText(pill).width + 56;
+            x.fillStyle = '#BFFF00'; jhRound(x, 80, 80, pw, 64, 32); x.fill(); x.fillStyle = '#111'; x.fillText(pill, 108, 113);
+            x.textBaseline = 'alphabetic';
+            const mon = (jhMonthLabel(ym).split(' ')[0] || '').toUpperCase();
+            let size = 170; x.font = `900 ${size}px Nunito`;
+            while (x.measureText(mon).width > W - 160 && size > 80) { size -= 6; x.font = `900 ${size}px Nunito`; }
+            x.fillStyle = '#BFFF00'; x.fillText(mon, 76, 520);
+            x.font = '900 120px Nunito'; x.fillStyle = '#fff'; x.fillText('хаттары', 76, 650);
+            x.font = '700 42px Nunito'; x.fillStyle = 'rgba(255,255,255,.8)';
+            jhWrap(x, 'Айтылмай қалған сөздер. Есімсіз хаттар: кешірім, алғыс, сезім, өкініш.', W - 160).forEach((ln, i) => x.fillText(ln, 80, 780 + i * 60));
+            x.font = '900 52px Nunito'; x.fillStyle = '#fff'; x.fillText(n + ' хат', 80, 1040);
+            x.font = '700 30px Nunito'; x.fillStyle = 'rgba(255,255,255,.6)'; x.fillText('Сен де жаз: ulandigital.kz/#heart', 80, 1100);
+            jhCardFooter(x, W, logo, jhMonthLabel(ym).toUpperCase(), '«Ұлан» газеті');
+            return c;
+        }
+        function jhCardCanvas(l, ym, logo) {
+            const k = JH_KINDS[l.kind] || JH_KINDS.love;
+            const { c, x, W } = jhCardBase(k.color);
+            x.textBaseline = 'middle';
+            x.font = '900 30px Nunito'; const pill = 'ЖҮРЕКТЕН ЖҮРЕККЕ', pw = x.measureText(pill).width + 56;
+            x.fillStyle = '#BFFF00'; jhRound(x, 80, 80, pw, 64, 32); x.fill(); x.fillStyle = '#111'; x.fillText(pill, 108, 113);
+            x.font = '900 28px Nunito'; x.textAlign = 'right'; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(k.label.toUpperCase(), W - 80, 113); x.textAlign = 'left';
+            x.textBaseline = 'alphabetic';
+            x.font = '700 32px Nunito'; x.fillStyle = 'rgba(255,255,255,.55)'; x.fillText('Кімнен:', 80, 240); x.fillText('Кімге:', 80, 298);
+            x.font = '800 36px Nunito'; x.fillStyle = '#fff';
+            x.fillText(jhFit(x, l.fromDesc, W - 80 - 236), 236, 240); x.fillText(jhFit(x, l.toDesc, W - 80 - 236), 236, 298);
+            x.font = '900 210px Nunito'; x.fillStyle = '#BFFF00'; x.fillText('“', 66, 500);
+            const box = { x: 80, y: 430, w: W - 160, h: 730 };
+            let size = 58, lines = [], lh = 0;
+            for (; size >= 30; size -= 2) { x.font = `800 ${size}px Nunito`; lines = jhWrap(x, l.text, box.w); lh = size * 1.38; if (lines.length * lh <= box.h) break; }
+            if (lines.length * lh > box.h) { const max = Math.floor(box.h / lh); lines = lines.slice(0, max); lines[max - 1] = lines[max - 1].replace(/\s*\S*$/, '') + '…'; }
+            x.fillStyle = '#fff';
+            const top = box.y + Math.max(0, (box.h - lines.length * lh) / 3);
+            lines.forEach((ln, i) => x.fillText(ln, box.x, top + size + i * lh));
+            jhCardFooter(x, W, logo, (jhMonthLabel(ym) + ' хаты').toUpperCase(), 'ulandigital.kz');
+            return c;
+        }
+        async function jhExportCards() {
+            const msg = document.getElementById('jhExportMsg'), box = document.getElementById('jhExportBox');
+            const ym = document.getElementById('jhMonth').value, list = jhPicked();
+            msg.classList.remove('hidden');
+            if (!list.length) { msg.textContent = 'Алдымен ★ арқылы айдың хаттарын таңдаңыз.'; return; }
+            msg.textContent = 'Карточкалар жасалып жатыр...';
+            await jhFonts();
+            const logo = await jhLoadImg('ulan_logo.png');
+            const canvases = [jhCoverCanvas(ym, list.length, logo)].concat(list.map(l => jhCardCanvas(l, ym, logo)));
+            const urls = canvases.map(c => c.toDataURL('image/png'));
+            box.innerHTML = '<div class="jhm-cards">' + urls.map((u, i) =>
+                `<a href="${u}" download="jurekten-jurekke-${ym}-${String(i).padStart(2, '0')}.png" title="Жүктеу"><img src="${u}" alt=""></a>`).join('') + '</div>'
+                + '<button type="button" onclick="jhDownloadAll()" class="w-full bg-[#B0FB26] text-[#111111] font-black py-2.5 rounded-xl text-sm">Барлығын жүктеу (' + urls.length + ' сурет)</button>';
+            msg.textContent = 'Дайын: мұқаба + ' + list.length + ' хат. Суретті басса, жеке жүктеледі.';
+        }
+        function jhDownloadAll() {
+            document.querySelectorAll('#jhExportBox a[download]').forEach((a, i) => setTimeout(() => a.click(), i * 400));
+        }
+        async function jhExportPdf() {
+            const msg = document.getElementById('jhExportMsg');
+            const ym = document.getElementById('jhMonth').value, list = jhPicked();
+            msg.classList.remove('hidden');
+            if (!list.length) { msg.textContent = 'Алдымен ★ арқылы айдың хаттарын таңдаңыз.'; return; }
+            if (!window.jspdf || !window.jspdf.jsPDF) { msg.textContent = 'PDF кітапханасы жүктелмеді. Бетті жаңартып көріңіз.'; return; }
+            msg.textContent = 'Газет беті жасалып жатыр...';
+            await jhFonts();
+            const logo = await jhLoadImg('ulan_logo.png');
+            const W = 2480, H = 3508, M = 170, gap = 100, colW = (W - 2 * M - gap) / 2, bottom = H - 280;
+            const meas = document.createElement('canvas').getContext('2d');
+            const lines = [];
+            list.forEach((l, i) => {
+                const k = JH_KINDS[l.kind] || JH_KINDS.love;
+                if (i) lines.push({ gap: 90, rule: true });
+                const hi = lines.length;
+                lines.push({ font: '900 40px Nunito', color: k.color, text: k.label.toUpperCase(), lh: 66 });
+                meas.font = '700 46px Nunito'; jhWrap(meas, 'Кімнен: ' + l.fromDesc, colW).forEach(t => lines.push({ font: '700 46px Nunito', color: '#5A5574', text: t, lh: 64 }));
+                meas.font = '800 46px Nunito'; jhWrap(meas, 'Кімге: ' + l.toDesc, colW).forEach(t => lines.push({ font: '800 46px Nunito', color: '#1C1633', text: t, lh: 64 }));
+                lines.push({ gap: 24 });
+                // хаттың басы (түрі, кімнен, кімге) мәтіннің алғашқы екі жолымен бірге тұрсын
+                lines[hi].keep = lines.slice(hi).reduce((h, x) => h + (x.gap || x.lh), 0) + 2 * 80;
+                meas.font = '600 54px Nunito'; jhWrap(meas, l.text, colW).forEach(t => lines.push({ font: '600 54px Nunito', color: '#1C1633', text: t, lh: 80 }));
+            });
+            const pages = []; let ctx, col = 0, y = 0, top = 0;
+            const newPage = first => {
+                const c = document.createElement('canvas'); c.width = W; c.height = H; ctx = c.getContext('2d'); pages.push(c);
+                ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+                if (first) {
+                    ctx.fillStyle = '#1C1633'; ctx.fillRect(0, 0, W, 560);
+                    const lw = logo ? logo.width * 150 / logo.height : 0;
+                    let ts = 150; ctx.font = `900 ${ts}px Nunito`;
+                    while (ctx.measureText('ЖҮРЕКТЕН ЖҮРЕККЕ').width > W - 2 * M - lw - 80 && ts > 80) { ts -= 4; ctx.font = `900 ${ts}px Nunito`; }
+                    ctx.fillStyle = '#BFFF00'; ctx.fillText('ЖҮРЕКТЕН ЖҮРЕККЕ', M, 290);
+                    ctx.font = '700 58px Nunito'; ctx.fillStyle = '#fff'; ctx.fillText(jhMonthLabel(ym) + ' хаттары · айтылмай қалған сөздер', M, 420);
+                    if (logo) { const h = 150; ctx.drawImage(logo, W - M - logo.width * h / logo.height, 205, logo.width * h / logo.height, h); }
+                }
+                top = first ? 700 : 230; y = top; col = 0;
+                ctx.fillStyle = '#ECE8F5'; ctx.fillRect(W / 2 - 2, top, 4, bottom - top);
+                ctx.fillRect(M, H - 210, W - 2 * M, 4);
+                ctx.font = '700 38px Nunito'; ctx.fillStyle = '#9B97AF';
+                ctx.fillText('«Ұлан» газеті · «Жүректен жүрекке» · ulandigital.kz/#heart', M, H - 140);
+                ctx.textAlign = 'right'; ctx.fillText(String(pages.length), W - M, H - 140); ctx.textAlign = 'left';
+            };
+            newPage(true);
+            lines.forEach(ln => {
+                if (ln.keep && y + ln.keep > bottom) { if (col === 0) { col = 1; y = top; } else newPage(false); }
+                const h = ln.gap || ln.lh;
+                if (y + h > bottom) { if (col === 0) { col = 1; y = top; } else newPage(false); if (ln.gap) return; }
+                const x0 = M + col * (colW + gap);
+                if (ln.rule) { ctx.fillStyle = '#ECE8F5'; ctx.fillRect(x0, y + h / 2 - 2, colW, 4); y += h; return; }
+                if (ln.gap) { y += h; return; }
+                ctx.font = ln.font; ctx.fillStyle = ln.color; ctx.textBaseline = 'alphabetic'; ctx.fillText(ln.text, x0, y + ln.lh * 0.78); y += ln.lh;
+            });
+            const pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+            pages.forEach((c, i) => { if (i) pdf.addPage(); pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297); });
+            pdf.save('jurekten-jurekke-' + ym + '.pdf');
+            msg.textContent = 'Газет беті дайын: ' + pages.length + ' бет, ' + list.length + ' хат.';
+        }
+
+        if (SCHOOL_URL.indexOf('script.google.com') !== -1) jhLoadFeed();
+        if (location.hash === '#heart-write') { history.replaceState(null, '', location.pathname + '#heart'); jhOpen(); }
 
         if (SCHOOL_URL.indexOf('script.google.com') !== -1) scLoadFeed();
         // #our-school сілтемесімен келсе (ескі сілтемелер) – терезені ашамыз
