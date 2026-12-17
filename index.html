@@ -299,6 +299,35 @@
         @media (min-width: 900px) { .u-tabbar { display: none; } }
         @media (max-width: 899px) { body { padding-bottom: 92px; } #ulantFab { display: none !important; } }
 
+        /* --- Беттер: бөлімдер қосымшадағыдай жеке беттерге бөлінген --- */
+        body.paged .pg:not(.pg-on) { display: none !important; }
+        .pg-on { animation: pgIn .28s ease both; }
+        @keyframes pgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .pg-on { animation: none; } }
+        .pg-head { padding-top: calc(84px + env(safe-area-inset-top)); }
+        @media (min-width: 900px) { .pg-head { padding-top: 100px; } }
+        .pg-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 6px; }
+        .pg-chips::-webkit-scrollbar { display: none; }
+        .pg-chips a { flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: #fff; color: var(--ink2);
+            font-weight: 800; font-size: 14px; border: 1px solid var(--line); box-shadow: 0 6px 16px -12px rgba(40,20,90,.4); white-space: nowrap; transition: background .2s, color .2s; }
+        .pg-chips a .ic { width: 1.2em; height: 1.2em; }
+        .pg-chips a.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+        body.pg-inner .pg-on:not(.u-anon-band):not(.jh-band) { padding-top: 16px !important; }
+        body.pg-inner .pg-head + .pg-on.u-anon-band, body.pg-inner .pg-head + .pg-on.jh-band { margin-top: 12px; }
+        .u-links a.on { background: var(--soft); color: var(--ink); }
+        .u-tabbar a.on:not(.mid) { color: var(--ink); background: var(--soft); }
+        .u-tabbar a.mid.on .ti { box-shadow: 0 10px 22px -8px rgba(255,95,162,.9), inset 0 0 0 3px #FF8FC0; }
+        /* 6 батырма: «Жазу» ортада емес, сондықтан көтерілмейді – тек түсімен ерекшеленеді */
+        .u-tabbar { grid-template-columns: repeat(6, 1fr); }
+        .u-tabbar a.tb-write { color: #E0459B; }
+        .u-tabbar a.tb-write.on { background: #FFE6F2; color: #C2337F; }
+        /* UlantAI: телефонда жоғарғы панельде, компьютерде бұрынғыдай жүзіп тұрған батырма */
+        .u-nav-ai { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; background: #E2F6FF; border: 0; border-radius: 999px; padding: 4px 12px 4px 4px;
+            font-family: inherit; font-weight: 900; font-size: 13.5px; color: var(--ink); cursor: pointer; }
+        .u-nav-ai img { width: 34px; height: 34px; border-radius: 50%; background: #fff; }
+        @media (max-width: 899px) { .u-nav-write { display: none !important; } }
+        @media (min-width: 900px) { .u-nav-ai { display: none; } }
+
         /* --- HERO --- */
         /* Үлкен экранда кеңірек */
         @media (min-width: 1400px) { .u-wrap { max-width: 1360px; } }
@@ -789,26 +818,30 @@
                 <span class="u-word">digital</span>
             </a>
             <div class="u-links">
-                <a href="#news">Жаңалықтар</a>
-                <a href="#news" onclick="scOpen(); return false;">Біздің мектепте</a>
-                <a href="#school">Медиа мектеп</a>
-                <a href="#anonymous-zone">Сырласу</a>
-                <a href="#heart">Жүректен жүрекке</a>
-                <a href="#about">Тарихы</a>
-                <a href="#subscribe">Жазылу</a>
+                <a href="#body" data-pg="home">Басты</a>
+                <a href="#news" data-pg="news">Жаңалықтар</a>
+                <a href="#write-article" data-pg="write">Жазу</a>
+                <a href="#school" data-pg="learn">Оқу</a>
+                <a href="#about" data-pg="about">Біз туралы</a>
+                <a href="#subscribe" data-pg="subscribe">Жазылу</a>
             </div>
-            <a href="#write-article" class="u-btn u-btn-grad u-btn-sm"><svg class="ic"><use href="#i-pen"/></svg> Хат жазу</a>
+            <a href="#write-article" class="u-btn u-btn-grad u-btn-sm u-nav-write"><svg class="ic"><use href="#i-pen"/></svg> Хат жазу</a>
+            <button type="button" class="u-nav-ai" onclick="openUlantChat()" aria-label="UlantAI-мен сөйлесу"><img src="balaqai_face.png" alt=""><span>UlantAI</span></button>
         </div>
     </nav>
 
-    <!-- Мобильді таб-бар -->
+    <!-- Мобильді таб-бар: әр батырма жеке бетті ашады -->
     <div class="u-tabbar" aria-label="Мобильді мәзір">
-        <a href="#body"><span class="ti"><svg class="ic"><use href="#i-home"/></svg></span>Басты</a>
-        <a href="#news"><span class="ti"><svg class="ic"><use href="#i-news"/></svg></span>Жаңалық</a>
-        <a href="#write-article" class="mid"><span class="ti"><svg class="ic"><use href="#i-pen"/></svg></span>Хат жазу</a>
-        <button type="button" onclick="openUlantChat()"><img src="balaqai_face.png" alt="">UlantAI</button>
-        <a href="#subscribe"><span class="ti"><svg class="ic"><use href="#i-paper"/></svg></span>Жазылу</a>
+        <a href="#body" data-pg="home"><span class="ti"><svg class="ic"><use href="#i-home"/></svg></span>Басты</a>
+        <a href="#news" data-pg="news"><span class="ti"><svg class="ic"><use href="#i-news"/></svg></span>Жаңалық</a>
+        <a href="#write-article" class="tb-write" data-pg="write"><span class="ti"><svg class="ic"><use href="#i-pen"/></svg></span>Жазу</a>
+        <a href="#school" data-pg="learn"><span class="ti"><svg class="ic"><use href="#i-cap"/></svg></span>Оқу</a>
+        <a href="#about" data-pg="about"><span class="ti"><svg class="ic"><use href="#i-people"/></svg></span>Біз</a>
+        <a href="#subscribe" data-pg="subscribe"><span class="ti"><svg class="ic"><use href="#i-paper"/></svg></span>Жазылу</a>
     </div>
+
+    <!-- Ішкі беттің басы: бөлім ішіндегі ауыстырғыштар (JS толтырады) -->
+    <div id="pgHead" class="pg-head" hidden><div class="u-wrap"><div class="pg-chips" id="pgChips" role="tablist"></div></div></div>
 
     <!-- ============ HERO ============ -->
     <header class="u-hero">
@@ -3368,7 +3401,7 @@
             document.body.style.overflow = '';
             setTimeout(() => m.classList.add('hidden'), 300);
             currentNewsId = null;
-            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+            try { history.replaceState(null, '', location.pathname + location.search + (window.pgHash || '')); } catch (e) {}
         }
 
         // === МАҚАЛАМЕН БӨЛІСУ ===
@@ -4392,6 +4425,98 @@
             document.getElementById('installBanner').classList.add('hidden');
             try { localStorage.setItem('ulan_install_dismissed', String(Date.now())); } catch (e) {}
         }
+    </script>
+    <script>
+        // ============ БЕТТЕР: сайтты қосымшадағыдай бөлімдерге бөлеміз ============
+        // Әр топ – жеке бет. Ішінде бірнеше бөлім болса, жоғарыда ауыстырғыш шығады.
+        // Ескі сілтемелер (#news, #heart, #subscribe...) бұрынғыдай жұмыс істейді.
+        (function () {
+            const GROUPS = {
+                home:  ['__hero', 'ulantai', 'best-reporter'],
+                news:  ['news'],
+                write: ['write-article', 'anonymous-zone', 'heart'],
+                learn: ['school', 'certificate'],
+                about: ['about', 'editorial-team'],
+                subscribe: ['subscribe']
+            };
+            const CHIPS = {
+                'write-article': ['i-pen', 'Мақала жолдау'], 'anonymous-zone': ['i-love', 'Сырласу'], 'heart': ['i-heart', 'Жүректен жүрекке'],
+                'school': ['i-cap', 'Медиа мектеп'], 'certificate': ['i-medal', 'Сертификат'],
+                'about': ['i-cal', 'Тарихы'], 'editorial-team': ['i-people', 'Редакция'], 'subscribe': ['i-paper', 'Жазылу']
+            };
+            const hero = document.querySelector('header.u-hero');
+            const head = document.getElementById('pgHead');
+            const chips = document.getElementById('pgChips');
+            if (!hero || !head) return;
+            const groupOf = {}, el = {};
+            Object.keys(GROUPS).forEach(function (g) {
+                GROUPS[g].forEach(function (id) {
+                    const e = id === '__hero' ? hero : document.getElementById(id);
+                    if (!e) return;
+                    e.classList.add('pg'); groupOf[id] = g; el[id] = e;
+                });
+            });
+            document.body.classList.add('paged');
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+            function idFromHash(h) {
+                let id = String(h || '').replace(/^#/, '');
+                if (id === '' || id === 'body') return '__hero';
+                if (id.indexOf('news-') === 0) return 'news';
+                if (id === 'heart-write') return 'heart';
+                return groupOf[id] ? id : null;
+            }
+            function toTop() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+
+            function show(id) {
+                const g = groupOf[id];
+                const ids = g === 'home' ? GROUPS.home : [id];
+                Object.keys(el).forEach(function (k) { el[k].classList.toggle('pg-on', ids.indexOf(k) >= 0); });
+                document.body.classList.toggle('pg-inner', g !== 'home');
+                if (g === 'home') { head.hidden = true; }
+                else {
+                    const first = el[GROUPS[g].filter(function (k) { return el[k]; })[0]];
+                    first.parentNode.insertBefore(head, first);
+                    const list = GROUPS[g].filter(function (k) { return el[k] && CHIPS[k]; });
+                    chips.innerHTML = list.length > 1 ? list.map(function (k) {
+                        return '<a href="#' + k + '" role="tab" aria-selected="' + (k === id) + '"' + (k === id ? ' class="on"' : '') +
+                            '><svg class="ic"><use href="#' + CHIPS[k][0] + '"/></svg>' + CHIPS[k][1] + '</a>';
+                    }).join('') : '';
+                    head.hidden = false;
+                    const on = chips.querySelector('.on');
+                    chips.scrollLeft = on ? Math.max(0, on.offsetLeft - chips.offsetLeft - 16) : 0;
+                }
+                document.querySelectorAll('[data-pg]').forEach(function (a) { a.classList.toggle('on', a.dataset.pg === g); });
+                window.pgHash = id === '__hero' ? '' : '#' + id;
+                settle(id);
+            }
+            // Басты беттің ішіндегі бөлімге сілтеме болса – соған, әйтпесе беттің басына
+            function settle(id) {
+                if (groupOf[id] === 'home' && id !== '__hero') el[id].scrollIntoView({ behavior: 'instant', block: 'start' });
+                else toTop();
+            }
+            // Браузер #сілтемеге өзі айналдырып жібереді – одан кейін қайта түзетеміз
+            function settleLater(id) { setTimeout(function () { settle(id); }, 0); setTimeout(function () { settle(id); }, 120); }
+
+            // Ішкі сілтемелерді ұстап алып, бетті ауыстырамыз
+            document.addEventListener('click', function (e) {
+                if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+                const a = e.target.closest && e.target.closest('a[href^="#"]');
+                if (!a) return;
+                const href = a.getAttribute('href');
+                const id = idFromHash(href);
+                if (!id) return;
+                e.preventDefault();
+                if (location.hash !== href) { try { history.pushState(null, '', href === '#body' ? location.pathname + location.search : href); } catch (x) {} }
+                show(id);
+            });
+            window.addEventListener('popstate', function () { const id = idFromHash(location.hash); if (id) { show(id); settleLater(id); } });
+            window.addEventListener('hashchange', function () { const id = idFromHash(location.hash); if (id) { show(id); settleLater(id); } });
+
+            const first = idFromHash(location.hash) || '__hero';
+            show(first);
+            window.addEventListener('load', function () { settleLater(first); });
+        })();
     </script>
 </body>
 </html>
