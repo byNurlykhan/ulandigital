@@ -804,6 +804,109 @@
         .u-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
         .u-reveal.in { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { .u-reveal { opacity: 1; transform: none; transition: none; } .u-float, .ulant-float, .u-spark { animation: none; } }
+        /* ============ 2026 ЖАҢА КЕЛБЕТ: Apple стиліндегі мөлдір «шыны» ============ */
+        body { background:
+            radial-gradient(70% 45% at 0% 0%, #DCEBFF 0%, rgba(220,235,255,0) 70%),
+            radial-gradient(60% 40% at 100% 25%, #FFE3F1 0%, rgba(255,227,241,0) 70%),
+            radial-gradient(70% 45% at 20% 100%, #E3FFF1 0%, rgba(227,255,241,0) 70%),
+            #F6F5FB fixed; }
+        .gl { position: relative; overflow: hidden; border-radius: 24px; background: rgba(255,255,255,.6);
+            -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
+            border: 1px solid rgba(255,255,255,.85);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35), 0 12px 30px -18px rgba(40,40,110,.38); }
+        .gl::before { content: ''; position: absolute; inset: 0 0 55% 0; border-radius: inherit; pointer-events: none;
+            background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0)); }
+        .gl > * { position: relative; }
+        .c-sky { background: rgba(205,232,255,.66); } .c-pink { background: rgba(255,214,233,.66); }
+        .c-yel { background: rgba(255,236,180,.66); } .c-lav { background: rgba(228,220,255,.7); }
+        .c-mint { background: rgba(206,244,225,.66); } .c-peach { background: rgba(255,222,200,.66); }
+
+        .hub { padding: calc(84px + env(safe-area-inset-top)) 0 28px; }
+        @media (min-width: 900px) { .hub { padding-top: 108px; padding-bottom: 56px; } }
+        body.pg-inner .hub.pg-on { padding-top: 14px !important; }
+        .hub-wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+        .hb-title { font-weight: 900; font-size: clamp(30px, 6vw, 44px); letter-spacing: -.02em; line-height: 1.1; }
+        .hb-sub { color: var(--ink2); font-weight: 800; font-size: 15.5px; margin: 4px 0 14px; }
+
+        /* Басты: Балақай мен оның сөзі екі бөлек бағанда, мәтін суретке түспейді */
+        .hb-hello { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; min-height: 150px; padding: 14px 6px 0 16px;
+            border-radius: 28px; overflow: hidden; background: linear-gradient(160deg, #CFEFFF 0%, #E4DCFF 60%, #FFE0EE 100%);
+            border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 14px 34px -20px rgba(60,40,160,.5); }
+        .hb-say { align-self: center; justify-self: start; max-width: 230px; padding: 10px 14px 11px; border-radius: 18px; background: rgba(255,255,255,.75);
+            -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 8px 20px -12px rgba(40,30,120,.5); }
+        .hb-say b { display: block; font-size: 17px; font-weight: 900; line-height: 1.2; }
+        .hb-say span { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink2); margin-top: 2px; }
+        .hb-hello img { width: 124px; height: auto; display: block; }
+        @media (min-width: 768px) { .hb-hello { min-height: 230px; padding: 20px 30px 0 34px; } .hb-hello img { width: 200px; } .hb-say { max-width: 360px; padding: 16px 22px; } .hb-say b { font-size: 26px; } .hb-say span { font-size: 17px; } }
+        .hb-live { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 14px; background: rgba(255,246,214,.75); }
+        .hb-live p { font-size: 14px; font-weight: 800; color: #6B4A00; line-height: 1.3; }
+        .hb-live b { font-size: 16px; color: var(--ink); }
+        .hb-dot { width: 9px; height: 9px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 4px #D3F5E4; flex-shrink: 0; }
+
+        /* Батырмалар тақтасы */
+        .hb-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        @media (min-width: 768px) { .hb-tiles { gap: 14px; margin-top: 14px; } .hb-tiles.four { grid-template-columns: repeat(4, 1fr); } .hb-tiles.three { grid-template-columns: repeat(3, 1fr); } }
+        .hb-tile { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 6px; min-height: 120px; padding: 10px 12px 12px;
+            color: var(--ink); text-align: left; font-family: inherit; cursor: pointer; transition: transform .15s ease; width: 100%; }
+        .hb-tile:active { transform: scale(.97); }
+        @media (hover: hover) { .hb-tile:hover { transform: translateY(-2px); } }
+        .hb-tile img { width: 64px; height: 64px; object-fit: contain; display: block; }
+        .hb-tile img.kaspi { width: 50px; height: 50px; border-radius: 14px; margin: 6px 0 4px; }
+        .hb-tile b { display: block; font-size: 16.5px; font-weight: 900; line-height: 1.15; }
+        .hb-tile small { display: block; font-size: 12.5px; font-weight: 800; opacity: .75; line-height: 1.25; margin-top: 2px; }
+        .hb-tile.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 14px; min-height: 92px; }
+        .hb-tile.wide img { width: 124px; height: 80px; }
+        @media (min-width: 768px) { .hb-tile { min-height: 160px; padding: 14px 16px 16px; } .hb-tile img { width: 86px; height: 86px; } .hb-tile b { font-size: 19px; } .hb-tile small { font-size: 13.5px; } .hb-tile.wide img { width: 170px; height: 110px; } }
+
+        .hb-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+        .hb-mini a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px 10px; border-radius: 20px; font-size: 12.5px; font-weight: 900; text-align: center; color: var(--ink); }
+        .hb-mini img { width: 50px; height: 50px; object-fit: contain; }
+        .hb-mini img.wide { width: 74px; }
+        @media (min-width: 768px) { .hb-mini { gap: 14px; margin-top: 14px; } .hb-mini a { font-size: 14.5px; padding: 12px 6px 14px; } .hb-mini img { width: 64px; height: 64px; } .hb-mini img.wide { width: 96px; } }
+
+        .hb-help { display: flex; align-items: center; gap: 10px; margin: 8px 0 2px; background: none; border: 0; padding: 0; font-family: inherit; text-align: left; cursor: pointer; }
+        .hb-help img { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
+        .hb-help span { padding: 10px 14px; border-radius: 18px 18px 18px 6px; font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.35; }
+        .hb-safe { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 8px 14px 8px 8px; background: rgba(214,245,229,.72); color: #0D5435; }
+        .hb-safe img { width: 70px; height: 64px; object-fit: contain; flex-shrink: 0; }
+        .hb-safe b { display: block; font-size: 15.5px; font-weight: 900; }
+        .hb-safe small { display: block; font-size: 13px; font-weight: 800; line-height: 1.3; }
+
+        .hb-safehead { display: flex; align-items: center; gap: 12px; }
+        .hb-safehead img { width: 96px; height: 88px; object-fit: contain; flex-shrink: 0; }
+        .hb-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+        .hb-list > div { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 8px; }
+        .hb-list img { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
+        .hb-list p { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink2); }
+        .hb-list b { color: var(--ink); }
+        .hb-list a { color: #3B2BD9; font-weight: 900; text-decoration: underline; }
+
+        /* Жазылу */
+        .hb-subhero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 10px 10px 18px; min-height: 130px;
+            border-radius: 28px; background: linear-gradient(160deg, #FFE6A8, #FFC0DA); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 14px 34px -20px rgba(200,90,60,.45); }
+        .hb-subhero b { font-size: 20px; font-weight: 900; line-height: 1.2; color: #4A2A00; }
+        .hb-subhero img { width: 112px; height: auto; }
+        @media (min-width: 768px) { .hb-subhero { min-height: 180px; padding: 16px 24px 16px 32px; } .hb-subhero b { font-size: 30px; } .hb-subhero img { width: 160px; } }
+        .hb-perks { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+        @media (min-width: 768px) { .hb-perks { flex-direction: row; } .hb-perks > div { flex: 1; } }
+        .hb-perks > div { display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px 6px; border-radius: 18px; font-size: 14px; font-weight: 800; }
+        .hb-perks img { width: 44px; height: 44px; object-fit: contain; }
+        .hb-qr { display: none; }
+        @media (min-width: 768px) { .hb-qr { display: flex; align-items: center; gap: 20px; margin-top: 14px; padding: 16px 20px; } .hb-qr .u-qr { width: 120px; height: 120px; flex-shrink: 0; } .hb-qr p { font-size: 15.5px; font-weight: 700; color: var(--ink2); line-height: 1.5; } .hb-qr b { color: var(--ink); } }
+        .hb-hint { text-align: center; font-size: 12.5px; font-weight: 800; color: var(--ink3); margin-top: 12px; }
+
+        /* Ішкі бетте «Артқа» батырмасы */
+        .pg-back { display: inline-flex; align-items: center; gap: 4px; padding: 8px 16px 8px 10px; border-radius: 999px; font-size: 15px; font-weight: 900; color: var(--ink); }
+        .pg-back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* Төменгі мәзір: қалқып тұрған шыны капсула, Балақай белгішелерімен */
+        .u-tabbar.tb4 { grid-template-columns: repeat(4, 1fr) !important; background: rgba(255,255,255,.66) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255,255,255,.85) !important; border-radius: 28px !important; box-shadow: inset 0 1px 0 #fff, 0 16px 34px -14px rgba(40,40,110,.45) !important; }
+        .u-tabbar.tb4 a { font-size: 11.5px !important; gap: 1px !important; padding: 4px 2px 5px !important; border-radius: 20px; color: var(--ink2); }
+        .u-tabbar.tb4 img.tbi { width: 40px !important; height: 40px !important; border-radius: 0 !important; background: none !important; object-fit: contain; }
+        .u-tabbar.tb4 a.on { background: rgba(255,255,255,.95) !important; color: var(--ink) !important; font-weight: 900; box-shadow: 0 4px 14px -6px rgba(40,40,110,.45), inset 0 1px 0 #fff; }
+
     </style>
 </head>
 <body class="antialiased overflow-x-hidden" id="body">
@@ -819,103 +922,92 @@
             </a>
             <div class="u-links">
                 <a href="#body" data-pg="home">Басты</a>
-                <a href="#news" data-pg="news">Жаңалықтар</a>
-                <a href="#write-article" data-pg="write">Жазу</a>
-                <a href="#school" data-pg="learn">Оқу</a>
-                <a href="#about" data-pg="about">Біз туралы</a>
+                <a href="#learn" data-pg="learn">Оқу</a>
+                <a href="#write" data-pg="write">Жазу</a>
                 <a href="#subscribe" data-pg="subscribe">Жазылу</a>
             </div>
-            <a href="#write-article" class="u-btn u-btn-grad u-btn-sm u-nav-write"><svg class="ic"><use href="#i-pen"/></svg> Хат жазу</a>
+            <a href="#write" class="u-btn u-btn-grad u-btn-sm u-nav-write"><svg class="ic"><use href="#i-pen"/></svg> Хат жазу</a>
             <button type="button" class="u-nav-ai" onclick="openUlantChat()" aria-label="UlantAI-мен сөйлесу"><img src="balaqai_face.png" alt=""><span>UlantAI</span></button>
         </div>
     </nav>
 
     <!-- Мобильді таб-бар: әр батырма жеке бетті ашады -->
-    <div class="u-tabbar" aria-label="Мобильді мәзір">
-        <a href="#body" data-pg="home"><span class="ti"><svg class="ic"><use href="#i-home"/></svg></span>Басты</a>
-        <a href="#news" data-pg="news"><span class="ti"><svg class="ic"><use href="#i-news"/></svg></span>Жаңалық</a>
-        <a href="#write-article" class="tb-write" data-pg="write"><span class="ti"><svg class="ic"><use href="#i-pen"/></svg></span>Жазу</a>
-        <a href="#school" data-pg="learn"><span class="ti"><svg class="ic"><use href="#i-cap"/></svg></span>Оқу</a>
-        <a href="#about" data-pg="about"><span class="ti"><svg class="ic"><use href="#i-people"/></svg></span>Біз</a>
-        <a href="#subscribe" data-pg="subscribe"><span class="ti"><svg class="ic"><use href="#i-paper"/></svg></span>Жазылу</a>
+    <div class="u-tabbar tb4" aria-label="Мобильді мәзір">
+        <a href="#body" data-pg="home"><img class="tbi" src="img/stk/tab-home.webp" alt="">Басты</a>
+        <a href="#learn" data-pg="learn"><img class="tbi" src="img/stk/tab-read.webp" alt="">Оқу</a>
+        <a href="#write" data-pg="write"><img class="tbi" src="img/stk/tab-write.webp" alt="">Жазу</a>
+        <a href="#subscribe" data-pg="subscribe"><img class="tbi" src="img/stk/tab-sub.webp" alt="">Жазылу</a>
     </div>
 
     <!-- Ішкі беттің басы: бөлім ішіндегі ауыстырғыштар (JS толтырады) -->
-    <div id="pgHead" class="pg-head" hidden><div class="u-wrap"><div class="pg-chips" id="pgChips" role="tablist"></div></div></div>
+    <div id="pgHead" class="pg-head" hidden><div class="u-wrap"><a id="pgBack" class="pg-back gl" href="#learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="pgBackTxt">Оқу</span></a></div></div>
 
-    <!-- ============ HERO ============ -->
-    <header class="u-hero">
-        <div class="u-wrap">
-            <div class="u-hero-card">
-                <span class="u-cloud" style="width:180px;height:60px;top:8%;right:6%"></span>
-                <span class="u-cloud" style="width:120px;height:44px;top:30%;right:30%;opacity:.5"></span>
-                <span class="u-cloud" style="width:220px;height:70px;bottom:-20px;left:-40px;opacity:.6"></span>
-                <span class="u-spark" style="top:12%;left:52%">✦</span>
-                <span class="u-spark" style="top:58%;right:8%;animation-delay:.8s">✦</span>
-                <span class="u-spark" style="bottom:14%;left:44%;font-size:18px;animation-delay:1.4s">✦</span>
-
-                <div class="u-hero-text">
-                    <span class="u-chip"><svg class="ic"><use href="#i-star"/></svg> 1930 жылдан бері · 96 жылдық тарих</span>
-                    <h1 class="u-h1">Сенің сөзің –<br><span class="u-grad-text">елдің үні!</span></h1>
-                    <p class="u-lead" style="max-width:560px;color:#3F3A5C">
-                        Еліміздің бас балалар газеті сенің шығармашылығың мен ой-пікіріңді күтеді. Мақалаңды жолда, сырыңмен бөліс, тарихтың бір бөлшегіне айнал!
-                    </p>
-                    <div class="u-hero-btns">
-                        <a href="#write-article" class="u-btn u-btn-grad"><svg class="ic"><use href="#i-pen"/></svg> Мақала жолдау</a>
-                        <a href="#anonymous-zone" class="u-btn u-btn-soft"><svg class="ic"><use href="#i-love"/></svg> Сырласу бөлмесі</a>
-                    </div>
-                </div>
-
-                <div class="u-hero-art">
-                    <div class="u-bubble u-float">Сәлем, досым! <svg class="ic"><use href="#i-hand"/></svg></div>
-                    <img class="boy" src="balaqai.png" alt="Ұлан балақайы қол бұлғап тұр" fetchpriority="high">
-                </div>
+    <!-- ============ БАСТЫ: Балақай және төрт үлкен есік ============ -->
+    <header class="u-hero hub">
+        <div class="hub-wrap">
+            <div class="hb-hello">
+                <div class="hb-say"><b>Сәлем! Мен Балақаймын</b><span>Бүгін не істейміз, ә?</span></div>
+                <img src="balaqai.png" alt="Балақай қол бұлғап тұр" fetchpriority="high">
             </div>
-
-            <!-- Бенто виджеттер -->
-            <div class="u-bento">
-                <div class="u-card u-pad u-reveal">
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-                        <h3 class="u-h3">«Ұлан» бүгін</h3>
-                        <span class="u-chip green">● Онлайн</span>
-                    </div>
-                    <div class="u-stat-grid">
-                        <div class="u-stat"><div class="k"><svg class="ic"><use href="#i-cal"/></svg> Тарихы</div><div class="v">96 жыл</div></div>
-                        <div class="u-stat"><div class="k"><svg class="ic"><use href="#i-pen"/></svg> Авторлар</div><div class="v">50К+</div></div>
-                        <div class="u-live"><span class="u-dot"></span><span>Қазір платформада <b><span id="liveCount">13</span> оқушы</b> хат жазып жатыр...</span></div>
-                    </div>
-                </div>
-
-                <div class="u-card u-pad u-reveal">
-                    <h3 class="u-h3" style="margin-bottom:16px">Не істейміз? <svg class="ic"><use href="#i-rocket"/></svg></h3>
-                    <div class="u-actions">
-                        <a href="#news" class="u-action"><span class="u-tile t-blue"><svg class="ic"><use href="#i-news"/></svg></span>Жаңалық</a>
-                        <a href="#write-article" class="u-action"><span class="u-tile t-orange"><svg class="ic"><use href="#i-pen"/></svg></span>Мақала жаз</a>
-                        <a href="#anonymous-zone" class="u-action"><span class="u-tile t-pink"><svg class="ic"><use href="#i-love"/></svg></span>Сырлас</a>
-                        <button type="button" onclick="openUlantChat()" class="u-action"><span class="u-tile t-lav"><svg class="ic"><use href="#i-chat"/></svg></span>UlantAI</button>
-                        <a href="#certificate" class="u-action"><span class="u-tile t-yellow"><svg class="ic"><use href="#i-medal"/></svg></span>Сертификат</a>
-                        <a href="#best-reporter" class="u-action"><span class="u-tile t-green"><svg class="ic"><use href="#i-trophy"/></svg></span>Үздік тілші</a>
-                        <a href="#school" class="u-action"><span class="u-tile t-purple"><svg class="ic"><use href="#i-cap"/></svg></span>Мектеп</a>
-                        <a href="#news" onclick="scOpen(); return false;" class="u-action"><span class="u-tile t-lime"><svg class="ic"><use href="#i-school"/></svg></span>Мектебім</a>
-                    </div>
-                </div>
-
-                <div class="u-card u-pad u-reveal" style="display:flex;flex-direction:column;gap:12px">
-                    <h3 class="u-h3">Газетке жазыл <svg class="ic"><use href="#i-paper"/></svg></h3>
-                    <a href="https://ulan.kazgazeta.kz/subscribe" target="_blank" rel="noopener" class="u-sub-card u-sub-pdf">
-                        <span class="u-tile sm" style="background:rgba(255,255,255,.25);box-shadow:none"><svg class="ic"><use href="#i-doc"/></svg></span>
-                        <div><div class="t">PDF нұсқасына жазыл</div><div class="s">«Ұланды» онлайн оқы</div></div>
-                        <span class="u-arrow">→</span>
-                    </a>
-                    <a href="https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR" target="_blank" rel="noopener" class="u-sub-card u-sub-kaspi">
-                        <img src="kaspi_logo.png" alt="Kaspi.kz" style="width:44px;height:44px;border-radius:12px;flex-shrink:0">
-                        <div><div class="t">Kaspi арқылы жазыл</div><div class="s">Қағаз газетті үйіңе жеткізіп ал</div></div>
-                        <span class="u-arrow">→</span>
-                    </a>
-                </div>
+            <a href="#certificate" class="hb-live gl hidden" id="hbLive"><span class="hb-dot"></span><p><b class="js-cert-count">0</b> адам Медиа мектептің сертификатын алды</p></a>
+            <div class="hb-tiles four">
+                <a href="#learn" class="hb-tile gl c-sky"><img src="img/stk/read-glasses.webp" alt=""><span><b>Оқы</b><small>жаңалық, хат, сабақ</small></span></a>
+                <a href="#write" class="hb-tile gl c-pink"><img src="img/stk/big-pen.webp" alt=""><span><b>Жаз</b><small>мақала, сыр, хат</small></span></a>
+                <a href="#subscribe" class="hb-tile gl c-yel"><img src="img/stk/news-joy.webp" alt=""><span><b>Жазыл</b><small>газет үйіңе келеді</small></span></a>
+                <button type="button" onclick="openUlantChat()" class="hb-tile gl c-lav"><img src="img/stk/question.webp" alt=""><span><b>Ұлантайдан сұра</b><small>жазуға көмектеседі</small></span></button>
+            </div>
+            <div class="hb-mini">
+                <a href="#editorial-team" class="gl"><img src="img/stk/editorial.webp" alt="" class="wide">Редакция</a>
+                <a href="#best-reporter" class="gl"><img src="img/stk/trophy.webp" alt="">Үздік тілші</a>
+                <a href="#about" class="gl"><img src="img/stk/clock.webp" alt="">Тарихы</a>
+                <a href="#safety" class="gl"><img src="img/stk/shield.webp" alt="">Қауіпсіз</a>
             </div>
         </div>
     </header>
+
+    <!-- ============ ОҚУ: барлық оқитын бөлім батырма болып тұр ============ -->
+    <section id="learn" class="hub">
+        <div class="hub-wrap">
+            <h1 class="hb-title">Оқу</h1>
+            <p class="hb-sub">Не оқығың келеді? Таңда</p>
+            <div class="hb-tiles three">
+                <a href="#news" class="hb-tile gl c-sky"><img src="img/stk/news-coffee.webp" alt=""><span><b>Жаңалықтар</b><small>мектептерден</small></span></a>
+                <a href="#heart" class="hb-tile gl c-lav"><img src="img/stk/envelope.webp" alt=""><span><b>Ай хаттары</b><small>айдың ең жылы хаттары</small></span></a>
+                <a href="#school" class="hb-tile gl c-yel"><img src="img/stk/reporter-mic.webp" alt=""><span><b>Медиа мектеп</b><small>тілші болып көр</small></span></a>
+                <a href="#certificate" class="hb-tile gl c-peach"><img src="img/stk/medal.webp" alt=""><span><b>Сертификат</b><small>өз атыңмен ал</small></span></a>
+                <a href="#best-reporter" class="hb-tile gl c-mint"><img src="img/stk/star.webp" alt=""><span><b>Үздік тілші</b><small>айдың жұлдызы</small></span></a>
+                <a href="#about" class="hb-tile gl c-pink"><img src="img/stk/map.webp" alt=""><span><b>«Ұлан» тарихы</b><small>1930 жылдан бері</small></span></a>
+                <a href="#editorial-team" class="hb-tile gl wide"><img src="img/stk/editorial.webp" alt=""><span><b>Редакция</b><small>газетті кімдер жасайтынын біл</small></span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ЖАЗУ: жазудың барлық жолы ============ -->
+    <section id="write" class="hub">
+        <div class="hub-wrap">
+            <h1 class="hb-title">Жазу</h1>
+            <button type="button" class="hb-help" onclick="openUlantChat()"><img src="img/stk/idea.webp" alt=""><span class="gl">Ойыңда бірдеңе жүр ме? Таңда, бірге жазайық! Көмек керек болса, мені бас</span></button>
+            <div class="hb-tiles two">
+                <a href="#write-article" class="hb-tile gl c-pink"><img src="img/stk/writing.webp" alt=""><span><b>Мақала жаз</b><small>газетке шығады, астында өз атың тұрады</small></span></a>
+                <button type="button" onclick="scOpen()" class="hb-tile gl c-sky"><img src="img/stk/newspaper.webp" alt=""><span><b>Мектебімнің жаңалығы</b><small>70 сөз бен бір сурет</small></span></button>
+                <a href="#anonymous-zone" class="hb-tile gl c-lav"><img src="img/stk/diary-lock.webp" alt=""><span><b>«Ержеттім... Бойжеттім...»</b><small>есімсіз сыр айт</small></span></a>
+                <a href="#heart-write" class="hb-tile gl c-yel"><img src="img/stk/mailbox.webp" alt=""><span><b>Жүректен жүрекке</b><small>есім жазбай хат жібер</small></span></a>
+            </div>
+            <a href="#safety" class="hb-safe gl"><img src="img/stk/shield.webp" alt=""><span><b>Атыңды ешкім көрмейді</b><small>Сыр мен хатқа есім жазбайсың. Әр жазбаны алдымен редакция оқиды</small></span></a>
+        </div>
+    </section>
+
+    <!-- ============ ҚАУІПСІЗДІК ============ -->
+    <section id="safety" class="hub">
+        <div class="hub-wrap">
+            <div class="hb-safehead"><img src="img/stk/shield.webp" alt=""><div><h1 class="hb-title">Мұнда қауіпсіз</h1><p class="hb-sub">Сен жазған әр сөзге біз жауаптымыз</p></div></div>
+            <div class="hb-list">
+                <div class="gl"><img src="img/stk/newspaper.webp" alt=""><p><b>Әр жазбаны алдымен редакция оқиды.</b> Тексерілмеген мақала да, хат та сайтқа шықпайды.</p></div>
+                <div class="gl"><img src="img/stk/diary-lock.webp" alt=""><p><b>Сыр мен хатқа есім жазбайсың.</b> Кері байланыс қалдырсаң, оны тек редакция көреді. Оқырман сенің кім екеніңді білмейді.</p></div>
+                <div class="gl"><img src="img/stk/phone.webp" alt=""><p><b>Қиын жағдайда жалғыз қалма.</b> Балалардың тегін сенім телефонына хабарлас, <a href="tel:111">111</a>.</p></div>
+            </div>
+        </div>
+    </section>
 
     <!-- ============ ULANTAI – ВИРТУАЛДЫ БАЛАҚАЙ ============ -->
     <section id="ulantai" class="u-section">
@@ -1312,29 +1404,28 @@
         </div>
     </section>
 
-    <!-- ============ KASPI.KZ АРҚЫЛЫ ЖАЗЫЛУ ============ -->
-    <section id="subscribe" class="u-section" style="padding-top:0">
-        <div class="u-wrap" style="max-width:1000px">
-            <div class="u-card u-reveal" style="padding:28px;background:linear-gradient(150deg,#FFFFFF 0%,#FFF1EE 100%)">
-                <div class="u-subscribe">
-                    <div class="u-qr">
-<svg viewBox="0 0 37 37" class="w-full h-full"><path class="qrline" stroke="#1c1633" d="M2 2.5h7m2 0h3m1 0h4m1 0h1m1 0h2m1 0h2m1 0h7m-33 1h1m5 0h1m2 0h1m3 0h5m2 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m2 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h1m3 0h3m1 0h1m-24 1h1m1 0h5m2 0h2m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h5m-27 1h1m2 0h3m5 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m-30 1h4m1 0h1m1 0h1m1 0h2m3 0h4m1 0h3m1 0h2m2 0h1m1 0h2m-32 1h2m1 0h2m3 0h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h3m-31 1h1m2 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m-31 1h1m1 0h2m4 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h5m1 0h4m-33 1h1m2 0h1m2 0h5m4 0h1m2 0h1m6 0h2m2 0h3m-28 1h2m5 0h4m5 0h11m-30 1h1m2 0h4m2 0h2m1 0h3m4 0h1m1 0h1m2 0h1m1 0h4m1 0h1m-29 1h2m3 0h1m1 0h2m1 0h4m1 0h5m2 0h2m1 0h3m-32 1h4m1 0h5m1 0h1m3 0h1m1 0h1m2 0h2m3 0h1m1 0h2m1 0h2m-30 1h4m3 0h1m3 0h1m1 0h1m5 0h4m2 0h4m-27 1h3m1 0h2m2 0h2m2 0h2m4 0h1m5 0h2m1 0h1m-32 1h4m3 0h1m3 0h3m1 0h6m1 0h6m2 0h1m1 0h1m-33 1h1m3 0h1m1 0h2m1 0h1m5 0h4m1 0h1m5 0h1m1 0h1m2 0h1m-32 1h1m2 0h1m3 0h1m2 0h6m2 0h1m1 0h2m3 0h2m1 0h5m-33 1h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h2m7 0h6m1 0h1m1 0h1m-25 1h2m2 0h1m2 0h7m1 0h2m3 0h1m1 0h2m-32 1h7m2 0h1m1 0h2m2 0h2m6 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h1m1 0h1m7 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m2 0h2m1 0h4m2 0h1m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m2 0h5m1 0h2m3 0h4m1 0h1m2 0h1m1 0h1m-31 1h7m1 0h1m1 0h1m1 0h1m7 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1"/></svg>
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:14px">
-                        <span class="u-chip orange"><svg class="ic"><use href="#i-paper"/></svg> Жазылу</span>
-                        <h2 class="u-h2" style="font-size:clamp(26px,4vw,42px)">«Ұлан» газетіне жазыл</h2>
-                        <p class="u-lead" style="font-size:15.5px">Қағаз газетті үйіңе жеткізіп ал! QR кодты <b>Kaspi.kz</b> қолданбасының камерасымен сканерле немесе төмендегі батырманы бас. «Ұлан» газетін таңда – жазылым бірден ресімделеді.</p>
-                        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
-                            <a href="https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR" target="_blank" rel="noopener" class="u-btn u-btn-kaspi">
-                                <img src="kaspi_logo.png" alt="" style="width:26px;height:26px;border-radius:7px;background:#fff">
-                                Kaspi.kz арқылы жазылу →
-                            </a>
-                            <a href="https://ulan.kazgazeta.kz/subscribe" target="_blank" rel="noopener" class="u-btn u-btn-ghost"><svg class="ic"><use href="#i-doc"/></svg> PDF нұсқасы</a>
-                        </div>
-                        <p class="u-hint"><svg class="ic"><use href="#i-lock"/></svg> Қауіпсіз төлем · Kaspi.kz ресми бетіне бағыттайды</p>
-                    </div>
-                </div>
+    <!-- ============ ЖАЗЫЛУ ============ -->
+    <section id="subscribe" class="hub">
+        <div class="hub-wrap">
+            <h1 class="hb-title">Жазылу</h1>
+            <div class="hb-subhero"><b>«Ұлан» газетін үйіңе жеткізіп ал</b><img src="img/stk/tab-sub.webp" alt=""></div>
+            <div class="hb-tiles four">
+                <a href="https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR" target="_blank" rel="noopener" class="hb-tile gl c-yel"><img src="kaspi_logo.png" alt="Kaspi.kz" class="kaspi"><span><b>Kaspi арқылы жазылу</b><small>жазылым бірден ресімделеді</small></span></a>
+                <a href="https://wa.me/?text=%D0%90%D0%BD%D0%B0%D1%88%D1%8B%D0%BC%2C%20%D3%99%D0%BA%D0%B5%D1%88%D1%96%D0%BC%2C%20%C2%AB%D2%B0%D0%BB%D0%B0%D0%BD%C2%BB%20%D0%B3%D0%B0%D0%B7%D0%B5%D1%82%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D1%8B%D0%BF%20%D0%B1%D0%B5%D1%80%D1%88%D1%96%21%20Kaspi%20%D0%B0%D1%80%D2%9B%D1%8B%D0%BB%D1%8B%20%D0%B1%D1%96%D1%80%D0%B4%D0%B5%D0%BD%20%D1%80%D0%B5%D1%81%D1%96%D0%BC%D0%B4%D0%B5%D0%BB%D0%B5%D0%B4%D1%96%2C%20%D1%81%D1%96%D0%BB%D1%82%D0%B5%D0%BC%D0%B5%D1%81%D1%96%20%D0%BE%D1%81%D1%8B%20https%3A//kaspi.kz/pay/KAZAKHGAZETTERI%3F9446%3D3%26started_from%3DQR" target="_blank" rel="noopener" class="hb-tile gl c-mint"><img src="img/stk/phone-heart.webp" alt=""><span><b>Ата-анаға жібер</b><small>WhatsApp арқылы</small></span></a>
+                <a href="https://ulan.kazgazeta.kz/subscribe" target="_blank" rel="noopener" class="hb-tile gl c-sky"><img src="img/stk/laptop.webp" alt=""><span><b>PDF газет</b><small>телефоннан оқы</small></span></a>
+                <a href="#editorial-team" class="hb-tile gl c-lav"><img src="img/stk/phone.webp" alt=""><span><b>Байланыс</b><small>сұрағың болса жаз</small></span></a>
             </div>
+            <div class="hb-perks">
+                <div class="gl"><img src="img/stk/bike.webp" alt="">Қағаз газетті үйіңе әкеліп береді</div>
+                <div class="gl"><img src="img/stk/newspaper.webp" alt="">Мақалаң шықса, оны қағаз газеттен оқисың</div>
+            </div>
+            <div class="hb-qr gl">
+                <div class="u-qr">
+<svg viewBox="0 0 37 37" class="w-full h-full"><path class="qrline" stroke="#1c1633" d="M2 2.5h7m2 0h3m1 0h4m1 0h1m1 0h2m1 0h2m1 0h7m-33 1h1m5 0h1m2 0h1m3 0h5m2 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m2 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h1m3 0h3m1 0h1m-24 1h1m1 0h5m2 0h2m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h5m-27 1h1m2 0h3m5 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m-30 1h4m1 0h1m1 0h1m1 0h2m3 0h4m1 0h3m1 0h2m2 0h1m1 0h2m-32 1h2m1 0h2m3 0h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h3m-31 1h1m2 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m-31 1h1m1 0h2m4 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h5m1 0h4m-33 1h1m2 0h1m2 0h5m4 0h1m2 0h1m6 0h2m2 0h3m-28 1h2m5 0h4m5 0h11m-30 1h1m2 0h4m2 0h2m1 0h3m4 0h1m1 0h1m2 0h1m1 0h4m1 0h1m-29 1h2m3 0h1m1 0h2m1 0h4m1 0h5m2 0h2m1 0h3m-32 1h4m1 0h5m1 0h1m3 0h1m1 0h1m2 0h2m3 0h1m1 0h2m1 0h2m-30 1h4m3 0h1m3 0h1m1 0h1m5 0h4m2 0h4m-27 1h3m1 0h2m2 0h2m2 0h2m4 0h1m5 0h2m1 0h1m-32 1h4m3 0h1m3 0h3m1 0h6m1 0h6m2 0h1m1 0h1m-33 1h1m3 0h1m1 0h2m1 0h1m5 0h4m1 0h1m5 0h1m1 0h1m2 0h1m-32 1h1m2 0h1m3 0h1m2 0h6m2 0h1m1 0h2m3 0h2m1 0h5m-33 1h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h2m7 0h6m1 0h1m1 0h1m-25 1h2m2 0h1m2 0h7m1 0h2m3 0h1m1 0h2m-32 1h7m2 0h1m1 0h2m2 0h2m6 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h1m1 0h1m7 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m2 0h2m1 0h4m2 0h1m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m2 0h5m1 0h2m3 0h4m1 0h1m2 0h1m1 0h1m-31 1h7m1 0h1m1 0h1m1 0h1m7 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1"/></svg>
+                </div>
+                <p><b>Компьютерден отырсың ба?</b> Kaspi.kz қолданбасының камерасымен осы кодты сканерле де, «Ұлан» газетін таңда.</p>
+            </div>
+            <p class="hb-hint">Төлем Kaspi.kz ресми бетінде өтеді</p>
         </div>
     </section>
 
@@ -2129,18 +2220,6 @@
             }, 4500);
         }
 
-        // === «Қазір платформада N оқушы...» – жанды санауыш (7–78, әр 20–30 сек) ===
-        function startLiveCounter() {
-            const el = document.getElementById('liveCount');
-            if (!el) return;
-            const rnd = () => Math.floor(Math.random() * (78 - 7 + 1)) + 7;
-            el.textContent = rnd();
-            (function tick() {
-                const delay = 20000 + Math.floor(Math.random() * 10001); // 20–30 сек
-                setTimeout(() => { el.textContent = rnd(); tick(); }, delay);
-            })();
-        }
-
         // === ШЫНАЙЫ АШЫҚ СТАТИСТИКА (сертификат саны, жаңалық оқылымы) ===
         let publicStats = { visitsToday: 0, visitsTotal: 0, certCount: 0, newsViews: {} };
 
@@ -2166,6 +2245,11 @@
         function applyPublicStats() {
             const cc = document.getElementById('certCountPublic');
             if (cc) cc.textContent = publicStats.certCount || 0;
+            // Басты беттегі шынайы сан: Медиа мектеп сертификатын алғандар
+            const n = Number(publicStats.certCount) || 0;
+            document.querySelectorAll('.js-cert-count').forEach(function (e) { e.textContent = n; });
+            const live = document.getElementById('hbLive');
+            if (live) live.classList.toggle('hidden', n <= 0);
             // Жаңалық карточкаларындағы 👁 сандарын жаңарту
             if (Array.isArray(allNews) && allNews.length) renderNews(allNews);
         }
@@ -3726,7 +3810,7 @@
         }
 
         // === БАСТАПҚЫ ЖҮКТЕУ ===
-        document.addEventListener('DOMContentLoaded', function() { loadNews(); pingVisit(); startLiveCounter(); startUlantBubble(); loadPublicStats(); initCertificate(); loadBestReporter(); });
+        document.addEventListener('DOMContentLoaded', function() { loadNews(); pingVisit(); startUlantBubble(); loadPublicStats(); initCertificate(); loadBestReporter(); });
         // #admin хэшімен де кабинетті ашуға болады
         if (location.hash === '#admin') openAdmin();
     </script>
@@ -4427,34 +4511,31 @@
         }
     </script>
     <script>
-        // ============ БЕТТЕР: сайтты қосымшадағыдай бөлімдерге бөлеміз ============
-        // Әр топ – жеке бет. Ішінде бірнеше бөлім болса, жоғарыда ауыстырғыш шығады.
+        // ============ БЕТТЕР: төрт таб, әр табтың батырмалар тақтасы ============
+        // Таб ашылғанда сол бөлімнің барлық блогы батырма болып тұрады.
+        // Батырма басылса блок ашылады, жоғарыда «Артқа» шығады.
         // Ескі сілтемелер (#news, #heart, #subscribe...) бұрынғыдай жұмыс істейді.
         (function () {
-            const GROUPS = {
-                home:  ['__hero', 'ulantai', 'best-reporter'],
-                news:  ['news'],
-                write: ['write-article', 'anonymous-zone', 'heart'],
-                learn: ['school', 'certificate'],
-                about: ['about', 'editorial-team'],
-                subscribe: ['subscribe']
-            };
-            const CHIPS = {
-                'write-article': ['i-pen', 'Мақала жолдау'], 'anonymous-zone': ['i-love', 'Сырласу'], 'heart': ['i-heart', 'Жүректен жүрекке'],
-                'school': ['i-cap', 'Медиа мектеп'], 'certificate': ['i-medal', 'Сертификат'],
-                'about': ['i-cal', 'Тарихы'], 'editorial-team': ['i-people', 'Редакция'], 'subscribe': ['i-paper', 'Жазылу']
+            const HUB = { home: '__hero', learn: 'learn', write: 'write', subscribe: 'subscribe' };
+            const NAME = { home: 'Басты', learn: 'Оқу', write: 'Жазу', subscribe: 'Жазылу' };
+            // бет: [таб, элементтің id-і (басқаша болса)]
+            const R = {
+                '__hero': ['home'], 'safety': ['home'], 'ulantai': ['home'],
+                'learn': ['learn'], 'news': ['learn'], 'heart': ['learn'], 'school': ['learn'], 'certificate': ['learn'],
+                'best-reporter': ['learn'], 'about': ['learn'], 'editorial-team': ['learn'],
+                'write': ['write'], 'write-article': ['write'], 'anonymous-zone': ['write'], 'heart-write': ['write', 'heart'],
+                'subscribe': ['subscribe']
             };
             const hero = document.querySelector('header.u-hero');
             const head = document.getElementById('pgHead');
-            const chips = document.getElementById('pgChips');
-            if (!hero || !head) return;
-            const groupOf = {}, el = {};
-            Object.keys(GROUPS).forEach(function (g) {
-                GROUPS[g].forEach(function (id) {
-                    const e = id === '__hero' ? hero : document.getElementById(id);
-                    if (!e) return;
-                    e.classList.add('pg'); groupOf[id] = g; el[id] = e;
-                });
+            const back = document.getElementById('pgBack');
+            const backTxt = document.getElementById('pgBackTxt');
+            if (!hero || !head || !back) return;
+            const el = {};
+            Object.keys(R).forEach(function (id) {
+                const e = id === '__hero' ? hero : document.getElementById(R[id][1] || id);
+                if (!e) return;
+                e.classList.add('pg'); el[id] = e;
             });
             document.body.classList.add('paged');
             if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -4463,40 +4544,27 @@
                 let id = String(h || '').replace(/^#/, '');
                 if (id === '' || id === 'body') return '__hero';
                 if (id.indexOf('news-') === 0) return 'news';
-                if (id === 'heart-write') return 'heart';
-                return groupOf[id] ? id : null;
+                return el[id] ? id : null;
             }
             function toTop() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
 
             function show(id) {
-                const g = groupOf[id];
-                const ids = g === 'home' ? GROUPS.home : [id];
-                Object.keys(el).forEach(function (k) { el[k].classList.toggle('pg-on', ids.indexOf(k) >= 0); });
-                document.body.classList.toggle('pg-inner', g !== 'home');
-                if (g === 'home') { head.hidden = true; }
+                const tab = R[id][0], e = el[id], isHub = HUB[tab] === id;
+                document.querySelectorAll('.pg').forEach(function (x) { x.classList.toggle('pg-on', x === e); });
+                document.body.classList.toggle('pg-inner', !isHub);
+                if (isHub) { head.hidden = true; }
                 else {
-                    const first = el[GROUPS[g].filter(function (k) { return el[k]; })[0]];
-                    first.parentNode.insertBefore(head, first);
-                    const list = GROUPS[g].filter(function (k) { return el[k] && CHIPS[k]; });
-                    chips.innerHTML = list.length > 1 ? list.map(function (k) {
-                        return '<a href="#' + k + '" role="tab" aria-selected="' + (k === id) + '"' + (k === id ? ' class="on"' : '') +
-                            '><svg class="ic"><use href="#' + CHIPS[k][0] + '"/></svg>' + CHIPS[k][1] + '</a>';
-                    }).join('') : '';
+                    e.parentNode.insertBefore(head, e);
+                    back.setAttribute('href', tab === 'home' ? '#body' : '#' + HUB[tab]);
+                    backTxt.textContent = NAME[tab];
                     head.hidden = false;
-                    const on = chips.querySelector('.on');
-                    chips.scrollLeft = on ? Math.max(0, on.offsetLeft - chips.offsetLeft - 16) : 0;
                 }
-                document.querySelectorAll('[data-pg]').forEach(function (a) { a.classList.toggle('on', a.dataset.pg === g); });
+                document.querySelectorAll('[data-pg]').forEach(function (a) { a.classList.toggle('on', a.dataset.pg === tab); });
                 window.pgHash = id === '__hero' ? '' : '#' + id;
-                settle(id);
+                toTop();
             }
-            // Басты беттің ішіндегі бөлімге сілтеме болса – соған, әйтпесе беттің басына
-            function settle(id) {
-                if (groupOf[id] === 'home' && id !== '__hero') el[id].scrollIntoView({ behavior: 'instant', block: 'start' });
-                else toTop();
-            }
-            // Браузер #сілтемеге өзі айналдырып жібереді – одан кейін қайта түзетеміз
-            function settleLater(id) { setTimeout(function () { settle(id); }, 0); setTimeout(function () { settle(id); }, 120); }
+            // Браузер #сілтемеге өзі айналдырып жібереді, одан кейін қайта түзетеміз
+            function settleLater() { setTimeout(toTop, 0); setTimeout(toTop, 120); }
 
             // Ішкі сілтемелерді ұстап алып, бетті ауыстырамыз
             document.addEventListener('click', function (e) {
@@ -4509,13 +4577,15 @@
                 e.preventDefault();
                 if (location.hash !== href) { try { history.pushState(null, '', href === '#body' ? location.pathname + location.search : href); } catch (x) {} }
                 show(id);
+                // «Жүректен жүрекке» батырмасы бірден хат терезесін ашады
+                if (id === 'heart-write' && typeof jhOpen === 'function') setTimeout(jhOpen, 60);
             });
-            window.addEventListener('popstate', function () { const id = idFromHash(location.hash); if (id) { show(id); settleLater(id); } });
-            window.addEventListener('hashchange', function () { const id = idFromHash(location.hash); if (id) { show(id); settleLater(id); } });
+            window.addEventListener('popstate', function () { const id = idFromHash(location.hash); if (id) { show(id); settleLater(); } });
+            window.addEventListener('hashchange', function () { const id = idFromHash(location.hash); if (id) { show(id); settleLater(); } });
 
             const first = idFromHash(location.hash) || '__hero';
             show(first);
-            window.addEventListener('load', function () { settleLater(first); });
+            window.addEventListener('load', settleLater);
         })();
     </script>
 </body>
