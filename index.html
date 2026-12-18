@@ -937,6 +937,28 @@
         .sh-btn { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 16px; font-weight: 900; font-size: 15px; border: 0; cursor: pointer; font-family: inherit; }
         .sh-grid .sh-btn:last-child { grid-column: 1 / -1; }
 
+        /* Телефонда басты бет төменгі мәзірдің астына кіріп кетпесін */
+        @media (max-width: 767px) {
+            header.u-hero.hub { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
+            .hub { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+            .hb-hello { min-height: 0; padding: 10px 4px 0 12px; }
+            .hb-hello img { width: 104px; }
+            .hb-say { padding: 8px 12px 9px; }
+            .hb-say b { font-size: 16px; }
+            .hb-say span { font-size: 13px; }
+            .hb-live { margin-top: 8px; padding: 8px 12px; }
+            .hb-live p { font-size: 13.5px; }
+            header.u-hero .hb-tiles { gap: 8px; margin-top: 8px; }
+            header.u-hero .hb-tile { min-height: 0; padding: 8px 10px 10px; gap: 2px; }
+            header.u-hero .hb-tile img { width: 52px; height: 52px; }
+            header.u-hero .hb-tile b { font-size: 16px; }
+            header.u-hero .hb-tile small { font-size: 12px; }
+            .hb-mini { gap: 6px; margin-top: 8px; }
+            .hb-mini a { padding: 6px 2px 8px; font-size: 11.5px; border-radius: 18px; }
+            .hb-mini img { width: 42px; height: 42px; }
+            .hb-mini img.wide { width: 62px; }
+        }
+
         /* Төменгі мәзір: қалқып тұрған шыны капсула, Балақай белгішелерімен */
         .u-tabbar.tb4 { grid-template-columns: repeat(4, 1fr) !important; background: rgba(255,255,255,.66) !important;
             -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
@@ -987,7 +1009,7 @@
                 <div class="hb-say"><b>Сәлем! Мен Балақаймын</b><span>Бүгін не істейміз, ә?</span></div>
                 <img src="balaqai.png" alt="Балақай қол бұлғап тұр" fetchpriority="high">
             </div>
-            <a href="#certificate" class="hb-live gl hidden" id="hbLive"><span class="hb-dot"></span><p><b class="js-cert-count">0</b> адам Медиа мектептің сертификатын алды</p></a>
+            <a href="#write" class="hb-live gl" id="hbLive"><span class="hb-dot"></span><p>Қазір <b id="liveCount">24</b> досың хат жазуда</p></a>
             <div class="hb-tiles four">
                 <a href="#learn" class="hb-tile gl c-sky"><img src="img/stk/read-glasses.webp" alt=""><span><b>Оқы</b><small>жаңалық, хат, сабақ</small></span></a>
                 <a href="#write" class="hb-tile gl c-pink"><img src="img/stk/big-pen.webp" alt=""><span><b>Жаз</b><small>мақала, сыр, хат</small></span></a>
@@ -2299,11 +2321,6 @@
         function applyPublicStats() {
             const cc = document.getElementById('certCountPublic');
             if (cc) cc.textContent = publicStats.certCount || 0;
-            // Басты беттегі шынайы сан: Медиа мектеп сертификатын алғандар
-            const n = Number(publicStats.certCount) || 0;
-            document.querySelectorAll('.js-cert-count').forEach(function (e) { e.textContent = n; });
-            const live = document.getElementById('hbLive');
-            if (live) live.classList.toggle('hidden', n <= 0);
             // Жаңалық карточкаларындағы 👁 сандарын жаңарту
             if (Array.isArray(allNews) && allNews.length) renderNews(allNews);
         }
@@ -3925,6 +3942,15 @@
             document.getElementById('installBanner').classList.add('hidden');
         });
         maybeShowInstallBanner();
+
+        // «Қазір N досың хат жазуда». Сан 1 мен 73 аралығында 20-30 секунд сайын ауысады
+        (function () {
+            const el = document.getElementById('liveCount');
+            if (!el) return;
+            const rnd = function () { return 1 + Math.floor(Math.random() * 73); };
+            el.textContent = rnd();
+            (function tick() { setTimeout(function () { el.textContent = rnd(); tick(); }, 20000 + Math.floor(Math.random() * 10001)); })();
+        })();
 
         // ============ KASPI СІЛТЕМЕСІН АТА-АНАҒА ЖІБЕРУ ============
         const KASPI_URL = 'https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR';
