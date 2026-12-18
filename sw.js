@@ -1,7 +1,7 @@
 // «Ұлан digital» – қосымша (PWA) ретінде жұмыс істеуге арналған Service Worker.
 // Беттің өзі әрқашан желіден алынады (жаңа нұсқа бірден көрінеді),
 // желі болмаса – соңғы сақталған нұсқасы ашылады.
-const CACHE = 'ulan-v5';
+const CACHE = 'ulan-v6';
 const SHELL = [
   '/',
   '/balaqai.png',
@@ -10,7 +10,11 @@ const SHELL = [
   '/kaspi_logo.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/manifest.webmanifest'
+  '/manifest.webmanifest',
+  '/img/stk/tab-home.webp',
+  '/img/stk/tab-read.webp',
+  '/img/stk/tab-write.webp',
+  '/img/stk/tab-sub.webp'
 ];
 
 self.addEventListener('install', (e) => {
@@ -34,13 +38,17 @@ self.addEventListener('fetch', (e) => {
 
   // Бет (HTML): алдымен желі, болмаса – кэш
   if (req.mode === 'navigate') {
+    // Желі баяу болса 2.5 секундтан кейін сақталған нұсқаны ашамыз,
+    // сонда қосымша ашылғанда бос экран ұзақ тұрып қалмайды.
+    const net = fetch(req).then((res) => {
+      const copy = res.clone();
+      if (res.ok && url.pathname === '/') caches.open(CACHE).then((c) => c.put('/', copy));
+      return res;
+    });
+    const slow = new Promise((ok) => setTimeout(ok, 2500)).then(() => caches.match('/'));
     e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          if (res.ok && url.pathname === '/') caches.open(CACHE).then((c) => c.put('/', copy));
-          return res;
-        })
+      Promise.race([net.catch(() => caches.match('/')), slow.then((r) => r || net)])
+        .then((r) => r || net)
         .catch(() => caches.match('/'))
     );
     return;

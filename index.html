@@ -2,7 +2,9 @@
 <html lang="kk" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="color-scheme" content="light only">
+    <style>html,body{background:#F6F5FB;color-scheme:light}</style>
     <title>Ұлан digital. Жас тілшілер мен жасөспірімдер платформасы</title>
 
     <!-- Телефонға қосымша ретінде орнату (PWA) -->
@@ -35,11 +37,11 @@
     <!-- jsPDF (сертификатты PDF етіп жүктеу үшін) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <!-- QR код (карта мен сертификаттағы растау коды) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onload="window.redrawCards && redrawCards()"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer onload="window.redrawCards && redrawCards()"></script>
     <!-- Google Fonts: Inter & Climate Crisis -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Inter:wght@400;600;700;800;950&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Inter:wght@400;600;700;800;950&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
     <style>
         body {
@@ -374,8 +376,8 @@
         .u-install-txt span { font-size: 12px; font-weight: 700; color: var(--ink3); }
         .u-install .u-btn { flex-shrink: 0; padding: 10px 14px; }
         .u-install-x { background: none; border: 0; color: var(--ink3); font-size: 15px; font-weight: 900; padding: 6px; cursor: pointer; flex-shrink: 0; }
-        #installHelp:not(.hidden) { display: flex; align-items: flex-end; justify-content: center; }
-        @media (min-width: 640px) { #installHelp:not(.hidden) { align-items: center; } }
+        #installHelp:not(.hidden), #shareSheet:not(.hidden) { display: flex; align-items: flex-end; justify-content: center; }
+        @media (min-width: 640px) { #installHelp:not(.hidden), #shareSheet:not(.hidden) { align-items: center; } }
         .u-install-sheet { width: 100%; max-width: 460px; border-radius: 28px 28px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom)); box-shadow: var(--shadow-lg); }
         @media (min-width: 640px) { .u-install-sheet { border-radius: 28px; } }
         .u-steps { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-direction: column; gap: 10px; }
@@ -436,7 +438,7 @@
         .u-feature { background: var(--soft); border-radius: 18px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; text-align: center; color: var(--ink2); }
 
         /* --- Үздік тілші --- */
-        .u-best-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+        .u-best-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } .u-best-grid > * { min-width: 0; }
         @media (min-width: 1000px) { .u-best-grid { grid-template-columns: 1fr 1.6fr; gap: 20px; } }
         .u-rank { display: flex; align-items: center; gap: 12px; background: var(--soft); border-radius: 18px; padding: 10px 14px; }
         .u-rank .n { width: 34px; height: 34px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; flex-shrink: 0; background: #fff; color: var(--ink2); }
@@ -898,6 +900,42 @@
         /* Ішкі бетте «Артқа» батырмасы */
         .pg-back { display: inline-flex; align-items: center; gap: 4px; padding: 8px 16px 8px 10px; border-radius: 999px; font-size: 15px; font-weight: 900; color: var(--ink); }
         .pg-back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* Бет телефонда солға-оңға жылжымайды, тартқанда серіппедей созылмайды */
+        html, body { overflow-x: clip; overscroll-behavior-x: none; }
+        html { -webkit-text-size-adjust: 100%; }
+        @media (display-mode: standalone) { html, body { overscroll-behavior-y: none; } body { -webkit-user-select: none; user-select: none; } }
+        input, textarea, select { font-size: max(16px, 1em); }
+        a, button { touch-action: manipulation; }
+
+        /* Стикерлер жарқырап тұрсын */
+        .hb-tile img, .hb-mini img, .hb-help img, .hb-safe img, .hb-list img, .hb-perks img, .hb-safehead img, .hb-subhero img, .u-tabbar.tb4 img.tbi {
+            filter: saturate(1.2) contrast(1.06) brightness(1.03) drop-shadow(0 6px 10px rgba(50,40,140,.18)); image-rendering: auto; }
+        .hb-tile img.kaspi { filter: drop-shadow(0 6px 10px rgba(220,40,40,.18)); }
+
+        /* Ықшам футер */
+        .u-footer { padding: 22px 0 18px; margin-top: 12px; border-radius: 28px 28px 0 0; }
+        .ft-wrap { display: flex; flex-direction: column; gap: 14px; }
+        .u-footer-top { gap: 12px; }
+        .ft-ava { width: 44px !important; height: 44px !important; flex-shrink: 0; }
+        .ft-name { font-weight: 900; font-size: 16px; }
+        .ft-copy { font-size: 11.5px; font-weight: 700; line-height: 1.35; max-width: 420px; }
+        .u-footer-top > div:first-child { text-align: left; }
+        .u-footer-links { gap: 6px; }
+        .u-footer-links .u-btn { font-size: 12.5px; padding: 8px 12px; gap: 6px; box-shadow: none; }
+        .u-footer-links .u-btn .ic { width: 1.15em; height: 1.15em; }
+        .ft-bottom { border-top: 1px dashed var(--line); padding-top: 10px; text-align: center; font-size: 12px; font-weight: 700; }
+        @media (max-width: 899px) { .u-footer .js-install { display: none; } }
+        @media (min-width: 820px) { .u-footer { padding: 30px 0 22px; } .ft-name { font-size: 19px; } .ft-copy { font-size: 13px; } .u-footer-links .u-btn { font-size: 14px; padding: 10px 16px; } }
+
+        /* Орнату хабарламасы, шыны */
+        .u-install { background: rgba(255,255,255,.82) !important; -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
+            border: 1px solid rgba(255,255,255,.95) !important; border-radius: 24px !important; box-shadow: inset 0 1px 0 #fff, 0 18px 40px -14px rgba(40,20,90,.45) !important; }
+
+        /* Бөлісу терезесі */
+        .sh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .sh-btn { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 16px; font-weight: 900; font-size: 15px; border: 0; cursor: pointer; font-family: inherit; }
+        .sh-grid .sh-btn:last-child { grid-column: 1 / -1; }
 
         /* Төменгі мәзір: қалқып тұрған шыны капсула, Балақай белгішелерімен */
         .u-tabbar.tb4 { grid-template-columns: repeat(4, 1fr) !important; background: rgba(255,255,255,.66) !important;
@@ -1411,7 +1449,7 @@
             <div class="hb-subhero"><b>«Ұлан» газетін үйіңе жеткізіп ал</b><img src="img/stk/tab-sub.webp" alt=""></div>
             <div class="hb-tiles four">
                 <a href="https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR" target="_blank" rel="noopener" class="hb-tile gl c-yel"><img src="kaspi_logo.png" alt="Kaspi.kz" class="kaspi"><span><b>Kaspi арқылы жазылу</b><small>жазылым бірден ресімделеді</small></span></a>
-                <a href="https://wa.me/?text=%D0%90%D0%BD%D0%B0%D1%88%D1%8B%D0%BC%2C%20%D3%99%D0%BA%D0%B5%D1%88%D1%96%D0%BC%2C%20%C2%AB%D2%B0%D0%BB%D0%B0%D0%BD%C2%BB%20%D0%B3%D0%B0%D0%B7%D0%B5%D1%82%D1%96%D0%BD%D0%B5%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D1%8B%D0%BF%20%D0%B1%D0%B5%D1%80%D1%88%D1%96%21%20Kaspi%20%D0%B0%D1%80%D2%9B%D1%8B%D0%BB%D1%8B%20%D0%B1%D1%96%D1%80%D0%B4%D0%B5%D0%BD%20%D1%80%D0%B5%D1%81%D1%96%D0%BC%D0%B4%D0%B5%D0%BB%D0%B5%D0%B4%D1%96%2C%20%D1%81%D1%96%D0%BB%D1%82%D0%B5%D0%BC%D0%B5%D1%81%D1%96%20%D0%BE%D1%81%D1%8B%20https%3A//kaspi.kz/pay/KAZAKHGAZETTERI%3F9446%3D3%26started_from%3DQR" target="_blank" rel="noopener" class="hb-tile gl c-mint"><img src="img/stk/phone-heart.webp" alt=""><span><b>Ата-анаға жібер</b><small>WhatsApp арқылы</small></span></a>
+                <button type="button" onclick="shareKaspi()" class="hb-tile gl c-mint"><img src="img/stk/phone-heart.webp" alt=""><span><b>Ата-анаға жібер</b><small>WhatsApp не басқа мессенджер</small></span></button>
                 <a href="https://ulan.kazgazeta.kz/subscribe" target="_blank" rel="noopener" class="hb-tile gl c-sky"><img src="img/stk/laptop.webp" alt=""><span><b>PDF газет</b><small>телефоннан оқы</small></span></a>
                 <a href="#editorial-team" class="hb-tile gl c-lav"><img src="img/stk/phone.webp" alt=""><span><b>Байланыс</b><small>сұрағың болса жаз</small></span></a>
             </div>
@@ -1431,23 +1469,23 @@
 
     <!-- ============ ФУТЕР ============ -->
     <footer class="u-footer">
-        <div class="u-wrap" style="display:flex;flex-direction:column;gap:24px">
+        <div class="u-wrap ft-wrap">
             <div class="u-footer-top">
                 <div style="display:flex;align-items:center;gap:14px">
-                    <span class="u-avatar" style="width:60px;height:60px"><img src="balaqai_face.png" alt=""></span>
+                    <span class="u-avatar ft-ava"><img src="balaqai_face.png" alt=""></span>
                     <div>
-                        <div style="font-weight:900;font-size:20px">«Ұлан» газеті</div>
-                        <p class="u-muted" style="font-size:13px;font-weight:700;max-width:420px">© 1930-2026. Балалар мен жасөспірімдердің республикалық газеті. Барлық құқықтар қорғалған.</p>
+                        <div class="ft-name">«Ұлан» газеті</div>
+                        <p class="u-muted ft-copy">© 1930-2026. Балалар мен жасөспірімдердің республикалық газеті</p>
                     </div>
                 </div>
                 <div class="u-footer-links">
                     <button type="button" onclick="installApp()" class="u-btn u-btn-grad u-btn-sm js-install"><svg class="ic"><use href="#i-phone"/></svg> Телефонға орнату</button>
                     <a href="https://ulan.kazgazeta.kz/" target="_blank" rel="noopener" class="u-btn u-btn-ghost u-btn-sm"><svg class="ic"><use href="#i-globe"/></svg> Ресми сайт</a>
                     <a href="https://www.instagram.com/balamendana/" target="_blank" rel="noopener" class="u-btn u-btn-ghost u-btn-sm"><svg class="ic"><use href="#i-camera"/></svg> Instagram</a>
-                    <a href="https://chat.whatsapp.com/G9BJlwIbUFTHWYECcEBPCY" target="_blank" rel="noopener" class="u-btn u-btn-sm" style="background:#DDF7E7;color:#11893F"><svg class="ic"><use href="#i-chat"/></svg> WhatsApp «Рухани әулет»</a>
+                    <a href="https://chat.whatsapp.com/G9BJlwIbUFTHWYECcEBPCY" target="_blank" rel="noopener" class="u-btn u-btn-sm" style="background:#DDF7E7;color:#11893F"><svg class="ic"><use href="#i-chat"/></svg> WhatsApp</a>
                 </div>
             </div>
-            <div style="border-top:2px dashed var(--line);padding-top:18px;text-align:center;font-size:13px;font-weight:700" class="u-muted">
+            <div class="u-muted ft-bottom">
                 <p><button onclick="openAdmin()" style="background:none;border:0;cursor:pointer;color:var(--ink3);font-family:inherit;font-weight:800;font-size:11px;letter-spacing:.15em;text-transform:uppercase">Редакция</button></p>
             </div>
         </div>
@@ -1661,12 +1699,28 @@
         <button class="u-x" aria-label="Жабу">✕</button>
     </div>
 
+    <!-- ============ KASPI СІЛТЕМЕСІН БӨЛІСУ ============ -->
+    <div id="shareSheet" class="u-modal-bg fixed inset-0 hidden" style="z-index:75" onclick="if(event.target===this)closeShare()">
+        <div class="u-sheet u-install-sheet">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+                <img src="img/stk/phone-heart.webp" alt="" style="width:56px;height:56px;object-fit:contain">
+                <div style="flex-grow:1"><h3 class="u-h3">Ата-анаңа жібер</h3><p class="u-muted" style="font-size:13px;font-weight:700">Kaspi сілтемесі хатпен бірге барады</p></div>
+                <button onclick="closeShare()" class="u-x">✕</button>
+            </div>
+            <div class="sh-grid">
+                <a id="shWa" target="_blank" rel="noopener" class="sh-btn" style="background:#DDF7E7;color:#0E7A38">WhatsApp</a>
+                <a id="shTg" target="_blank" rel="noopener" class="sh-btn" style="background:#DDF0FF;color:#1677C9">Telegram</a>
+                <button type="button" onclick="copyShare(this)" class="sh-btn" style="background:#F1ECFF;color:#4B3BC9">Сілтемені көшіру</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ============ ТЕЛЕФОНҒА ОРНАТУ ============ -->
     <div id="installBanner" class="u-install hidden" role="dialog" aria-label="Қосымшаны орнату">
         <img src="/icons/icon-192.png" alt="" class="u-install-ic">
         <div class="u-install-txt">
-            <b>«Ұланды» телефоныңа орнат!</b>
-            <span>Қосымша сияқты бір түртіп ашылады</span>
+            <b>«Ұланды» телефоныңа орнатшы!</b>
+            <span>Экранда тұрады, бір түртсең ашылады</span>
         </div>
         <button onclick="installApp()" class="u-btn u-btn-grad u-btn-sm">Орнату</button>
         <button onclick="dismissInstall()" class="u-install-x" aria-label="Жабу">✕</button>
@@ -3849,13 +3903,17 @@
         }
 
         function installDismissedRecently() {
-            try { return Date.now() - Number(localStorage.getItem('ulan_install_dismissed') || 0) < 14 * 864e5; } catch (e) { return false; }
+            try { return Date.now() - Number(localStorage.getItem('ulan_install_dismissed') || 0) < 3 * 864e5; } catch (e) { return false; }
         }
+        // Телефоннан кірген әр балаға орнату туралы хабарлама шығады.
+        // Жапса, 3 күн мазаламаймыз.
+        let installShown = false;
         function maybeShowInstallBanner() {
-            if (isStandalone || installDismissedRecently()) return;
-            if (window.innerWidth >= 900 && !deferredInstall) return; // компьютерде тек браузер ұсынса
-            if (!deferredInstall && !isIOS) return;
-            setTimeout(function () { document.getElementById('installBanner').classList.remove('hidden'); }, 4000);
+            if (installShown || isStandalone || installDismissedRecently()) return;
+            const phone = window.innerWidth < 900 || isIOS || navigator.maxTouchPoints > 1;
+            if (!phone && !deferredInstall) return;
+            installShown = true;
+            setTimeout(function () { document.getElementById('installBanner').classList.remove('hidden'); }, 1500);
         }
         window.addEventListener('beforeinstallprompt', function (e) {
             e.preventDefault();
@@ -3866,7 +3924,27 @@
             deferredInstall = null;
             document.getElementById('installBanner').classList.add('hidden');
         });
-        if (isIOS) maybeShowInstallBanner();
+        maybeShowInstallBanner();
+
+        // ============ KASPI СІЛТЕМЕСІН АТА-АНАҒА ЖІБЕРУ ============
+        const KASPI_URL = 'https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR';
+        const SHARE_TEXT = 'Анашым, әкешім, «Ұлан» газетіне жазылып берші! Kaspi арқылы бір минутта ресімделеді.';
+        function shareKaspi() {
+            if (navigator.share) {
+                navigator.share({ title: '«Ұлан» газетіне жазылу', text: SHARE_TEXT, url: KASPI_URL }).catch(function () {});
+                return;
+            }
+            const full = SHARE_TEXT + ' ' + KASPI_URL;
+            document.getElementById('shWa').href = 'https://wa.me/?text=' + encodeURIComponent(full);
+            document.getElementById('shTg').href = 'https://t.me/share/url?url=' + encodeURIComponent(KASPI_URL) + '&text=' + encodeURIComponent(SHARE_TEXT);
+            document.getElementById('shareSheet').classList.remove('hidden');
+        }
+        function closeShare() { document.getElementById('shareSheet').classList.add('hidden'); }
+        function copyShare(btn) {
+            const full = SHARE_TEXT + ' ' + KASPI_URL;
+            const done = function () { btn.textContent = 'Көшірілді!'; setTimeout(function () { btn.textContent = 'Сілтемені көшіру'; }, 1800); };
+            if (navigator.clipboard) navigator.clipboard.writeText(full).then(done, function () {}); else done();
+        }
 
         function installApp() {
             document.getElementById('installBanner').classList.add('hidden');
