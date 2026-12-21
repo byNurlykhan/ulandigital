@@ -1583,6 +1583,190 @@
         .wl-ol { margin-top: 10px; border: 1.5px solid #CFCAC2; color: var(--ink); background: rgba(255,255,255,.5); }
         @media (min-width: 900px) { .wl { display: none !important; } }
         .u-tabbar.tb4 { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 33px; box-shadow: 0 12px 30px -14px rgba(0,0,0,.35) !important; }
+
+        /* v11 телефон: Газет пен Үздіктер эскиз бойынша */
+        @media (max-width: 899px) {
+            #subscribe .v-subwrap, #subscribe .v-subl, #subscribe .v-subr { display: contents; }
+            #subscribe .hub-wrap { display: flex; flex-direction: column; }
+            #subscribe .v-sub { order: 1; } #subscribe .v-perks { order: 2; } #subscribe .v-btns { order: 3; }
+            #subscribe .v-subr > :not(.v-perks) { order: 4; } #subscribe .v-subr > .v-h { display: none; }
+            #subscribe .v-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+            #subscribe .v-perks > span { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 22px; background: #fff; font-weight: 900; font-size: 14px; line-height: 1.3; box-shadow: 0 10px 22px -18px rgba(80,50,20,.5); }
+            #best-reporter .u-best-grid > :last-child { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+            #best-reporter .pod-list:not(:empty) { background: #fff; border-radius: 28px 28px 0 0; margin: 0 -16px; padding: 22px 16px 20px; position: relative; box-shadow: 0 -10px 30px -20px rgba(0,0,0,.25); }
+            #best-reporter .pod-list:not(:empty)::before { content: ''; position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 36px; height: 4px; border-radius: 2px; background: #DDD8D0; }
+            #best-reporter .pod { margin-bottom: 0; }
+        }
+
+        /* ===== v11 телефон: эскиздегі экрандар ===== */
+        .m-only { display: none; }
+        .ms-x { display: none; }
+        .pg-tt, .pg-x { display: none; }
+        @media (max-width: 899px) {
+            .m-only { display: revert; }
+            .d-only { display: none !important; }
+            .u-nav { display: none !important; }
+            .hub { padding-top: calc(18px + env(safe-area-inset-top)) !important; }
+            body.paged:not(.pg-inner) #best-reporter, body.paged:not(.pg-inner) #news { padding-top: calc(18px + env(safe-area-inset-top)) !important; }
+            .pg-head { padding-top: calc(12px + env(safe-area-inset-top)) !important; }
+            .pg-row { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; }
+            .pg-back { width: 44px; height: 44px; padding: 0 !important; justify-content: center; border-radius: 50% !important; background: #fff !important; box-shadow: 0 4px 12px -6px rgba(0,0,0,.25) !important; }
+            .pg-back span { display: none; }
+            .pg-tt { display: block; text-align: center; min-width: 0; }
+            .pg-tt b { display: block; font-weight: 900; font-size: 17px; line-height: 1.2; }
+            .pg-tt small { display: block; color: var(--ink2); font-weight: 700; font-size: 12.5px; }
+            .pg-x { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 4px 12px -6px rgba(0,0,0,.25); color: var(--ink); }
+            .pg-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+            body.pg-dark .pg-head { position: absolute; left: 0; right: 0; top: 0; z-index: 6; }
+            body.pg-dark .pg-back, body.pg-dark .pg-x { background: rgba(255,255,255,.22) !important; color: #fff !important; box-shadow: none !important; }
+            body.pg-dark .pg-tt { color: #fff; } body.pg-dark .pg-tt small { color: rgba(255,255,255,.8); letter-spacing: .08em; font-size: 10.5px; font-weight: 800; }
+            body.pg-dark .pg-on { padding-top: 0 !important; margin-top: 0 !important; }
+
+            /* Үздіктер */
+            .m-nav { display: grid !important; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; margin-bottom: 6px; }
+
+            /* Медиа мектеп */
+            #school.pg-on { background: #fff; min-height: 100vh; }
+            #school .ms-hero { margin: 0 calc(50% - 50vw) 0; border-radius: 0; min-height: 0; height: calc(330px + env(safe-area-inset-top)); padding: 0; display: block; box-shadow: none; }
+            #school .ms-txt { display: none; }
+            #school .ms-hero img { left: 50%; right: auto; transform: translateX(-50%); top: calc(76px + env(safe-area-inset-top)); bottom: auto; height: 180px; max-height: none; }
+            .ms-big { display: block !important; position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; font-weight: 900; font-size: 34px; color: #fff; letter-spacing: .04em; text-shadow: 0 3px 0 #3A1890; }
+            #school .ms-bar { margin: 16px 0 4px; } #school #msCount { display: none; }
+            #school .u-rules { gap: 4px; }
+            #school .u-rule:not(.ms-done) { display: grid; grid-template-columns: 26px 1fr; column-gap: 10px; row-gap: 6px; align-items: center; background: none !important; box-shadow: none !important; padding: 12px 2px 4px; border-radius: 0; }
+            #school .u-rule:not(.ms-done) .top { display: contents; }
+            #school .u-rule:not(.ms-done) .u-tile { display: none; }
+            #school .u-rule:not(.ms-done) .num { grid-column: 1; grid-row: 1; margin: 0; width: 26px; height: 26px; padding: 0; border-radius: 8px; display: grid; place-items: center; font-size: 13px; }
+            #school .u-rule:not(.ms-done) h3 { grid-column: 2; grid-row: 1; font-size: 15.5px; text-transform: uppercase; letter-spacing: .03em; }
+            #school .u-rule:not(.ms-done) p { grid-column: 1 / -1; grid-row: 2; font-size: 15px; font-weight: 700; color: #4A4F5C; }
+            #school .ms-next { position: sticky; bottom: calc(100px + env(safe-area-inset-bottom)); z-index: 4; height: 56px; border-radius: 28px; font-size: 16.5px; max-width: none; }
+
+            /* жеңіс сәті: толық экран */
+            .ms-done.ms-pop { display: flex !important; position: fixed; inset: 0; z-index: 96; margin: 0; border-radius: 0; padding: 0; gap: 0; justify-content: flex-end; overflow: hidden;
+                background: radial-gradient(110% 60% at 50% 20%, #FFE9C9 0%, #F4EFE8 60%) !important; }
+            .ms-pop .ms-x { display: grid; place-items: center; position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 14px; z-index: 5; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,.7); color: var(--ink); cursor: pointer; }
+            .ms-pop .ms-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+            .ms-pop .win-hero { flex: 1; width: 100%; height: auto; border-radius: 0; position: relative; display: block; overflow: hidden; background: none; }
+            .ms-pop .win-hero::before { content: ''; position: absolute; left: 50%; top: 55%; width: 640px; height: 640px; transform: translate(-50%,-50%); border-radius: 50%;
+                background: repeating-conic-gradient(rgba(255,170,60,.18) 0 10deg, transparent 10deg 20deg);
+                -webkit-mask: radial-gradient(closest-side, #000 40%, transparent); mask: radial-gradient(closest-side, #000 40%, transparent); }
+            .ms-pop .win-hero img { bottom: 0 !important; }
+            .ms-pop .win-hero img { position: absolute; left: 50%; transform: translateX(-50%); bottom: -24px; height: 92%; max-height: 380px; z-index: 2; }
+            .ms-pop .cf { display: block; }
+            .ms-pop .ms-sheet { position: relative; z-index: 3; background: #fff; border-radius: 34px 34px 0 0; padding: 30px 24px calc(22px + env(safe-area-inset-bottom)); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 -16px 40px -24px rgba(0,0,0,.3); }
+            .ms-pop .ms-sheet h3 { font-size: 27px; }
+            .ms-pop .ms-done-btns .u-btn { height: 56px; border-radius: 28px; font-size: 16.5px; }
+        }
+        .cf { display: none; position: absolute; width: 10px; height: 16px; border-radius: 3px; transform: rotate(var(--r)); z-index: 1; }
+        .ms-sheet { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+
+        @media (max-width: 899px) {
+            .ms-done.ms-pop { flex-direction: column; }
+            #write-article .u-head { display: none; }
+            #articleForm.u-card { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 4px 0 0 !important; }
+            #articleForm .wz-count { display: none; }
+            #articleForm .wz-bar i.on { background: #FF7A1A; }
+            #articleForm .wz-opts button { border-color: transparent; box-shadow: 0 8px 18px -16px rgba(80,50,20,.5); }
+            #articleForm .wz-opts button.on { border-color: #FF7A1A; }
+            #articleForm .u-input { background: #fff; border-color: transparent; border-radius: 22px; }
+            #articleForm .wz-help { background: #EFE8FF; color: #4B2DB0; }
+            #wzBack { display: none !important; }
+            #articleForm .wz-nav .u-btn { flex: 1; height: 56px; border-radius: 28px; font-size: 16.5px; }
+        }
+
+        /* v11 телефон: чат, оқу таспасы, мақала */
+        .ch-head { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; background: #F4EFE8 !important; border-bottom: 0 !important; }
+        .ch-back { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 12px -6px rgba(0,0,0,.25); color: var(--ink); }
+        .ch-back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+        .ch-who { display: flex; align-items: center; gap: 10px; justify-content: center; }
+        .ch-day { text-align: center; color: var(--ink3); font-weight: 800; font-size: 12.5px; }
+        .ch-intro { display: flex; flex-direction: column; gap: 12px; }
+        .ch-intro .ch-quick { flex-direction: column; align-items: flex-start; overflow: visible; margin: 0; gap: 8px; }
+        .ch-intro .ch-quick button { height: 40px; border-radius: 16px; font-size: 14px; }
+        .ch-tip { position: relative; overflow: hidden; border-radius: 22px; background: linear-gradient(120deg,#8B5CF6,#6A3BEA); color: #fff; padding: 16px 16px 16px 108px; min-height: 100px; }
+        .ch-tip img { position: absolute; left: 12px; bottom: 0; height: 96px; width: auto; }
+        .ch-tip b { display: block; font-weight: 900; font-size: 15.5px; } .ch-tip small { display: block; font-weight: 700; font-size: 13px; opacity: .92; line-height: 1.4; margin-top: 3px; }
+        .m-pagehead { display: flex !important; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+        .m-pagehead h1 { font-weight: 900; font-size: 34px; letter-spacing: -.02em; line-height: 1.1; color: var(--ink); }
+        .m-pagehead p { color: var(--ink2); font-weight: 700; font-size: 15px; margin-top: 4px; }
+        @media (min-width: 900px) { .m-pagehead { display: none !important; } .rd-cover.noimg { display: none !important; } .rd-boy, .rd-ov { display: none !important; } }
+        .rd-cover.noimg #newsDetailImage { display: none; }
+        @media (max-width: 899px) {
+            .u-chat-wrap { padding: 0 !important; }
+            .u-chat-sheet { height: 100% !important; max-height: none !important; border-radius: 0 !important; background: #F4EFE8 !important; }
+            .u-chat-sheet .ch-head { padding-top: calc(14px + env(safe-area-inset-top)); }
+            .ch-foot .u-muted { display: none; }
+            .nf-chips button, .nf-chips .nf-link { background: #fff; border: 0; box-shadow: none; }
+            .nf-chips .nf-link { display: inline-flex; align-items: center; flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 20px; font-weight: 800; font-size: 14px; color: var(--ink2); }
+            #news .nf-feat { border-radius: 26px; overflow: hidden; background: #fff !important; }
+            #news .nf-cover { position: relative; }
+            #news .nf-cover img { aspect-ratio: 16/9; height: auto; }
+            #news .nf-noimg { height: 150px; background: linear-gradient(135deg,#FFB547 0%,#FF7A1A 55%,#8B5CF6 100%); }
+            #news .nf-badge { display: none; }
+            .nf-crub { position: absolute; left: 12px; top: 12px; font-size: 12px; font-weight: 900; padding: 5px 11px; border-radius: 11px; background: rgba(255,255,255,.92); color: #C95F0C; }
+            #news .nf-fbody { padding: 14px 16px 16px !important; gap: 4px; }
+            #news .nf-fbody > .nf-rub, #news .nf-fbody > p, #news .nf-fbody > .nf-mini, #news .nf-fbody > .more { display: none !important; }
+            #news .nf-fbody h3 { font-size: 18px; line-height: 1.25; }
+            .nf-by { display: block !important; color: var(--ink2); font-weight: 700; font-size: 13px; margin-top: 2px; }
+            #news .nf-side .nf-box-h, #news .nf-hint { display: none !important; }
+            #news .nf-row { background: #fff; border-radius: 22px; padding: 10px; gap: 12px; }
+            #news .nf-row .nf-rub, #news .nf-row .nf-mini { display: none !important; }
+            #news .nf-row h4 { font-size: 15px; line-height: 1.3; }
+            #news .nf-thumb { width: 74px; height: 74px; border-radius: 18px; }
+            /* мақала */
+            .rd-cover { position: relative; overflow: hidden; border-radius: 0 0 34px 34px; margin: 0 !important; }
+            .rd-cover:not(.noimg)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(10,20,60,.72) 100%); pointer-events: none; }
+            .rd-cover.noimg { height: calc(300px + env(safe-area-inset-top)); background: linear-gradient(160deg,#36C7FF 0%,#2E7BFF 60%,#5B4BF0 100%); }
+            .rd-boy { display: none !important; }
+            .rd-cover.noimg .rd-boy { display: block !important; position: absolute; right: 0; bottom: 0; height: 230px; width: auto; }
+            .rd-ov { display: block !important; position: absolute; left: 22px; right: 22px; bottom: 26px; z-index: 2; color: #fff; }
+            .rd-cover.noimg .rd-ov { right: 46%; }
+            .rd-ov span { display: inline-block; font-size: 12.5px; font-weight: 900; padding: 5px 11px; border-radius: 11px; background: rgba(255,255,255,.22); margin-bottom: 8px; }
+            .rd-ov h2 { font-weight: 900; font-size: 24px; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,.2); }
+            #newsReader .rd-cover:not(.hidden) ~ .rd-head #newsDetailTitle, #newsReader .rd-cover:not(.hidden) ~ .rd-head #newsDetailRubric { display: none !important; }
+            .rd-bar { background: transparent !important; box-shadow: none !important; border: 0 !important; margin-bottom: -68px; padding-top: calc(12px + env(safe-area-inset-top)) !important; }
+            .rd-bar-title { visibility: hidden; }
+            .rd-bar .u-x { width: 44px; height: 44px; border-radius: 50%; background: rgba(23,24,28,.32) !important; color: #fff !important; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 0; }
+            .rd-actions { position: sticky; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 4; grid-template-columns: 1fr 1.5fr !important; padding: 18px 16px 0 !important; }
+            .rd-actions > :nth-child(n+3) { display: none !important; }
+            .rd-actions .u-btn { height: 52px; border-radius: 26px; box-shadow: 0 8px 20px -12px rgba(0,0,0,.3); }
+            .rd-actions .rd-like { background: #fff !important; }
+        }
+        @media (max-width: 899px) { .rd-actions .u-btn { font-size: 14px; white-space: nowrap; padding: 0 12px; } .rd-actions .u-btn .ic { display: none; } .rd-ov span { background: rgba(255,255,255,.92); color: #C95F0C; } }
+
+        /* v11 телефон: Сыр, Жүректен жүрекке */
+        .m-lbl, .jh-to, .jh-from { display: none; }
+        .an-box { display: flex; flex-direction: column; gap: 16px; }
+        .an-111 { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 14px 18px; border-radius: 22px; background: #EAF4FF; color: #1D4C8F; text-decoration: none; font-weight: 900; font-size: 14.5px; }
+        .an-111 small { display: block; font-weight: 700; font-size: 12px; opacity: .8; }
+        .an-111 b { flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 20px; background: #fff; color: #1F6FE0; display: grid; place-items: center; font-size: 17px; }
+        .m-write { flex-shrink: 0; margin-top: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 20px; font: inherit; font-weight: 900; font-size: 14px; color: #fff; background: linear-gradient(180deg,#FFA04D,#FF7A1A); cursor: pointer; }
+        @media (max-width: 899px) {
+            .u-anon-band { padding-top: calc(70px + env(safe-area-inset-top)) !important; background: linear-gradient(180deg,#2A1E5C 0%,#5233B8 calc(330px + env(safe-area-inset-top)),transparent calc(330px + env(safe-area-inset-top))) !important; }
+            .u-anon-band .u-head { margin-bottom: 22px; }
+            .u-anon-band .u-card { background: transparent !important; box-shadow: none !important; padding: 0 !important; border: 0 !important; }
+            .u-anon-band .an-box { background: #fff; border-radius: 28px; padding: 18px 16px; box-shadow: 0 24px 44px -26px rgba(40,20,100,.6); gap: 12px; }
+            .u-anon-band #anonymousForm { gap: 12px; }
+            .u-anon-band .an-111 { background: #fff; color: var(--ink); margin-top: 6px; }
+            .u-anon-band .an-111 small { display: none; }
+            .u-anon-band .an-111 b { background: #EAF4FF; }
+            .u-anon-band .an-send { height: 56px; border-radius: 28px; padding: 0 !important; }
+            .u-anon-band .category-btn { padding: 9px 16px !important; }
+            .u-anon-band .category-btn > span:not(.m-lbl) { display: none !important; }
+            .u-anon-band .m-lbl { display: inline; }
+            .u-anon-band .u-label .ic { display: none; }
+            #heart .m-pagehead h1 { font-size: 30px; }
+            #heart .jh-filters { margin-top: 0; }
+            .jh-f { background: #fff !important; border-color: transparent !important; }
+            .jh-f.is-active { background: var(--ink) !important; }
+            .jh-card { background: color-mix(in srgb, var(--k) 13%, #fff) !important; border-radius: 26px !important; }
+            .jh-card .jh-kind, .jh-card .jh-route { display: none !important; }
+            .jh-to { display: block; font-weight: 900; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--k) 75%, #1C1633); margin-bottom: 6px; }
+            .jh-card .jh-text { font-weight: 800; font-size: 16px; line-height: 1.45; }
+            .jh-foot { border-top: 0 !important; padding-top: 4px !important; }
+            .jh-foot > span:not(.jh-from):not(.jh-star) { display: none; }
+            .jh-from { display: inline; font-weight: 800; font-size: 13px; color: color-mix(in srgb, var(--k) 70%, #1C1633); margin-right: auto; }
+        }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden" id="body">
@@ -1678,14 +1862,14 @@
     <!-- Мобильді таб-бар: әр батырма жеке бетті ашады -->
     <div class="u-tabbar tb4 tb5" aria-label="Мобильді мәзір">
         <a href="#body" data-pg="home"><svg class="tbi" aria-hidden="true"><use href="#v-home"/></svg>Басты</a>
-        <a href="#learn" data-pg="learn"><svg class="tbi" aria-hidden="true"><use href="#v-book"/></svg>Оқу</a>
+        <a href="#news" data-pg="learn"><svg class="tbi" aria-hidden="true"><use href="#v-book"/></svg>Оқу</a>
         <a href="#write" data-pg="write" class="tb-mid" aria-label="Жазу"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a>
         <a href="#best-reporter" data-pg="best"><svg class="tbi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>Үздіктер</a>
         <a href="#subscribe" data-pg="subscribe"><svg class="tbi" aria-hidden="true"><use href="#v-paper"/></svg>Газет</a>
     </div>
 
     <!-- Ішкі беттің басы: бөлім ішіндегі ауыстырғыштар (JS толтырады) -->
-    <div id="pgHead" class="pg-head" hidden><div class="u-wrap"><a id="pgBack" class="pg-back gl" href="#learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="pgBackTxt">Оқу</span></a></div></div>
+    <div id="pgHead" class="pg-head" hidden><div class="u-wrap pg-row"><a id="pgBack" class="pg-back gl" href="#learn" aria-label="Артқа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="pgBackTxt">Оқу</span></a><span class="pg-tt"><b id="pgTitle"></b><small id="pgSub"></small></span><a class="pg-x" href="#body" aria-label="Басты бетке"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a></div></div>
 
     <!-- ============ БАСТЫ: Балақай және төрт үлкен есік ============ -->
     <header class="u-hero hub">
@@ -1812,7 +1996,8 @@
     <!-- ============ АЙДЫҢ ҮЗДІК ТІЛШІСІ ============ -->
     <section id="best-reporter" class="u-section" style="padding-top:0">
         <div class="u-wrap">
-            <div class="u-head row">
+            <div class="m-nav m-only"><a href="#body" class="pg-x" aria-label="Басты бетке"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a><span class="pg-tt"><b>Айдың үздік қаламгерлері</b><small class="bestMonthTxt"></small></span><span class="m-sp"></span></div>
+            <div class="u-head row d-only">
                 <div style="display:flex;flex-direction:column;gap:12px">
                     <h2 class="u-h2">Айдың үздік қаламгерлері</h2>
                 </div>
@@ -1848,7 +2033,8 @@
     <!-- ============ ЖАҢАЛЫҚТАР ЛЕНТАСЫ ============ -->
     <section id="news" class="u-section" style="padding-top:0">
         <div class="u-wrap">
-            <div class="u-head row">
+            <div class="m-pagehead m-only"><div><h1>Оқу</h1><p>Құрдастарың не жазды екен?</p></div><button type="button" class="m-ava" onclick="openUlantChat()" aria-label="Ұлантаймен сөйлесу"><img src="img/3d/b-face.webp" alt=""></button></div>
+            <div class="u-head row d-only">
                 <div style="display:flex;flex-direction:column;gap:12px">
                     <span class="u-chip blue"><svg class="ic"><use href="#i-news"/></svg> Ақпараттық лента</span>
                     <h2 class="u-h2">Жаңалықтар</h2>
@@ -1887,45 +2073,49 @@
                     <p>Өз парақшаңды, блогыңды жүргізсең, үлкен журналист сияқты жауап бересің. Мына бес ережені есіңе сақта.</p>
                 </div>
                 <img src="img/3d/b-pen.webp" alt="Балақай үлкен қаламды құшақтап тұр" loading="lazy">
+                <b class="ms-big m-only">ӨСИЕТТЕР</b>
             </div>
 
             <div class="ms-bar"><div class="ms-prog" id="msProg"><i></i><i></i><i></i><i></i><i></i></div><span id="msCount">1 / 5</span></div>
             <div class="u-rules">
                 <div class="u-card u-rule">
-                    <div class="top"><span class="u-tile t-blue"><svg class="ic"><use href="#i-search"/></svg></span><span class="num">01</span></div>
+                    <div class="top"><span class="u-tile t-blue"><svg class="ic"><use href="#i-search"/></svg></span><span class="num">1</span></div>
                     <h3>Шындықтан тайма</h3>
                     <p>Тек анық білетін нәрсеңді жаз. Біреуден естіген өсекті, интернетте көзің шалған тексерілмеген хабарды бірден жариялама. Оқырман саған сеніп оқиды ғой. Сондықтан әр деректі жазбас бұрын тексер, сенімді жерден ал.</p>
                 </div>
                 <div class="u-card u-rule">
-                    <div class="top"><span class="u-tile t-green"><svg class="ic"><use href="#i-like"/></svg></span><span class="num">02</span></div>
+                    <div class="top"><span class="u-tile t-green"><svg class="ic"><use href="#i-like"/></svg></span><span class="num">2</span></div>
                     <h3>Өзгенің еңбегін сыйла</h3>
                     <p>Біреудің еңбегін өзіңдікі қылма. Басқа блогердің, сайттың, тіпті досыңның мәтінін, суретін не видеосын рұқсатсыз алып, «мен жасадым» деуге болмайды. Біреудің ойын пайдалансаң, атын ата, қайдан алғаныңды көрсет.</p>
                 </div>
                 <div class="u-card u-rule">
-                    <div class="top"><span class="u-tile t-purple"><svg class="ic"><use href="#i-lock"/></svg></span><span class="num">03</span></div>
+                    <div class="top"><span class="u-tile t-purple"><svg class="ic"><use href="#i-lock"/></svg></span><span class="num">3</span></div>
                     <h3>Біреудің сырын ашпа</h3>
                     <p>Әр адамның өз құпиясы бар. Досыңның, мұғаліміңнің, көршіңнің жеке өмірі туралы олар рұқсат етпесе жазба. Біреу туралы жазар алдында не суретін салар алдында сол адамнан сұра.</p>
                 </div>
                 <div class="u-card u-rule">
-                    <div class="top"><span class="u-tile t-orange"><svg class="ic"><use href="#i-scales"/></svg></span><span class="num">04</span></div>
+                    <div class="top"><span class="u-tile t-orange"><svg class="ic"><use href="#i-scales"/></svg></span><span class="num">4</span></div>
                     <h3>Екі жақты да тыңда</h3>
                     <p>Дау болса, екі жақты да тыңда. Біреуді балағаттап, кемсітіп, жала жауып жазуға болмайды. Интернетте біреуді мазақтап, қорлау да осыған жатады. Жақсы блогер ондайға бармайды.</p>
                 </div>
                 <div class="u-card u-rule">
-                    <div class="top"><span class="u-tile t-pink"><svg class="ic"><use href="#i-pen"/></svg></span><span class="num">05</span></div>
+                    <div class="top"><span class="u-tile t-pink"><svg class="ic"><use href="#i-pen"/></svg></span><span class="num">5</span></div>
                     <h3>Қатеңді мойында</h3>
                     <p>Байқамай қате жазып қойсаң, жасырма. Бірден түзет те, оқырманнан кешірім сұра. Қатесін мойындай алатын адам ересек адам ғой.</p>
                 </div>
                 <div class="u-card u-rule ms-done" hidden>
-                    <div class="win-hero" aria-hidden="true"><img src="img/3d/b-trophy.webp" alt="" loading="lazy"></div>
+                    <button type="button" class="ms-x" onclick="msPopClose()" aria-label="Жабу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+                    <div class="win-hero" aria-hidden="true"><i class="cf" style="left:12%;top:22%;background:#2E9BFF;--r:30deg"></i><i class="cf" style="right:12%;top:16%;background:#8B5CF6;--r:-20deg"></i><i class="cf" style="left:18%;top:68%;background:#FFC531;--r:60deg"></i><i class="cf" style="right:14%;top:60%;background:#2FCB8E;--r:15deg"></i><i class="cf" style="left:52%;top:8%;background:#BFFF00;--r:-45deg"></i><img src="img/3d/b-trophy.webp" alt="" loading="lazy"></div>
+                    <div class="ms-sheet">
                     <h3>Жарайсың, қаламгер!</h3>
                     <p>Тілшінің бес өсиетін түгел оқып шықтың. Сертификатың сені күтіп тұр.</p>
                     <span class="u-chip win-badge"><i>5</i> Бес өсиет түгел оқылды</span>
                     <div class="ms-done-btns">
-                        <a href="#certificate" class="u-btn u-btn-grad">Сертификатымды алайын</a>
+                        <a href="#certificate" class="u-btn u-btn-grad" onclick="msPopClose()">Сертификатымды алайын</a>
                         <button type="button" class="u-btn u-btn-soft" onclick="shareRules(this)">Достарыма көрсетейін</button>
                     </div>
                     <button type="button" class="ms-again" onclick="msRestart()">Басынан қайта оқимын</button>
+                    </div>
                 </div>
             </div>
             <button type="button" class="u-btn u-btn-grad ms-next" id="msNext" onclick="msNext()">Келесі өсиет</button>
@@ -2075,18 +2265,19 @@
             </div>
 
             <div class="u-card u-pad u-form">
+                <form id="anonymousForm" class="u-form">
+                    <div class="an-box">
                 <div class="u-field">
                     <span class="u-label">Кімге айтқың келеді?</span>
                     <div class="u-cats" id="categoryContainer">
-                        <button type="button" onclick="selectCategory(this, 'Әке, мен ержеттім...')" class="category-btn"><span class="u-tile xs t-blue"><svg class="ic"><use href="#i-dad"/></svg></span><span>«Әке, мен ержеттім...»</span></button>
-                        <button type="button" onclick="selectCategory(this, 'Анашым, сырласайықшы...')" class="category-btn"><span class="u-tile xs t-pink"><svg class="ic"><use href="#i-mom"/></svg></span><span>«Анашым, сырласайықшы...»</span></button>
-                        <button type="button" onclick="selectCategory(this, 'Досым, тыңдашы...')" class="category-btn"><span class="u-tile xs t-green"><svg class="ic"><use href="#i-friends"/></svg></span><span>«Досым, тыңдашы...»</span></button>
-                        <button type="button" onclick="selectCategory(this, 'Менікі басқа тақырып')" class="category-btn"><span class="u-tile xs t-yellow"><svg class="ic"><use href="#i-other"/></svg></span><span>«Менікі басқа тақырып»</span></button>
+                        <button type="button" onclick="selectCategory(this, 'Анашым, сырласайықшы...')" class="category-btn"><span class="u-tile xs t-pink"><svg class="ic"><use href="#i-mom"/></svg></span><span>«Анашым, сырласайықшы...»</span><span class="m-lbl">Анама</span></button>
+                        <button type="button" onclick="selectCategory(this, 'Әке, мен ержеттім...')" class="category-btn"><span class="u-tile xs t-blue"><svg class="ic"><use href="#i-dad"/></svg></span><span>«Әке, мен ержеттім...»</span><span class="m-lbl">Әкеме</span></button>
+                        <button type="button" onclick="selectCategory(this, 'Досым, тыңдашы...')" class="category-btn"><span class="u-tile xs t-green"><svg class="ic"><use href="#i-friends"/></svg></span><span>«Досым, тыңдашы...»</span><span class="m-lbl">Досыма</span></button>
+                        <button type="button" onclick="selectCategory(this, 'Менікі басқа тақырып')" class="category-btn"><span class="u-tile xs t-yellow"><svg class="ic"><use href="#i-other"/></svg></span><span>«Менікі басқа тақырып»</span><span class="m-lbl">Басқа</span></button>
                     </div>
                     <input type="hidden" id="selectedCategory" value="">
                 </div>
 
-                <form id="anonymousForm" class="u-form">
                     <div class="u-field">
                         <label class="u-label" for="anonText"><svg class="ic"><use href="#i-thought"/></svg> Хатың *</label>
                         <textarea required id="anonText" rows="6" class="u-input" placeholder="Кейде айта алмай жүрген бір сөзім бар..."></textarea>
@@ -2096,10 +2287,11 @@
                         <input type="text" id="anonContact" class="u-input" placeholder="Аты-жөнің, поштаң немесе телефоның">
                     </div>
                     <div class="an-safe"><i>✓</i>Хатты тек редакция оқиды, атың жазылмайды</div>
+                    </div>
+                    <a class="an-111" href="tel:111"><span>Қиын болса, жалғыз қалма<small>Балалардың тегін сенім телефоны</small></span><b>111</b></a>
                     <button type="submit" id="anonSubmitBtn" class="u-btn u-btn-block an-send" style="font-size:17px;padding:17px">
                         <span>Сырымды жіберейін</span>
                     </button>
-                    <div class="u-sos"><svg class="ic"><use href="#i-call"/></svg> Қиын болса, жалғыз қалма. Балалардың тегін сенім телефоны <a href="tel:111">111</a></div>
                 </form>
             </div>
         </div>
@@ -2108,12 +2300,13 @@
     <!-- ============ ЖҮРЕКТЕН ЖҮРЕККЕ (атсыз хаттар) ============ -->
     <section id="heart" class="u-section jh-band">
         <div class="u-wrap">
-            <div class="u-head center">
+            <div class="m-pagehead m-only"><div><h1>Жүректен жүрекке</h1><p>Айтылмай қалған жылы сөздер</p></div><button type="button" class="m-write" onclick="jhOpen()">Жазайын</button></div>
+            <div class="u-head center d-only">
                 <span class="u-chip pink"><svg class="ic"><use href="#i-heart"/></svg> Жүректен жүрекке</span>
                 <h2 class="u-h2">Айтылмай қалған жылы сөздер</h2>
                 <p class="u-lead">Хатқа ешкімнің атын жазбайсың. Өзіңді де, хат арналған адамды да сипаттап қана айтасың. Ең жылы хаттарды ай сайын «Ұлан» газеті мен Instagram парақшамызға шығарамыз.</p>
             </div>
-            <div class="jh-top">
+            <div class="jh-top d-only">
                 <div class="u-card jh-cta">
                     <h3>«11-сынып оқушысынан ұнататын қызына». «Ұстаздан бір кезде ренжітіп алған оқушысына».</h3>
                     <p>Сезім, кешірім, алғыс, өкініш... Жүрегіңде жүрген сөзді бүгін жаз. Хатта сенің де, оның да аты көрінбейді.</p>
@@ -2226,7 +2419,7 @@
             </div><div class="v-subr">
             <h2 class="v-h">Жазылсаң</h2>
             <div class="v-perks">
-                <span><span class="v-ic g-orange" aria-hidden="true"><svg><use href="#v-truck"/></svg></span>Газет үйге келеді</span>
+                <span><span class="v-ic g-orange" aria-hidden="true"><svg><use href="#v-truck"/></svg></span>Апта сайын пошта жеткізеді</span>
                 <span><span class="v-ic g-pink" aria-hidden="true"><svg><use href="#v-star"/></svg></span>Мақалаң қағазға шығады</span>
             </div>
             <a href="https://ulan.kazgazeta.kz/subscribe" target="_blank" rel="noopener" class="v-row" style="margin-top:14px"><span class="v-ic g-blue" aria-hidden="true"><svg><use href="#v-paper"/></svg></span><span><b>PDF газет</b><small>телефоннан оқы</small></span><svg class="v-chev" aria-hidden="true"><use href="#v-chev"/></svg></a>
@@ -2265,20 +2458,18 @@
     <div id="ulantChatModal" class="u-modal-bg u-chat-wrap fixed inset-0 z-[70] hidden opacity-0 transition-opacity duration-300 flex justify-center">
         <div class="u-sheet u-chat-sheet flex flex-col overflow-hidden" style="box-shadow:var(--shadow-lg)">
             <div class="ch-head">
-                <span class="u-avatar" style="width:46px;height:46px"><img src="img/3d/b-face.webp" alt=""></span>
-                <div style="flex-grow:1;min-width:0">
-                    <p style="font-weight:900;font-size:16px">Ұлантай</p>
-                    <p class="ch-on">сені тыңдап отыр</p>
+                <button type="button" onclick="closeUlantChat()" class="ch-back" aria-label="Жабу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <div class="ch-who">
+                    <span class="u-avatar" style="width:46px;height:46px;background:#DDF2FF"><img src="img/3d/b-face.webp" alt=""></span>
+                    <div style="min-width:0">
+                        <p style="font-weight:900;font-size:17px">Ұлантай</p>
+                        <p class="ch-on">сені тыңдап отыр</p>
+                    </div>
                 </div>
-                <button onclick="closeUlantChat()" class="u-x" style="background:#fff">✕</button>
+                <span class="ch-sp"></span>
             </div>
             <div id="ulantMsgs" class="flex-grow overflow-y-auto" style="padding:18px 14px;display:flex;flex-direction:column;gap:10px"></div>
             <div class="ch-foot">
-                <div class="ch-quick">
-                    <button type="button" onclick="ulantQuick(this)">Тақырып ұсыншы</button>
-                    <button type="button" onclick="ulantQuick(this)">Мәтінімді оқып шықшы</button>
-                    <button type="button" onclick="ulantQuick(this)">Атын бірге табайық</button>
-                </div>
                 <div style="display:flex;gap:8px">
                     <input id="ulantInput" type="text" maxlength="500" placeholder="Ұлантайға жазшы..." class="u-input" style="flex-grow:1">
                     <button id="ulantSendBtn" onclick="sendUlantMsg()" class="u-btn u-btn-grad" style="padding:0;width:52px;flex-shrink:0;border-radius:16px;font-size:18px"><svg class="ic"><use href="#i-send"/></svg></button>
@@ -2301,6 +2492,8 @@
 
             <figure id="newsDetailImageWrap" class="rd-cover hidden">
                 <img id="newsDetailImage" alt="">
+                <img class="rd-boy m-only" src="img/3d/b-read.webp" alt="" loading="lazy">
+                <div class="rd-ov m-only"><span id="rdCovRub"></span><h2 id="rdCovTitle"></h2></div>
             </figure>
 
             <header class="rd-head">
@@ -2806,10 +2999,15 @@
             document.querySelectorAll('#articleForm .wz-step').forEach(el => { el.hidden = +el.dataset.s !== artStep; });
             document.querySelectorAll('#articleForm .wz-bar i').forEach((el, i) => el.classList.toggle('on', i < artStep));
             document.getElementById('wzCount').textContent = '4 қадамның ' + WZ_WORDS[artStep - 1];
+            const ph = document.getElementById('pgHead');
+            if (ph && ph.dataset.id === 'write-article') document.getElementById('pgSub').textContent = '4 қадамның ' + WZ_WORDS[artStep - 1];
             document.getElementById('wzBack').hidden = artStep === 1;
             document.getElementById('wzNext').hidden = artStep === 4;
             document.getElementById('artSubmitBtn').hidden = artStep !== 4;
         }
+        document.getElementById('pgBack').addEventListener('click', function (e) {
+            if (document.getElementById('pgHead').dataset.id === 'write-article' && artStep > 1) { e.preventDefault(); e.stopPropagation(); artGo(artStep - 1); }
+        });
         function artNext() {
             const step = document.querySelector('#articleForm .wz-step[data-s="' + artStep + '"]');
             for (const f of step.querySelectorAll('[required]')) { if (!f.reportValidity()) return; }
@@ -2891,9 +3089,20 @@
             msDraw();
             const rules = document.querySelectorAll('#school .u-rule:not(.ms-done)');
             const t = msK > rules.length ? document.querySelector('#school .ms-done') : rules[msK - 1];
+            if (msK > rules.length && window.matchMedia('(max-width: 899px)').matches) {
+                t._home = [t.parentNode, t.nextSibling]; document.body.appendChild(t);
+                t.classList.add('ms-pop'); document.documentElement.classList.add('wl-lock'); return;
+            }
             if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
+        function msPopClose() {
+            const d = document.querySelector('.ms-done');
+            if (d) d.classList.remove('ms-pop');
+            if (d && d._home) { d._home[0].insertBefore(d, d._home[1]); d._home = null; }
+            document.documentElement.classList.remove('wl-lock');
+        }
         function msRestart() {
+            msPopClose();
             msK = 1;
             try { localStorage.setItem('ulan_rules', '1'); } catch (e) {}
             msDraw();
@@ -2943,7 +3152,12 @@
             requestAnimationFrame(function () { m.classList.remove('opacity-0'); });
             document.body.style.overflow = 'hidden';
             if (!ulantHistory.length) {
+                const wr = document.getElementById('ulantMsgs');
+                wr.insertAdjacentHTML('beforeend', '<div class="ch-day">Бүгін</div>');
                 addUlantMsg('b', 'Армысың, досым! Мен Ұлантаймын. Мақалаға тақырып таппай жүрсің бе, жазғаныңды бірге оқып шығайық па? Не айтсаң да, тыңдаймын.');
+                wr.insertAdjacentHTML('beforeend', '<div class="ch-intro"><div class="ch-quick">' +
+                    ['Тақырып ұсыншы', 'Мәтінімді оқып шықшы', 'Атын бірге табайық'].map(t => '<button type="button" onclick="ulantQuick(this)">' + t + '</button>').join('') +
+                    '</div><div class="ch-tip"><img src="img/3d/b-idea.webp" alt=""><b>Ұлантайдың кеңесі</b><small>Жүректен шыққан сөз жүрекке жетеді. Өз сөзіңмен, еркін жаз.</small></div></div>');
             }
             setTimeout(function () { document.getElementById('ulantInput').focus(); }, 350);
         }
@@ -3648,6 +3862,7 @@
             const M = ['Қаңтар', 'Ақпан', 'Наурыз', 'Сәуір', 'Мамыр', 'Маусым', 'Шілде', 'Тамыз', 'Қыркүйек', 'Қазан', 'Қараша', 'Желтоқсан'];
             const d = new Date(), e = document.getElementById('bestMonth');
             if (e) e.textContent = M[d.getMonth()] + ', ' + d.getFullYear() + '.';
+            document.querySelectorAll('.bestMonthTxt').forEach(x => { x.textContent = M[d.getMonth()] + ', ' + d.getFullYear(); });
         })();
 
         async function saveBest() {
@@ -4255,6 +4470,7 @@
                     <div class="nf-txt">
                         ${item.rubric ? `<span class="nf-rub" style="background:${rc[0]};color:${rc[1]}">${escapeHtml(item.rubric)}</span>` : ''}
                         <h4>${escapeHtml(dashFix(item.title))}</h4>
+                        <small class="nf-by m-only">${item.rubric ? escapeHtml(item.rubric) + '. ' : ''}${readingTimeMin(item)} минут</small>
                         <div class="nf-mini">
                             <span>${escapeHtml(formatKkDate(item.date))}</span>
                             <span><svg class="ic"><use href="#i-clock"/></svg>${readingTimeMin(item)} мин</span>
@@ -4275,6 +4491,7 @@
             if (rubs.length < 2) { box.hidden = true; return; }
             box.hidden = false;
             box.innerHTML = ['', ...rubs].map(r => `<button type="button" class="${r === newsRubric ? 'on' : ''}" onclick="setNewsRubric(this.dataset.r)" data-r="${escapeHtml(r)}">${r ? escapeHtml(r) : 'Бәрі'}</button>`).join('');
+            box.firstElementChild.insertAdjacentHTML('afterend', '<a href="#heart" class="nf-link m-only">Ай хаттары</a>');
         }
         function renderNews(news) {
             renderNewsChips(news);
@@ -4293,10 +4510,12 @@
                     <div class="nf-cover">
                         <img src="${escapeHtml(first.imageUrl)}" alt="${escapeHtml(first.title)}" loading="lazy" onerror="this.parentNode.style.display='none'">
                         <span class="u-chip nf-badge">Басты жаңалық</span>
-                    </div>` : ''}
+                        ${first.rubric ? `<span class="nf-crub m-only">${escapeHtml(first.rubric)}</span>` : ''}
+                    </div>` : `<div class="nf-cover nf-noimg m-only">${first.rubric ? `<span class="nf-crub">${escapeHtml(first.rubric)}</span>` : ''}</div>`}
                     <div class="nf-fbody">
                         ${first.rubric ? `<span class="nf-rub" style="background:${rc[0]};color:${rc[1]}">${escapeHtml(first.rubric)}</span>` : ''}
                         <h3>${escapeHtml(dashFix(first.title))}</h3>
+                        <small class="nf-by m-only">${escapeHtml(dashFix(first.author || '«Ұлан»'))} жазды. ${readingTimeMin(first)} минутта оқылады</small>
                         <p class="clamp-3">${escapeHtml(plainNewsText(first.body))}</p>
                         <div class="nf-mini" style="margin:4px 0 10px">
                             <span><svg class="ic"><use href="#i-pen"/></svg>${escapeHtml(first.author)}</span>
@@ -4384,16 +4603,20 @@
             if (item.imageUrl) {
                 document.getElementById('newsDetailImage').src = item.imageUrl;
                 document.getElementById('newsDetailImage').alt = item.title || '';
-                img.classList.remove('hidden');
+                img.classList.remove('hidden', 'noimg');
             } else {
-                img.classList.add('hidden');
+                img.classList.remove('hidden'); img.classList.add('noimg');
+                document.getElementById('newsDetailImage').removeAttribute('src');
             }
+            document.getElementById('rdCovTitle').textContent = dashFix(item.title || '');
+            const crb = document.getElementById('rdCovRub');
+            crb.textContent = item.rubric || ''; crb.hidden = !item.rubric;
             const author = dashFix(item.author || '«Ұлан»');
             document.getElementById('newsReaderAuthor').textContent = author;
             document.getElementById('newsReaderAva').textContent =
                 author.replace(/[«»"]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('');
             document.getElementById('newsDetailMeta').textContent =
-                formatKkDate(item.date) + ', ' + readingTimeMin(item) + ' мин оқу, ' + newsViewsOf(id) + ' рет оқылды';
+                formatKkDate(item.date) + '. ' + readingTimeMin(item) + ' минутта оқылады';
             const rb = document.getElementById('newsDetailRubric');
             if (item.rubric) {
                 const rc = rubricColor(item.rubric);
@@ -5229,10 +5452,11 @@
                 const k = JH_KINDS[l.kind] || JH_KINDS.love, long = String(l.text).length > 360, done = rep.includes(l.id), id = escapeHtml(l.id);
                 return `<article class="jh-card" style="--k:${k.color}">
                     <span class="jh-kind"><span class="jh-dot" style="background:${k.color}"></span>${k.label}</span>
+                    <span class="jh-to">${escapeHtml(l.toDesc)}</span>
                     <div class="jh-route"><span>Кімнен: <b>${escapeHtml(l.fromDesc)}</b></span><span>Кімге: <b>${escapeHtml(l.toDesc)}</b></span></div>
                     <p class="jh-text${long ? ' clamp' : ''}">${escapeHtml(l.text)}</p>
                     ${long ? `<button type="button" class="jh-more" onclick="this.previousElementSibling.classList.remove('clamp');this.remove()">Толық оқу</button>` : ''}
-                    <div class="jh-foot">${l.pick ? `<span class="jh-star">★ ${escapeHtml(jhMonthLabel(l.pick))} хаты</span>` : `<span>${escapeHtml(jhMonthLabel(jhYm(l.date)))}</span>`}
+                    <div class="jh-foot"><span class="jh-from">${escapeHtml(l.fromDesc)}</span>${l.pick ? `<span class="jh-star">★ ${escapeHtml(jhMonthLabel(l.pick))} хаты</span>` : `<span>${escapeHtml(jhMonthLabel(jhYm(l.date)))}</span>`}
                         <button type="button" class="jh-rep" ${done ? 'disabled' : ''} onclick="jhReport('${id}', this)">${done ? 'Хабарланды' : 'Шағым'}</button></div>
                 </article>`;
             }).join('');
@@ -5515,9 +5739,15 @@
         // Батырма басылса блок ашылады, жоғарыда «Артқа» шығады.
         // Ескі сілтемелер (#news, #heart, #subscribe...) бұрынғыдай жұмыс істейді.
         (function () {
-            const HUB = { home: '__hero', learn: 'learn', write: 'write', best: 'best-reporter', subscribe: 'subscribe' };
+            const HUB = { home: '__hero', learn: 'news', write: 'write', best: 'best-reporter', subscribe: 'subscribe' };
             const NAME = { home: 'Басты', learn: 'Оқу', write: 'Жазу', best: 'Үздіктер', subscribe: 'Газет' };
             // бет: [таб, элементтің id-і (басқаша болса)]
+            // телефондағы ішкі беттің тақырыбы: [атауы, кіші жазуы, 'dark' болса үсті күлгін]
+            const PH = {
+                'school': ['Медиа мектеп', '«ҰЛАН»', 'dark'], 'anonymous-zone': ['', '', 'dark'],
+                'write-article': ['Мақала жазу', ''], 'certificate': ['Сертификат', ''], 'heart': ['', ''], 'heart-write': ['', ''],
+                'editorial-team': ['Редакция', ''], 'about': ['«Ұлан» тарихы', ''], 'safety': ['Қауіпсіздік', ''], 'ulantai': ['Ұлантай', ''], 'learn': ['Оқу', '']
+            };
             const R = {
                 '__hero': ['home'], 'safety': ['home'], 'ulantai': ['home'],
                 'learn': ['learn'], 'news': ['learn'], 'heart': ['learn'], 'school': ['learn'], 'certificate': ['learn'],
@@ -5595,9 +5825,15 @@
                 const tab = R[id][0], e = el[id], isHub = HUB[tab] === id;
                 document.querySelectorAll('.pg').forEach(function (x) { x.classList.toggle('pg-on', x === e); });
                 document.body.classList.toggle('pg-inner', !isHub);
+                const ph = PH[id] || ['', '', ''];
+                document.body.classList.toggle('pg-dark', !isHub && ph[2] === 'dark');
                 if (isHub) { head.hidden = true; }
                 else {
                     e.parentNode.insertBefore(head, e);
+                    head.dataset.id = id;
+                    document.getElementById('pgTitle').textContent = ph[0];
+                    document.getElementById('pgSub').textContent = ph[1];
+                    if (id === 'write-article' && typeof artGo === 'function') artGo(artStep);
                     back.setAttribute('href', tab === 'home' ? '#body' : '#' + HUB[tab]);
                     backTxt.textContent = NAME[tab];
                     head.hidden = false;
