@@ -1087,7 +1087,26 @@
         @media (min-width: 900px) {
             .hub-wrap { max-width: 1180px; padding: 0 32px; }
             body.pg-inner #pgHead .u-wrap { max-width: 1180px; padding: 0 32px; }
-            .hub { min-height: calc(100vh - 150px); }
+            html { scroll-behavior: smooth; }
+            body:not(.paged) .hub:not(.u-hero) { padding-top: 64px; padding-bottom: 8px; }
+            body:not(.paged) [id] { scroll-margin-top: 92px; }
+            body:not(.paged) { display: flex; flex-direction: column; }
+            body:not(.paged) > header.u-hero { order: 1; }
+            body:not(.paged) > #learn { order: 2; }
+            body:not(.paged) > #news { order: 3; }
+            body:not(.paged) > #heart { order: 4; }
+            body:not(.paged) > #school { order: 5; }
+            body:not(.paged) > #certificate { order: 6; }
+            body:not(.paged) > #best-reporter { order: 7; }
+            body:not(.paged) > #about { order: 8; }
+            body:not(.paged) > #editorial-team { order: 9; }
+            body:not(.paged) > #write { order: 10; }
+            body:not(.paged) > #write-article { order: 11; }
+            body:not(.paged) > #anonymous-zone { order: 12; }
+            body:not(.paged) > #ulantai { order: 13; }
+            body:not(.paged) > #safety { order: 14; }
+            body:not(.paged) > #subscribe { order: 15; }
+            body:not(.paged) > footer.u-footer { order: 40; }
             .hb-title { font-size: 48px; }
             .hb-sub { font-size: 17px; margin: 6px 0 22px; }
             .v-h { font-size: 24px; margin: 0 2px 14px; }
@@ -1151,6 +1170,112 @@
             .v-safe .v-ic { width: 48px; height: 48px; border-radius: 14px; }
         }
 
+
+        /* ===== Компьютер: бүйір мәзір, ортасы, оң жақ виджеттер ===== */
+        .v-side, .v-rail { display: none; }
+        @media (min-width: 1024px) {
+            body:not(.paged) { padding-left: 264px; }
+            body:not(.paged) .u-nav { display: none !important; }
+            body:not(.paged) .hub.u-hero { padding-top: 28px; }
+            body:not(.paged) [id] { scroll-margin-top: 24px; }
+            body:not(.paged) .v-side { display: flex; }
+            .v-side::-webkit-scrollbar { display: none; }
+            .v-side { position: fixed; left: 14px; top: 14px; bottom: 14px; width: 236px; z-index: 60; flex-direction: column; gap: 8px; padding: 16px 12px 12px; scrollbar-width: none; border-radius: 28px;
+                background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); border: 1px solid #fff; box-shadow: 0 20px 40px -28px rgba(40,30,110,.45); overflow-y: auto; }
+            .v-brand { display: flex; align-items: center; gap: 8px; padding: 0 6px 8px; }
+            .v-brand img { height: 34px; width: auto; }
+            .v-brand span { font-weight: 900; font-size: 20px; color: #FF5FA2; line-height: 1; }
+            .v-brand small { display: block; white-space: nowrap; font-size: 11px; color: var(--ink2); font-weight: 700; margin-top: 4px; }
+            .v-snav { display: flex; flex-direction: column; gap: 2px; }
+            .v-snav a { display: flex; align-items: center; gap: 12px; min-height: 42px; padding: 0 12px; border-radius: 14px; font-size: 15px; font-weight: 800; color: #3A3A46; transition: background .15s, color .15s; }
+            .v-snav a:hover { background: rgba(91,71,245,.07); }
+            .v-snav a.on { background: #ECE9FF; color: #4E3FE0; }
+            .v-snav .si { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+            .v-snav p { font-size: 11.5px; font-weight: 800; color: var(--ink3); text-transform: uppercase; letter-spacing: .06em; padding: 10px 12px 2px; }
+            .v-snav a[data-sec] { min-height: 34px; font-size: 14px; font-weight: 700; }
+            .v-snav a[data-sec] .si { width: 18px; height: 18px; }
+            .v-plus { margin-top: auto; padding: 14px; border-radius: 22px; background: linear-gradient(160deg,#F1EEFF,#FFE9F2); }
+            .v-plus-ic img { width: 38px; height: 38px; border-radius: 11px; display: block; }
+            .v-plus b { display: block; font-size: 15px; font-weight: 900; margin-top: 8px; }
+            .v-plus small { display: block; font-size: 12.5px; color: var(--ink2); font-weight: 700; line-height: 1.35; margin-top: 3px; }
+            .v-plus a { display: flex; align-items: center; justify-content: center; height: 40px; margin-top: 10px; border-radius: 14px; background: #1C1C1E; color: #fff; font-weight: 800; font-size: 14.5px; }
+            .v-me { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 18px; background: #fff; border: 0; font-family: inherit; cursor: pointer; text-align: left; box-shadow: 0 4px 14px -8px rgba(40,30,110,.3); }
+            .v-me img { width: 40px; height: 40px; border-radius: 50%; background: #E2F6FF; }
+            .v-me b { display: block; font-size: 14.5px; font-weight: 900; } .v-me small { display: block; font-size: 12px; color: var(--ink2); font-weight: 700; }
+            .v-me .si { width: 18px; height: 18px; margin-left: auto; fill: none; stroke: #5B47F5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+            body:not(.paged) #ulantFab { display: none !important; }
+
+            /* басты: толық ені */
+            body:not(.paged) .v-home { display: block; }
+            body:not(.paged) .v-hero { min-height: 330px; padding: 38px 40px 96px; }
+            body:not(.paged) .v-hero h1 { font-size: 58px; max-width: 55%; }
+            body:not(.paged) .v-hero img { width: auto; height: 270px; right: 48px; bottom: 54px; }
+            body:not(.paged) .v-stats { margin: -64px 28px 0; }
+            body:not(.paged) .v-right { margin-top: 18px; }
+            body:not(.paged) .v-right .v-tiles { grid-template-columns: repeat(4,1fr); }
+            body:not(.paged) .v-right .v-grid { grid-template-columns: repeat(4,1fr); }
+        }
+        @media (min-width: 1400px) {
+            body:not(.paged) { padding-right: 318px; }
+            body:not(.paged) .v-rail { display: flex; }
+            .v-rail { position: fixed; right: 14px; top: 14px; bottom: 14px; width: 290px; z-index: 60; flex-direction: column; gap: 12px; overflow-y: auto; }
+            .v-w { display: block; padding: 18px; border-radius: 24px; background: rgba(255,255,255,.85); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid #fff; box-shadow: 0 16px 34px -26px rgba(40,30,110,.5); color: var(--ink); }
+            .v-wlive { background: linear-gradient(150deg,#5847F0,#8E6BFF); color: #fff; border: 0; position: relative; }
+            .v-wlive .dot { position: absolute; right: 18px; top: 20px; width: 10px; height: 10px; border-radius: 50%; background: #7CFF9E; box-shadow: 0 0 0 5px rgba(124,255,158,.25); }
+            .v-wlive b { display: block; font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -.03em; }
+            .v-wlive span { display: block; font-size: 15px; font-weight: 800; margin-top: 4px; opacity: .92; }
+            .v-wlive em { display: inline-flex; margin-top: 14px; font-style: normal; background: #fff; color: #4E3FE0; border-radius: 999px; padding: 8px 16px; font-size: 13.5px; font-weight: 800; }
+            .v-wcert { display: flex; align-items: center; gap: 14px; }
+            .v-wcert .ring { position: relative; width: 84px; height: 84px; flex-shrink: 0; }
+            .v-wcert .ring svg { width: 84px; height: 84px; transform: rotate(-90deg); }
+            .v-wcert .ring .v-ic { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+            .v-wcert b { display: block; font-size: 18px; font-weight: 900; }
+            .v-wcert small { display: block; font-size: 12.5px; color: var(--ink2); font-weight: 700; line-height: 1.35; margin-top: 2px; }
+            .v-wcert em { display: inline-block; font-style: normal; color: #E58600; font-weight: 800; font-size: 13.5px; margin-top: 6px; }
+            .v-wsub b { display: block; font-size: 17px; font-weight: 900; }
+            .v-wsub small { display: block; font-size: 13px; color: var(--ink2); font-weight: 700; line-height: 1.4; margin-top: 4px; }
+            .v-wsub button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 46px; margin-top: 14px; border-radius: 14px; border: 0; background: #ECE9FF; color: #4E3FE0; font-family: inherit; font-weight: 800; font-size: 14.5px; cursor: pointer; }
+            .v-wsub button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+            .v-wsafe { display: flex; align-items: center; gap: 12px; background: #E2F7EA; border: 0; }
+            .v-wsafe b { display: block; font-size: 15px; font-weight: 900; color: #126B37; } .v-wsafe small { display: block; font-size: 12.5px; font-weight: 700; color: #1F7A45; }
+            .v-w { transition: transform .15s ease-out; } a.v-w:hover { transform: translateY(-2px); }
+        }
+
+
+        /* ===== Компьютер: бәрі бір жүйеде (бірдей панель, бірдей тақырып) ===== */
+        @media (min-width: 1024px) {
+            body:not(.paged) .u-reveal { opacity: 1 !important; transform: none !important; }
+            body:not(.paged) .u-section { padding: 0 0 22px !important; background: none !important; }
+            body:not(.paged) .u-section > .u-wrap { max-width: 1180px !important; margin: 0 auto; padding: 36px 40px 40px !important; border-radius: 30px;
+                background: rgba(255,255,255,.82); border: 1px solid #fff; box-shadow: 0 18px 40px -30px rgba(40,30,110,.45); }
+            body:not(.paged) #ulantai > .u-wrap, body:not(.paged) #about > .u-wrap { background: none; border: 0; box-shadow: none; padding: 0 !important; }
+            body:not(.paged) .u-section .u-head { display: flex !important; flex-direction: column !important; align-items: flex-start !important; text-align: left !important; gap: 8px !important; margin: 0 0 26px !important; max-width: none !important; }
+            body:not(.paged) .u-section .u-head > div { gap: 8px !important; }
+            body:not(.paged) .u-section .u-head .u-chip { font-size: 12.5px; padding: 5px 11px; }
+            body:not(.paged) .u-section .u-h2 { font-size: 30px !important; line-height: 1.15 !important; letter-spacing: -.02em; text-align: left !important; }
+            body:not(.paged) .u-team { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important; }
+            body:not(.paged) .u-section .u-wrap > * { min-width: 0; }
+            body:not(.paged) #about .u-about { overflow: hidden; border-radius: 30px; }
+            body:not(.paged) .u-section .u-head .u-lead { font-size: 15px !important; max-width: 640px; margin: 0 !important; text-align: left !important; }
+            /* бөлім тараулары: Оқу, Жазу, Жазылу */
+            body:not(.paged) .hub:not(.u-hero) { padding-top: 40px !important; padding-bottom: 18px !important; }
+            body:not(.paged) .hub .hb-title { font-size: 40px !important; }
+            body:not(.paged) #learn .v-grid { display: none; }
+            body:not(.paged) #learn .hub-wrap { display: flex; align-items: baseline; gap: 16px; border-bottom: 2px solid rgba(91,71,245,.12); padding-bottom: 14px !important; }
+            body:not(.paged) #learn .hb-sub { margin: 0 !important; }
+            /* басты беттегі қайталанатын батырмалар */
+            body:not(.paged) .v-right > .v-grid { display: none; }
+            body:not(.paged) #safety > .hub-wrap { padding: 32px 40px 36px !important; border-radius: 30px; background: rgba(255,255,255,.82); border: 1px solid #fff; box-shadow: 0 18px 40px -30px rgba(40,30,110,.45); }
+            body:not(.paged) #safety .hb-title { font-size: 30px !important; }
+            body:not(.paged) #safety { padding-top: 0 !important; }
+            body:not(.paged) .v-sub b { font-size: 30px !important; line-height: 1.12 !important; }
+            body:not(.paged) .v-sub { min-height: 300px !important; }
+            body:not(.paged) .v-side .v-brand small { display: none; }
+        }
+        @media (min-width: 1400px) {
+            body:not(.paged) .v-right > .v-live { display: none; }
+        }
+
         /* төменгі мәзір: жіңішке сызықты иконкалар */
         .u-tabbar.tb4 svg.tbi { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
         .u-tabbar.tb4 a { color: #8E8E93 !important; font-weight: 700; padding: 7px 2px 6px !important; gap: 2px !important; }
@@ -1205,6 +1330,53 @@
             <button type="button" class="u-nav-ai" onclick="openUlantChat()" aria-label="UlantAI-мен сөйлесу"><img src="balaqai_face.png" alt=""><span>UlantAI</span></button>
         </div>
     </nav>
+
+
+    <!-- ============ КОМПЬЮТЕР: бүйір мәзір ============ -->
+    <aside class="v-side" aria-label="Бөлімдер">
+        <a href="#body" class="v-brand"><img src="ulan_logo.png" alt="Ұлан"><span>digital<small>Оқы. Жаз. Газетке шық</small></span></a>
+        <nav class="v-snav">
+            <a href="#body" data-pg="home"><svg class="si" aria-hidden="true"><use href="#v-home"/></svg>Басты</a>
+            <a href="#learn" data-pg="learn"><svg class="si" aria-hidden="true"><use href="#v-book"/></svg>Оқу</a>
+            <a href="#write" data-pg="write"><svg class="si" aria-hidden="true"><use href="#v-pen"/></svg>Жазу</a>
+            <a href="#subscribe" data-pg="subscribe"><svg class="si" aria-hidden="true"><use href="#v-paper"/></svg>Жазылу</a>
+            <p>Бөлімдер</p>
+            <a href="#news" data-sec="news"><svg class="si" aria-hidden="true"><use href="#v-paper"/></svg>Жаңалықтар</a>
+            <a href="#heart" data-sec="heart"><svg class="si" aria-hidden="true"><use href="#v-heart"/></svg>Ай хаттары</a>
+            <a href="#school" data-sec="school"><svg class="si" aria-hidden="true"><use href="#v-cap"/></svg>Медиа мектеп</a>
+            <a href="#certificate" data-sec="certificate"><svg class="si" aria-hidden="true"><use href="#v-medal"/></svg>Сертификат</a>
+            <a href="#best-reporter" data-sec="best-reporter"><svg class="si" aria-hidden="true"><use href="#v-star"/></svg>Үздік тілші</a>
+            <a href="#editorial-team" data-sec="editorial-team"><svg class="si" aria-hidden="true"><use href="#v-users"/></svg>Редакция</a>
+            <a href="#safety" data-sec="safety"><svg class="si" aria-hidden="true"><use href="#v-shield"/></svg>Қауіпсіздік</a>
+        </nav>
+        <div class="v-plus">
+            <span class="v-plus-ic"><img src="kaspi_logo.png" alt=""></span>
+            <b>«Ұлан» газеті</b>
+            <small>Апта сайын үйіңе келеді, мақалаң қағазға шығады</small>
+            <a href="https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR" target="_blank" rel="noopener">Жазылу</a>
+        </div>
+        <button type="button" class="v-me" onclick="openUlantChat()"><img src="balaqai_face.png" alt=""><span><b>Ұлантай</b><small>сұрағың болса жаз</small></span><svg class="si" aria-hidden="true"><use href="#v-spark"/></svg></button>
+    </aside>
+
+    <!-- ============ КОМПЬЮТЕР: оң жақтағы виджеттер ============ -->
+    <aside class="v-rail" aria-label="Қысқаша">
+        <a href="#write" class="v-w v-wlive">
+            <span class="dot"></span>
+            <b data-live>24</b>
+            <span>досың қазір хат жазып отыр</span>
+            <em>Сен де қосыл</em>
+        </a>
+        <a href="#school" class="v-w v-wcert">
+            <div class="ring"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="35" fill="none" stroke="#FFE9C8" stroke-width="9"/><circle cx="42" cy="42" r="35" fill="none" stroke="#FF8A00" stroke-width="9" stroke-linecap="round" stroke-dasharray="160 220"/></svg><span class="v-ic g-orange" aria-hidden="true"><svg><use href="#v-medal"/></svg></span></div>
+            <div><b><span id="certCountRail">300+</span> бала</b><small>Медиа мектептің сертификатын алды</small><em>Сен де ал</em></div>
+        </a>
+        <div class="v-w v-wsub">
+            <b>Ата-анаңа айт</b>
+            <small>Kaspi сілтемесін WhatsApp не Telegram арқылы жібер</small>
+            <button type="button" onclick="shareKaspi()"><svg aria-hidden="true"><use href="#v-share"/></svg>Ата-анаға жіберу</button>
+        </div>
+        <a href="#safety" class="v-w v-wsafe"><span class="v-ic g-green" aria-hidden="true"><svg><use href="#v-shield"/></svg></span><span><b>Мұнда қауіпсіз</b><small>Әр жазбаны алдымен редакция оқиды</small></span></a>
+    </aside>
 
     <!-- Мобильді таб-бар: әр батырма жеке бетті ашады -->
     <div class="u-tabbar tb4" aria-label="Мобильді мәзір">
@@ -1405,7 +1577,7 @@
             <div class="u-head row">
                 <div style="display:flex;flex-direction:column;gap:12px">
                     <span class="u-chip purple"><svg class="ic"><use href="#i-cap"/></svg> Ұланның медиа мектебі</span>
-                    <h2 class="u-h2">Жас журналистің<br>5 алтын ережесі</h2>
+                    <h2 class="u-h2">Жас журналистің 5 алтын ережесі</h2>
                 </div>
                 <p class="u-lead" style="font-size:15px">Өз парақшаңды, блогыңды жүргізсең, үлкен журналист сияқты жауап бересің. Мына бес ережені есіңе сақта.</p>
             </div>
@@ -2563,6 +2735,8 @@
             if (cc) cc.textContent = publicStats.certCount || 0;
             const ch = document.getElementById('certCountHome');
             if (ch && publicStats.certCount) ch.textContent = publicStats.certCount;
+            const cr = document.getElementById('certCountRail');
+            if (cr && publicStats.certCount) cr.textContent = publicStats.certCount;
             // Жаңалық карточкаларындағы 👁 сандарын жаңарту
             if (Array.isArray(allNews) && allNews.length) renderNews(allNews);
         }
@@ -4196,11 +4370,12 @@
 
         // «Қазір N досың хат жазуда». Сан 1 мен 73 аралығында 20-30 секунд сайын ауысады
         (function () {
-            const el = document.getElementById('liveCount');
-            if (!el) return;
+            const els = document.querySelectorAll('#liveCount, [data-live]');
+            if (!els.length) return;
             const rnd = function () { return 1 + Math.floor(Math.random() * 73); };
-            el.textContent = rnd();
-            (function tick() { setTimeout(function () { el.textContent = rnd(); tick(); }, 20000 + Math.floor(Math.random() * 10001)); })();
+            const put = function () { const n = rnd(); els.forEach(function (x) { x.textContent = n; }); };
+            put();
+            (function tick() { setTimeout(function () { put(); tick(); }, 20000 + Math.floor(Math.random() * 10001)); })();
         })();
 
         // ============ KASPI СІЛТЕМЕСІН АТА-АНАҒА ЖІБЕРУ ============
@@ -4892,8 +5067,9 @@
                 if (!e) return;
                 e.classList.add('pg'); el[id] = e;
             });
-            document.body.classList.add('paged');
-            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            // Компьютерде сайт бір ұзын бет, телефонда қосымша сияқты бөлек беттер
+            const mq = window.matchMedia('(min-width: 900px)');
+            const desk = function () { return mq.matches; };
 
             function idFromHash(h) {
                 let id = String(h || '').replace(/^#/, '');
@@ -4902,6 +5078,49 @@
                 return el[id] ? id : null;
             }
             function toTop() { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+
+            function setTab(tab) {
+                document.querySelectorAll('[data-pg]').forEach(function (a) { a.classList.toggle('on', a.dataset.pg === tab); });
+            }
+            // бір беттегі режим: керек бөлімге айналдыру
+            function scrollToId(id) {
+                const e = el[id];
+                if (!e) return;
+                if (id === '__hero') window.scrollTo({ top: 0, behavior: 'smooth' });
+                else e.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            // айналдырғанда мәзірде қай бөлім екені белгіленеді
+            let spyQ = false;
+            function spy() {
+                if (!desk() || spyQ) return;
+                spyQ = true;
+                requestAnimationFrame(function () {
+                    spyQ = false;
+                    let cur = 'home', curId = '__hero', best = -Infinity;
+                    const lim = Math.max(200, window.innerHeight * 0.35);
+                    Object.keys(el).forEach(function (id) {
+                        const t = el[id].getBoundingClientRect().top;
+                        if (t <= lim && t > best) { best = t; cur = R[id][0]; curId = id; }
+                    });
+                    setTab(cur);
+                    document.querySelectorAll('[data-sec]').forEach(function (a) { a.classList.toggle('on', a.dataset.sec === curId); });
+                });
+            }
+            window.addEventListener('scroll', spy, { passive: true });
+
+            function applyMode() {
+                if (desk()) {
+                    document.body.classList.remove('paged', 'pg-inner');
+                    if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+                    head.hidden = true;
+                    document.querySelectorAll('.pg-on').forEach(function (x) { x.classList.remove('pg-on'); });
+                    spy();
+                } else {
+                    document.body.classList.add('paged');
+                    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+                    show(idFromHash(location.hash) || '__hero');
+                }
+            }
 
             function show(id) {
                 const tab = R[id][0], e = el[id], isHub = HUB[tab] === id;
@@ -4914,7 +5133,7 @@
                     backTxt.textContent = NAME[tab];
                     head.hidden = false;
                 }
-                document.querySelectorAll('[data-pg]').forEach(function (a) { a.classList.toggle('on', a.dataset.pg === tab); });
+                setTab(tab);
                 window.pgHash = id === '__hero' ? '' : '#' + id;
                 toTop();
             }
@@ -4931,16 +5150,19 @@
                 if (!id) return;
                 e.preventDefault();
                 if (location.hash !== href) { try { history.pushState(null, '', href === '#body' ? location.pathname + location.search : href); } catch (x) {} }
-                show(id);
+                if (desk()) scrollToId(id); else show(id);
                 // «Жүректен жүрекке» батырмасы бірден хат терезесін ашады
                 if (id === 'heart-write' && typeof jhOpen === 'function') setTimeout(jhOpen, 60);
             });
-            window.addEventListener('popstate', function () { const id = idFromHash(location.hash); if (id) { show(id); settleLater(); } });
-            window.addEventListener('hashchange', function () { const id = idFromHash(location.hash); if (id) { show(id); settleLater(); } });
+            window.addEventListener('popstate', function () { const id = idFromHash(location.hash); if (!id) return; if (desk()) scrollToId(id); else { show(id); settleLater(); } });
+            window.addEventListener('hashchange', function () { const id = idFromHash(location.hash); if (!id) return; if (desk()) scrollToId(id); else { show(id); settleLater(); } });
+            if (mq.addEventListener) mq.addEventListener('change', applyMode); else if (mq.addListener) mq.addListener(applyMode);
 
-            const first = idFromHash(location.hash) || '__hero';
-            show(first);
-            window.addEventListener('load', settleLater);
+            applyMode();
+            window.addEventListener('load', function () {
+                if (desk()) { const id = idFromHash(location.hash); if (id && id !== '__hero') setTimeout(function () { scrollToId(id); }, 60); }
+                else settleLater();
+            });
         })();
     </script>
 </body>
