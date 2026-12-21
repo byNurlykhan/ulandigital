@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ұлан, ойын стилі. Эскиз v11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4EFE8; --ink: #17181C; --ink2: #6B6F7A; --ink3: #A2A6B0; --line: rgba(0,0,0,.07);
+    --or: #FF7A1A; --or2: #FF9A3D; --blue: #2E9BFF; --vio: #8B5CF6; --yel: #FFC531; --mint: #2FCB8E; --lime: #BFFF00;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', system-ui, sans-serif; background: #D9D7D3; color: var(--ink); padding: 48px 32px 80px; }
+  .intro { max-width: 1240px; margin: 0 auto 36px; }
+  .intro h1 { font-weight: 900; font-size: 32px; letter-spacing: -.02em; }
+  .intro p { font-size: 16px; font-weight: 700; color: #4A4D55; margin-top: 8px; max-width: 780px; line-height: 1.5; }
+  .row { display: flex; flex-wrap: wrap; gap: 36px; justify-content: center; max-width: 1240px; margin: 0 auto; }
+  .cap { text-align: center; font-weight: 900; font-size: 15px; margin-top: 14px; }
+  .cap small { display: block; font-weight: 700; color: #5E626C; font-size: 13px; margin-top: 2px; }
+
+  .ph { width: 360px; height: 760px; border-radius: 50px; background: var(--bg); position: relative; overflow: hidden;
+        box-shadow: 0 0 0 10px #16171B, 0 0 0 12px #3A3C42, 0 40px 70px -30px rgba(0,0,0,.45); }
+  .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 112px; height: 32px; border-radius: 18px; background: #0A0A0C; z-index: 20; }
+  .sb { display: flex; justify-content: space-between; align-items: center; padding: 16px 30px 0; font-weight: 800; font-size: 15px; position: relative; z-index: 10; }
+  .sb i { display: inline-flex; gap: 5px; align-items: center; font-style: normal; font-size: 13px; }
+  .sb i b { width: 22px; height: 11px; border-radius: 3px; border: 1.5px solid currentColor; position: relative; }
+  .sb i b::after { content: ''; position: absolute; inset: 1.5px 5px 1.5px 1.5px; background: currentColor; border-radius: 1px; }
+  .scr { padding: 18px 18px 0; position: relative; }
+  .hi { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); width: 120px; height: 5px; border-radius: 3px; background: #111; }
+
+  .btn { height: 54px; border-radius: 27px; display: grid; place-items: center; font-weight: 900; font-size: 16px; }
+  .btn.or { background: linear-gradient(180deg, var(--or2), var(--or)); color: #fff; box-shadow: 0 10px 22px -10px rgba(255,122,26,.8); }
+  .btn.ol { border: 1.5px solid #CFCAC2; color: var(--ink); background: rgba(255,255,255,.5); }
+  .h1 { font-weight: 900; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; text-align: center; }
+  .lead { text-align: center; color: var(--ink2); font-weight: 700; font-size: 14px; line-height: 1.45; margin-top: 8px; }
+
+  /* 1. қарсы алу коллажы */
+  .bento { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 150px 120px 128px; gap: 8px; margin: -6px -6px 0; height: 414px; }
+  .t { border-radius: 26px; position: relative; overflow: hidden; }
+  .t img { position: absolute; }
+  .t1 { grid-row: 1 / 3; background: linear-gradient(170deg, #36C7FF 0%, #2E7BFF 100%); padding: 54px 16px 0; color: #fff; }
+  .t1 .ic { position: absolute; top: 46px; right: 14px; left: auto !important; left: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; }
+  .t1 .ic svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .t1 b { display: block; margin-top: 0; font-weight: 900; font-size: 26px; line-height: 1.05; letter-spacing: .01em; position: relative; z-index: 2; }
+  .t1 img { height: 170px; right: 6px; bottom: 8px; }
+  .t2 { background: linear-gradient(160deg, #9B6BFF, #6A3BEA); }
+  .t2 img { height: 116px; right: 4px; bottom: 0; }
+  .t2 .q { position: absolute; left: 14px; top: 42px; font-size: 48px; font-weight: 900; color: rgba(255,255,255,.35); }
+  .t3 { background: repeating-linear-gradient(135deg, #8F62FA 0 10px, #8558F4 10px 20px); color: #fff; padding: 16px 14px; }
+  .t3 b { display: block; font-weight: 900; font-size: 14px; line-height: 1.25; margin-top: 12px; }
+  .t3 i { position: absolute; top: 16px; left: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--lime); }
+  .t4 { position: absolute; left: 10px; right: 10px; bottom: 10px; background: #16171B; color: #fff; display: flex; align-items: center; gap: 8px; padding: 0 8px; height: 46px; border-radius: 23px; }
+  .t4 span { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#FF9A3D,#FF6A00); display: grid; place-items: center; flex-shrink: 0; }
+  .t4 span svg { width: 20px; height: 20px; fill: #fff; }
+  .t4 b { font-weight: 900; font-size: 13px; white-space: nowrap; }
+  .t5 { background: linear-gradient(160deg, #FFB547, #FF7A1A); }
+  .t5 img { height: 212px; left: 50%; transform: translateX(-50%); bottom: 10px; }
+
+  /* 2. басты */
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .ava { width: 44px; height: 44px; border-radius: 50%; background: #FFE3C7; overflow: hidden; border: 2px solid #fff; box-shadow: 0 4px 10px -4px rgba(0,0,0,.2); }
+  .ava img { width: 100%; height: 100%; object-fit: cover; }
+  .coins { display: flex; gap: 6px; }
+  .coins span { display: flex; align-items: center; gap: 5px; height: 34px; padding: 0 12px; border-radius: 17px; background: #fff; font-weight: 900; font-size: 13.5px; box-shadow: 0 4px 12px -8px rgba(0,0,0,.3); }
+  .coins i { width: 16px; height: 16px; border-radius: 50%; font-style: normal; }
+  .hello { font-weight: 900; font-size: 28px; letter-spacing: -.02em; margin-top: 12px; line-height: 1.1; }
+  .hello em { font-style: normal; color: var(--or); }
+  .sub { color: var(--ink2); font-weight: 700; font-size: 14px; margin-top: 4px; }
+  .theme { margin-top: 12px; border-radius: 26px; height: 162px; background: linear-gradient(120deg, #2E9BFF, #36C7FF); position: relative; overflow: hidden; color: #fff; padding: 18px; }
+  .theme small { font-weight: 800; font-size: 12px; background: rgba(255,255,255,.22); padding: 4px 10px; border-radius: 10px; }
+  .theme b { display: block; font-weight: 900; font-size: 18px; line-height: 1.18; margin-top: 8px; max-width: 56%; }
+  .theme .go { position: absolute; left: 18px; bottom: 16px; height: 34px; padding: 0 14px; border-radius: 17px; background: #fff; color: #1F6FE0; font-weight: 900; font-size: 13px; display: flex; align-items: center; }
+  .theme img { position: absolute; right: 10px; bottom: 0; height: 158px; }
+  .sec { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .card { height: 116px; border-radius: 24px; position: relative; overflow: hidden; padding: 14px; color: #fff; }
+  .card b { font-weight: 900; font-size: 18px; position: relative; z-index: 2; }
+  .card small { display: block; font-weight: 800; font-size: 12px; line-height: 1.25; opacity: .95; position: relative; z-index: 2; max-width: 50%; margin-top: 2px; }
+  .card img { position: absolute; right: 2px; bottom: 0; height: 110px; }
+  .card img.w { height: 112px; right: -6px; bottom: 0; }
+  .k-vio small { max-width: 58px; }
+  .k-or { background: linear-gradient(160deg,#FFB547,#FF7A1A); } .k-vio { background: linear-gradient(160deg,#A57BFF,#6A3BEA); }
+  .k-mint { background: linear-gradient(160deg,#4FE0A6,#16A974); } .k-dark { background: #16171B; }
+  .tab { position: absolute; left: 16px; right: 16px; bottom: 24px; height: 66px; border-radius: 33px; background: #fff; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 12px 30px -14px rgba(0,0,0,.35); }
+  .tab a { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 800; color: var(--ink3); }
+  .tab a svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tab a.on { color: var(--or); }
+  .tab .mid { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(180deg,var(--or2),var(--or)); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 18px -6px rgba(255,122,26,.8); margin-top: -26px; border: 4px solid var(--bg); }
+  .tab .mid svg { width: 24px; height: 24px; stroke: #fff; }
+
+  /* 3. тұғыр */
+  .nav { display: flex; align-items: center; justify-content: space-between; }
+  .cb { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 4px 12px -6px rgba(0,0,0,.25); }
+  .cb svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+  .nav .tt { text-align: center; } .nav .tt b { display: block; font-weight: 900; font-size: 17px; } .nav .tt small { color: var(--ink2); font-weight: 700; font-size: 12.5px; }
+  .podium { position: relative; height: 360px; margin-top: 6px; }
+  .pp { position: absolute; bottom: 0; width: 98px; text-align: center; }
+  .pp .av { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto; display: grid; place-items: center; font-weight: 900; font-size: 20px; color: #fff; border: 3px solid #fff; box-shadow: 0 8px 16px -8px rgba(0,0,0,.35); }
+  .pp .nm { font-weight: 900; font-size: 13px; margin-top: 6px; }
+  .pp .pt { display: inline-block; font-size: 10.5px; font-weight: 800; color: var(--ink2); background: #fff; border-radius: 8px; padding: 1px 7px; margin-top: 3px; }
+  .pp .col { margin-top: 8px; border-radius: 16px 16px 0 0; display: grid; justify-items: center; padding-top: 14px; color: rgba(255,255,255,.95); font-weight: 900; font-size: 38px; }
+  .pp.p1 { left: 50%; transform: translateX(-50%); width: 104px; } .pp.p1 .av { width: 80px; height: 80px; border-color: #FFB547; }
+  .pp.p1 .col { height: 186px; background: linear-gradient(180deg, #FF8A2A, rgba(255,138,42,.15)); }
+  .pp.p2 { left: 10px; } .pp.p2 .col { height: 120px; background: linear-gradient(180deg, #6BA8FF, rgba(107,168,255,.12)); }
+  .pp.p3 { right: 10px; } .pp.p3 .col { height: 96px; background: linear-gradient(180deg, #FFCE47, rgba(255,206,71,.12)); }
+  .crown { position: absolute; left: 50%; transform: translateX(-50%); top: -34px; width: 46px; }
+  .list { background: #fff; border-radius: 28px 28px 0 0; margin: 0 -18px; padding: 14px 16px 120px; box-shadow: 0 -10px 30px -20px rgba(0,0,0,.25); }
+  .li { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 18px; background: #F7F5F1; margin-top: 8px; }
+  .li .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 14px; }
+  .li b { display: block; font-weight: 900; font-size: 14.5px; } .li small { color: var(--ink2); font-weight: 700; font-size: 12px; }
+  .li .tr { margin-left: auto; font-weight: 900; font-size: 12.5px; padding: 4px 10px; border-radius: 10px; background: #E5F8EE; color: #13965F; }
+  .li .tr.dn { background: #F1EEF9; color: #7A61C9; }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: #DDD8D0; margin: 0 auto; }
+
+  /* 4. жетістік */
+  .win { position: absolute; inset: 0; background: radial-gradient(110% 60% at 50% 20%, #FFE9C9 0%, #F4EFE8 60%); }
+  .win .rays { position: absolute; left: 50%; top: 210px; width: 560px; height: 560px; transform: translate(-50%,-50%);
+               background: repeating-conic-gradient(rgba(255,170,60,.16) 0 10deg, transparent 10deg 20deg); border-radius: 50%; -webkit-mask: radial-gradient(closest-side, #000 40%, transparent); mask: radial-gradient(closest-side, #000 40%, transparent); }
+  .win .hero { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); height: 340px; z-index: 2; }
+  .conf { position: absolute; width: 10px; height: 16px; border-radius: 3px; z-index: 1; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 380px; background: #fff; border-radius: 34px 34px 0 0; padding: 30px 24px 0; text-align: center; z-index: 3; box-shadow: 0 -16px 40px -24px rgba(0,0,0,.3); }
+  .sheet .h1 { font-size: 27px; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; height: 40px; padding: 0 16px; border-radius: 20px; background: #FFF3E4; font-weight: 900; font-size: 14px; color: #B8560A; }
+  .badge i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#FFD15C,#FF9A1A); display: grid; place-items: center; font-style: normal; color: #fff; font-size: 12px; }
+  .sheet .btn { margin-top: 12px; }
+
+  /* 5. ережелер */
+  .rules { position: absolute; inset: 0; background: #fff; }
+  .rhead { height: 330px; position: relative; overflow: hidden; background: radial-gradient(90% 80% at 50% 45%, #A47BFF 0%, #7446E8 50%, #5226C9 100%); }
+  .rhead .pat { position: absolute; inset: 0; opacity: .16; background-image: radial-gradient(circle at 20px 20px, #fff 2.5px, transparent 3px); background-size: 46px 46px; }
+  .rnav { position: absolute; top: 52px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 3; color: #fff; }
+  .rnav .back { display: flex; align-items: center; gap: 4px; background: rgba(255,255,255,.22); border-radius: 16px; padding: 7px 12px; font-weight: 800; font-size: 13px; }
+  .rnav .back svg { width: 14px; height: 14px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+  .rnav .tt b { display: block; font-weight: 900; font-size: 16px; text-align: center; } .rnav .tt small { display: block; font-size: 10px; font-weight: 800; opacity: .8; text-align: center; letter-spacing: .08em; }
+  .rnav .x { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.22); display: grid; place-items: center; }
+  .rnav .x svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+  .rhead img { position: absolute; left: 50%; transform: translateX(-50%); top: 86px; height: 172px; z-index: 2; }
+  .rtitle { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; z-index: 3; font-weight: 900; font-size: 32px; color: #fff; letter-spacing: .04em; text-shadow: 0 3px 0 #3A1890; }
+  .prog { display: flex; gap: 5px; padding: 14px 20px 0; }
+  .prog i { flex: 1; height: 6px; border-radius: 3px; background: #ECE8F6; } .prog i.on { background: var(--vio); }
+  .rbody { padding: 6px 22px; }
+  .rbody h4 { font-weight: 900; font-size: 14.5px; letter-spacing: .03em; text-transform: uppercase; margin: 14px 0 6px; display: flex; gap: 8px; align-items: center; }
+  .rbody h4 i { font-style: normal; width: 24px; height: 24px; border-radius: 8px; background: #EFE8FF; color: #6A3FE0; display: grid; place-items: center; font-size: 12px; }
+  .rbody p { font-size: 14px; font-weight: 700; line-height: 1.5; color: #4A4F5C; }
+  .rules .btn { position: absolute; left: 20px; right: 20px; bottom: 30px; }
+
+  /* 6. Ұлантай */
+  .chat { padding-bottom: 120px; }
+  .ulhead { display: flex; align-items: center; gap: 10px; }
+  .ulhead .ava { width: 46px; height: 46px; background: #DDF2FF; }
+  .ulhead b { font-weight: 900; font-size: 17px; display: block; } .ulhead small { font-weight: 800; font-size: 12px; color: var(--mint); }
+  .day { text-align: center; color: var(--ink3); font-weight: 800; font-size: 12px; margin: 14px 0 6px; }
+  .msg { display: flex; margin-top: 10px; }
+  .bub { max-width: 240px; padding: 11px 14px; border-radius: 20px 20px 20px 6px; background: #fff; font-weight: 700; font-size: 14px; line-height: 1.42; box-shadow: 0 4px 12px -8px rgba(0,0,0,.2); }
+  .me { justify-content: flex-end; } .me .bub { background: linear-gradient(180deg,var(--or2),var(--or)); color: #fff; border-radius: 20px 20px 6px 20px; }
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .quick span { font-size: 12.5px; font-weight: 900; padding: 8px 12px; border-radius: 14px; background: #fff; border: 1.5px solid #FFD8B5; color: #C95F0C; }
+  .tip { margin-top: 12px; border-radius: 22px; background: linear-gradient(120deg,#8B5CF6,#6A3BEA); color: #fff; padding: 14px 14px 14px 100px; position: relative; overflow: hidden; min-height: 92px; }
+  .tip img { position: absolute; left: 12px; bottom: 0; height: 90px; }
+  .tip b { display: block; font-weight: 900; font-size: 14.5px; } .tip small { font-weight: 700; font-size: 12.5px; opacity: .9; line-height: 1.4; display: block; margin-top: 3px; }
+  .inbar { position: absolute; left: 14px; right: 14px; bottom: 26px; display: flex; gap: 8px; }
+  .inbar .fld { flex: 1; height: 52px; border-radius: 26px; background: #fff; display: flex; align-items: center; padding: 0 18px; color: var(--ink3); font-weight: 800; font-size: 14.5px; box-shadow: 0 6px 16px -10px rgba(0,0,0,.3); }
+  .inbar .send { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(180deg,var(--or2),var(--or)); display: grid; place-items: center; }
+  .inbar .send svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .note { max-width: 1240px; margin: 40px auto 0; background: rgba(255,255,255,.6); border-radius: 24px; padding: 22px 26px; font-weight: 700; line-height: 1.55; font-size: 15px; color: #2A2C33; }
+  .note b { font-weight: 900; }
+
+  /* 7. оқу таспасы */
+  .feat { margin-top: 12px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 10px 24px -16px rgba(0,0,0,.3); }
+  .feat .pic { height: 150px; background: linear-gradient(135deg,#FFB547 0%,#FF7A1A 55%,#8B5CF6 100%); position: relative; }
+  .feat .pic span { position: absolute; left: 12px; top: 12px; font-size: 11.5px; font-weight: 900; padding: 4px 10px; border-radius: 10px; background: rgba(255,255,255,.9); color: #C95F0C; }
+  .feat .tx { padding: 12px 14px 14px; }
+  .feat b { display: block; font-weight: 900; font-size: 17px; line-height: 1.25; }
+  .feat small { display: block; color: var(--ink2); font-weight: 700; font-size: 12.5px; margin-top: 6px; }
+  .chips2 { display: flex; gap: 6px; margin-top: 12px; overflow: hidden; }
+  .chips2 span { flex-shrink: 0; height: 34px; padding: 0 14px; border-radius: 17px; background: #fff; display: flex; align-items: center; font-weight: 800; font-size: 13px; color: var(--ink2); }
+  .chips2 span.on { background: var(--ink); color: #fff; }
+  .row2 { display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 20px; background: #fff; margin-top: 8px; }
+  .row2 .th { width: 62px; height: 62px; border-radius: 16px; flex-shrink: 0; }
+  .row2 b { display: block; font-weight: 900; font-size: 14px; line-height: 1.3; }
+  .row2 small { color: var(--ink3); font-weight: 800; font-size: 11.5px; }
+
+  /* 8. мақала */
+  .art { position: absolute; inset: 0; background: #FBF8F2; }
+  .art .cover { height: 300px; background: linear-gradient(160deg,#36C7FF,#2E7BFF 60%,#6A3BEA); position: relative; border-radius: 0 0 34px 34px; overflow: hidden; }
+  .art .cover img { position: absolute; right: 6px; bottom: 0; height: 224px; }
+  .art .cover .nv { position: absolute; top: 52px; left: 16px; right: 16px; display: flex; justify-content: space-between; }
+  .art .cover .nv span { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; }
+  .art .cover .nv svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .art .cover .kick { position: absolute; left: 18px; bottom: 22px; color: #fff; max-width: 54%; z-index: 2; }
+  .art .cover .kick small { font-weight: 900; font-size: 11.5px; background: rgba(255,255,255,.22); padding: 4px 10px; border-radius: 10px; }
+  .art .cover .kick b { display: block; font-weight: 900; font-size: 21px; line-height: 1.2; margin-top: 8px; }
+  .art .by { display: flex; align-items: center; gap: 10px; padding: 16px 20px 0; }
+  .art .by .ini { width: 38px; height: 38px; border-radius: 50%; background: #FFE3C7; color: #C95F0C; display: grid; place-items: center; font-weight: 900; font-size: 13px; }
+  .art .by b { display: block; font-weight: 900; font-size: 14px; } .art .by small { color: var(--ink2); font-weight: 700; font-size: 12px; }
+  .art p { padding: 12px 20px 0; font-size: 15px; font-weight: 700; line-height: 1.6; color: #33363E; }
+  .art p.drop::first-letter { float: left; font-size: 46px; line-height: .9; font-weight: 900; color: var(--or); padding: 4px 8px 0 0; }
+  .react { position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; gap: 8px; }
+  .react span { flex: 1; height: 50px; border-radius: 25px; background: #fff; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 900; font-size: 13.5px; box-shadow: 0 8px 20px -12px rgba(0,0,0,.3); }
+  .react svg { width: 18px; height: 18px; }
+  .react span.or { background: linear-gradient(180deg,var(--or2),var(--or)); color: #fff; flex: 1.4; }
+
+  /* 9. жазу қадамдары */
+  .steps { display: flex; gap: 6px; margin-top: 14px; }
+  .steps i { flex: 1; height: 6px; border-radius: 3px; background: #E6E0D6; } .steps i.on { background: var(--or); }
+  .wq { margin-top: 16px; font-weight: 900; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+  .wq small { display: block; font-size: 13.5px; color: var(--ink2); font-weight: 700; margin-top: 6px; letter-spacing: 0; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .opts span { height: 74px; border-radius: 20px; background: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 14px; font-weight: 900; font-size: 14.5px; border: 2px solid transparent; }
+  .opts span small { font-weight: 700; font-size: 12px; color: var(--ink2); }
+  .opts span.on { border-color: var(--or); background: #FFF4EA; }
+  .area { margin-top: 12px; border-radius: 20px; background: #fff; padding: 14px; min-height: 120px; font-weight: 700; font-size: 14.5px; line-height: 1.5; color: #33363E; position: relative; }
+  .area em { font-style: normal; color: var(--ink3); }
+  .area .cnt { position: absolute; right: 14px; bottom: 10px; font-size: 11.5px; font-weight: 900; color: var(--mint); }
+  .helper { margin-top: 10px; display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 18px; background: #EFE8FF; }
+  .helper img { width: 38px; height: 38px; border-radius: 50%; }
+  .helper span { font-weight: 800; font-size: 12.5px; color: #4B2DB0; line-height: 1.35; }
+
+  /* 10. сыр */
+  .secret { position: absolute; inset: 0; background: linear-gradient(180deg,#2A1E5C 0%,#5233B8 46%,#F4EFE8 46%); }
+  .secret .hd2 { padding: 54px 20px 0; color: #fff; text-align: center; }
+  .lockb { width: 64px; height: 64px; border-radius: 22px; margin: 0 auto; background: rgba(255,255,255,.16); display: grid; place-items: center; }
+  .lockb svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .secret .hd2 b { display: block; font-weight: 900; font-size: 23px; margin-top: 12px; }
+  .secret .hd2 small { display: block; font-weight: 700; font-size: 13.5px; opacity: .85; margin-top: 6px; line-height: 1.45; }
+  .scard { position: absolute; left: 16px; right: 16px; top: 250px; background: #fff; border-radius: 28px; padding: 16px; box-shadow: 0 20px 40px -24px rgba(40,20,100,.5); }
+  .scard .lbl { font-weight: 900; font-size: 13px; color: var(--ink2); }
+  .who { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .who span { height: 36px; padding: 0 13px; border-radius: 18px; background: #F4F0FB; display: flex; align-items: center; font-weight: 800; font-size: 13px; color: #4B2DB0; }
+  .who span.on { background: #6A3BEA; color: #fff; }
+  .scard .area { background: #F8F6FB; margin-top: 12px; min-height: 110px; }
+  .safe2 { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-weight: 800; font-size: 12px; color: #13965F; }
+  .safe2 i { width: 20px; height: 20px; border-radius: 50%; background: #DDF6EA; display: grid; place-items: center; font-style: normal; font-size: 11px; }
+  .call { position: absolute; left: 16px; right: 16px; bottom: 96px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 20px; background: #fff; font-weight: 800; font-size: 13px; color: #33363E; }
+  .call b { margin-left: auto; height: 32px; padding: 0 14px; border-radius: 16px; background: #EAF7FF; color: #1F6FE0; display: grid; place-items: center; font-weight: 900; }
+  .secret .btn { position: absolute; left: 16px; right: 16px; bottom: 30px; background: linear-gradient(180deg,#8B5CF6,#6A3BEA); color: #fff; box-shadow: 0 10px 22px -10px rgba(106,59,234,.8); }
+
+  /* 11. Жүректен жүрекке */
+  .letters { margin-top: 12px; display: grid; gap: 10px; }
+  .lt { border-radius: 24px; padding: 16px; position: relative; overflow: hidden; }
+  .lt .to { font-weight: 900; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; opacity: .75; }
+  .lt p { font-weight: 800; font-size: 15px; line-height: 1.45; margin-top: 6px; padding-right: 40px; }
+  .lt .ft { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-weight: 800; font-size: 12px; opacity: .8; }
+  .lt .ht { display: flex; align-items: center; gap: 4px; }
+  .lt .ht svg { width: 16px; height: 16px; }
+  .l1 { background: #FFE6EF; color: #7A1E45; } .l2 { background: #E8F3FF; color: #1D4C8F; } .l3 { background: #FFF2D9; color: #7A4A00; }
+  .lt .stamp { position: absolute; right: 14px; top: 14px; width: 34px; height: 40px; border-radius: 6px; border: 2px dashed currentColor; opacity: .35; }
+
+  /* 12. газет */
+  .subhero { margin-top: 12px; height: 270px; border-radius: 30px; background: linear-gradient(160deg,#FFB547,#FF7A1A); position: relative; overflow: hidden; color: #fff; padding: 20px; }
+  .subhero b { display: block; font-weight: 900; font-size: 25px; line-height: 1.15; max-width: 56%; position: relative; z-index: 2; }
+  .subhero small { display: block; font-weight: 700; font-size: 13.5px; margin-top: 8px; max-width: 52%; line-height: 1.45; position: relative; z-index: 2; }
+  .subhero img { position: absolute; right: 0; bottom: 0; height: 232px; }
+  .perks2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .perks2 div { border-radius: 20px; background: #fff; padding: 12px; font-weight: 900; font-size: 13.5px; line-height: 1.3; }
+  .perks2 i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 11px; font-style: normal; margin-bottom: 6px; }
+  .kaspi { margin-top: 12px; height: 56px; border-radius: 28px; background: #16171B; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 900; font-size: 16px; }
+  .kaspi img { width: 30px; height: 30px; border-radius: 9px; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>«Ұлан». Ойын стилі</h1>
+  <p>Ашық жылы фон, түрлі түсті тақталар, әр тақтада Балақай. Мәтіннің бәрі балаға аға мен апа сөйлегендей жылы. Жазғаның үшін жұлдыз жинайсың, айдың үздік қаламгерлері тұғырға шығады.</p>
+</div>
+
+<div class="row">
+
+  <!-- 1. Қарсы алу -->
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="sb" style="color:#fff"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="scr" style="padding-top:0;margin-top:-37px">
+        <div class="bento">
+          <div class="t t1" style="grid-column:1;grid-row:1/3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><b>ОҚЫ<br>ЖАЗ<br>ӨС</b><img src="../img/3d/b-question.webp" alt=""></div>
+          <div class="t t2" style="grid-column:2;grid-row:1"><span class="q">?</span><img src="../img/3d/b-idea.webp" alt=""></div>
+          
+          <div class="t t5" style="grid-row:2/4;grid-column:2"><img src="../img/3d/b-trophy.webp" alt=""></div>
+          <div class="t t3" style="grid-column:1;grid-row:3"><i></i><b>Құрдастарың да осында</b><div class="t4"><span><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 6L12 16.6 6.7 19.4l1.1-6L3.4 9.3l6-.8z"/></svg></span><b>Атың газетте!</b></div></div>
+        </div>
+        <div style="padding:22px 8px 0">
+          <div class="h1">Айтар сөзің бар ма?<br>Біз тыңдаймыз</div>
+          <div class="lead">«Ұлан» 1930 жылдан бері балалардың сырласы. Әр хатыңды ықыласпен оқимыз.</div>
+          <div class="btn or" style="margin-top:18px">Кеттік!</div>
+          <div class="btn ol" style="margin-top:10px">Әке-шешеме көрсетейін</div>
+        </div>
+      </div>
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Қарсы алу<small>алғаш ашқанда</small></div>
+  </div>
+
+  <!-- 2. Басты -->
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="sb"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="scr">
+        <div class="top"><span class="ava"><img src="../img/3d/b-face.webp" alt=""></span><div class="coins"><span><i style="background:linear-gradient(135deg,#FFD15C,#FF9A1A)"></i>48</span><span><i style="background:linear-gradient(135deg,#7BC6FF,#2E7BFF)"></i>3 мақала</span></div></div>
+        <div class="hello">Армысың, <em>досым!</em></div>
+        <div class="sub">Бүгін көңіл-күйің қалай?</div>
+        <div class="theme"><small>Апта тақырыбы</small><b>Маған жылу сыйлаған адам</b><span class="go">Жазайын</span><img src="../img/3d/b-reporter.webp" alt=""></div>
+        <div class="sec">
+          <div class="card k-or"><b>Оқу</b><small>құрдастарың не жазды</small><img src="../img/3d/b-read.webp" alt=""></div>
+          <div class="card k-vio"><b>Жазу</b><small>ойыңды ақтар</small><img class="w" src="../img/3d/b-write.webp" alt=""></div>
+          <div class="card k-mint"><b>Медиа мектеп</b><small>тілшінің бес өсиеті</small><img src="../img/3d/b-medal.webp" alt=""></div>
+          <div class="card k-dark"><b>Газет</b><small>үйіңе келеді</small><img src="../img/3d/b-paper.webp" alt=""></div>
+        </div>
+      </div>
+      <div class="tab"><a class="on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Басты</a><a><svg viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>Оқу</a><span class="mid"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><a><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>Үздіктер</a><a><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Газет</a></div>
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Басты<small>апта тақырыбы мен бөлімдер</small></div>
+  </div>
+
+  <!-- 3. Үздік тілшілер -->
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="sb"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="scr">
+        <div class="nav"><span class="cb"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><span class="tt"><b>Айдың үздік қаламгерлері</b><small>Желтоқсан, 2026</small></span><span class="cb"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r=".9"/><circle cx="8" cy="8" r=".9"/><circle cx="8" cy="13" r=".9"/></svg></span></div>
+        <div class="podium">
+          <div class="pp p2"><div class="av" style="background:#6BA8FF">АТ</div><div class="nm">Ақнат</div><span class="pt">4 мақала</span><div class="col">2</div></div>
+          <div class="pp p1"><svg class="crown" viewBox="0 0 46 30"><path d="M3 26 6 6l10 9 7-13 7 13 10-9 3 20z" fill="#FFC531" stroke="#E59A00" stroke-width="2" stroke-linejoin="round"/></svg><div class="av" style="background:#FF8A2A">ЖЖ</div><div class="nm">Жаңнұр</div><span class="pt">6 мақала</span><div class="col">1</div></div>
+          <div class="pp p3"><div class="av" style="background:#E5A800">НМ</div><div class="nm">Нұрайым</div><span class="pt">3 мақала</span><div class="col">3</div></div>
+        </div>
+        <div class="list"><div class="grab"></div>
+          <div class="li"><span class="av" style="background:#8B5CF6">МД</span><div><b>Мақсатқызы Ділда</b><small>3 мақала</small></div><span class="tr">+2</span></div>
+          <div class="li"><span class="av" style="background:#2FCB8E">МӘ</span><div><b>Маруа Әбілқайыр</b><small>2 мақала</small></div><span class="tr dn">−1</span></div>
+        </div>
+      </div>
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Үздік тілшілер<small>айдың тұғыры</small></div>
+  </div>
+
+  <!-- 4. Сертификат, жеңіс сәті -->
+  <div>
+    <div class="ph"><div class="win"><div class="rays"></div>
+        <span class="conf" style="left:40px;top:120px;background:#2E9BFF;transform:rotate(30deg)"></span>
+        <span class="conf" style="left:300px;top:100px;background:#8B5CF6;transform:rotate(-20deg)"></span>
+        <span class="conf" style="left:70px;top:290px;background:#FFC531;transform:rotate(60deg)"></span>
+        <span class="conf" style="left:290px;top:270px;background:#2FCB8E;transform:rotate(15deg)"></span>
+        <span class="conf" style="left:180px;top:70px;background:#BFFF00;transform:rotate(-45deg)"></span>
+        <img class="hero" src="../img/3d/b-trophy.webp" alt="">
+      </div>
+      <div class="island"></div>
+      <div class="sb"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="sheet">
+        <div class="h1">Жарайсың, қаламгер!</div>
+        <div class="lead">Тілшінің бес өсиетін түгел оқып шықтың. Сертификатың сені күтіп тұр.</div>
+        <div class="badge"><i>5</i>Бес өсиет түгел оқылды</div>
+        <div class="btn or" style="margin-top:20px">Сертификатымды алайын</div>
+        <div class="btn ol">Достарыма көрсетейін</div>
+      </div>
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Жеңіс сәті<small>сертификат алғанда</small></div>
+  </div>
+
+  <!-- 5. Медиа мектеп ережелері -->
+  <div>
+    <div class="ph"><div class="rules">
+        <div class="rhead"><div class="pat"></div>
+          <div class="rnav"><span class="back"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg>Артқа</span><span class="tt"><b>Медиа мектеп</b><small>«ҰЛАН»</small></span><span class="x"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></span></div>
+          <img src="../img/3d/b-pen.webp" alt="">
+          <div class="rtitle">ӨСИЕТТЕР</div>
+        </div>
+        <div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="rbody">
+          <h4><i>1</i>Шындықтан тайма</h4>
+          <p>Көзіңмен көрген, анық білген нәрсеңді жаз. Естіген өсекті тексермей таратпаймыз, сөздің де обалы бар.</p>
+          <h4><i>2</i>Өзгені сыйла</h4>
+          <p>Біреу туралы жазсаң, алдымен өзінен рұқсат сұра. Әркімнің жаны нәзік, абайлап жазайық.</p>
+        </div>
+        <div class="btn or">Келесі өсиет</div>
+      </div>
+      <div class="island"></div>
+      <div class="sb" style="color:#fff;position:absolute;left:0;right:0;top:0"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Медиа мектеп<small>ереже ойын сияқты ашылады</small></div>
+  </div>
+
+  <!-- 6. Ұлантай -->
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="sb"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="scr chat">
+        <div class="nav"><span class="cb"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></span><div class="ulhead"><span class="ava"><img src="../img/3d/b-face.webp" alt=""></span><div><b>Ұлантай</b><small>сені тыңдап отыр</small></div></div><span class="cb"><svg viewBox="0 0 16 16"><circle cx="8" cy="3" r=".9"/><circle cx="8" cy="8" r=".9"/><circle cx="8" cy="13" r=".9"/></svg></span></div>
+        <div class="day">Бүгін</div>
+        <div class="msg me"><div class="bub">Мақала жазғым келеді, бірақ тақырып таба алмай отырмын</div></div>
+        <div class="msg"><div class="bub">Ештеңе етпейді, бірге табамыз. Осы аптада жүрегіңе не жылы тиді? Әжеңнің бір сөзі ме, досыңның бір қылығы ма, соны жазсаң да жетеді.</div></div>
+        <div class="quick"><span>Тақырып ұсыншы</span><span>Мәтінімді оқып шықшы</span><span>Атын бірге табайық</span></div>
+        <div class="tip"><img src="../img/3d/b-idea.webp" alt=""><b>Ұлантайдың кеңесі</b><small>Жүректен шыққан сөз жүрекке жетеді. Өз сөзіңмен, еркін жаз.</small></div>
+      </div>
+      <div class="inbar"><span class="fld">Ұлантайға жазшы...</span><span class="send"><svg viewBox="0 0 20 20"><path d="M3 10 17 3l-4 14-3-6z"/></svg></span></div>
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Ұлантай<small>жазуға көмектеседі</small></div>
+  </div>
+
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="sb"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="scr">
+        <div class="top"><div><div class="hello" style="margin-top:0">Оқу</div><div class="sub">Құрдастарың не жазды екен?</div></div><span class="ava"><img src="../img/3d/b-face.webp" alt=""></span></div>
+        <div class="chips2"><span class="on">Бәрі</span><span>Жаңалық</span><span>Ай хаттары</span><span>Сыр</span><span>Ғалам</span></div>
+        <div class="feat"><div class="pic"><span>Біздің мектепте</span></div><div class="tx"><b>Әлемдегі ең ерекше мектептер</b><small>Жансая жазды, 7 сынып. 3 минутта оқылады</small></div></div>
+        <div class="row2"><div class="th" style="background:linear-gradient(135deg,#4FE0A6,#2E9BFF)"></div><div><b>Қастек ауылының өлеңдері кітапханада оқылды</b><small>Жаңалық. 2 минут</small></div></div>
+        <div class="row2"><div class="th" style="background:linear-gradient(135deg,#A57BFF,#FF7A1A)"></div><div><b>«Құрметті NASA, мен дайынмын!»</b><small>Ғалам. 4 минут</small></div></div>
+      </div>
+      <div class="tab"><a><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Басты</a><a class="on"><svg viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>Оқу</a><span class="mid"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><a><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>Үздіктер</a><a><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Газет</a></div>
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Оқу<small>құрдастарыңның жазғаны</small></div>
+  </div>
+
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="art">
+        <div class="cover"><div class="nv"><span><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></span><span><svg viewBox="0 0 16 16"><path d="M8 2v8M5 5l3-3 3 3M3 10v4h10v-4"/></svg></span></div>
+          <div class="kick"><small>Біздің мектепте</small><b>Әлемдегі ең ерекше мектептер</b></div><img src="../img/3d/b-read.webp" alt=""></div>
+        <div class="by"><span class="ini">ЖА</span><div><b>Жансая Алпысбай</b><small>7 сынып. 3 минутта оқылады</small></div></div>
+        <p class="drop">Бір мектепте сабақ ағаш түбінде өтеді екен. Партаның орнына тас, тақтаның орнына жартас. Бірақ балалардың көзіндегі ұшқынды көрсең, қай мектептің бақыттырақ екенін бірден түсінесің.</p>
+      </div>
+      <div class="sb" style="color:#fff;position:absolute;left:0;right:0;top:0;z-index:30"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="react"><span><svg viewBox="0 0 16 16"><path d="M8 14S2 10.2 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4.2-6 8-6 8z" fill="#FF6FA0"/></svg> Ұнады</span><span class="or">Маған да жазғым келді</span></div>
+
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Мақала<small>газет парағындай жайлы</small></div>
+  </div>
+
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="sb"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="scr">
+        <div class="nav"><span class="cb"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></span><span class="tt"><b>Мақала жазу</b><small>4 қадамның екіншісі</small></span><span class="cb"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></div>
+        <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <div class="wq">Не туралы жазасың?<small>Жүрегіңе жақынын таңда, қалғанын бірге табамыз</small></div>
+        <div class="opts"><span class="on">Мектебім<small>сыныптағы қызық</small></span><span>Отбасым<small>үйдегі жылу</small></span><span>Арманым<small>болашаққа хат</small></span><span>Басқа<small>өзім айтамын</small></span></div>
+        <div class="area">Біздің сыныпта бір бала бар, ол күнде таңертең гүлге су құяды<em>...</em><span class="cnt">42 сөз</span></div>
+        <div class="helper"><img src="../img/3d/b-face.webp" alt=""><span>Әдемі басталды! Енді ол баланың атын, неге гүл күтетінін жаз.</span></div>
+        <div class="btn or" style="margin-top:12px">Әрі қарай</div>
+      </div>
+
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Жазу<small>қадам-қадаммен, асықпай</small></div>
+  </div>
+
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="secret">
+        <div class="hd2"><div class="lockb"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><b>«Ержеттім... Бойжеттім...»</b><small>Ішіңде жүрген сөзді айт. Атыңды ешкім білмейді, біз тек тыңдаймыз.</small></div>
+        <div class="scard"><div class="lbl">Кімге айтқың келеді?</div>
+          <div class="who"><span class="on">Анама</span><span>Әкеме</span><span>Досыма</span><span>Өзіме</span></div>
+          <div class="area"><em>Апа, кейде сізге айта алмай жүрген бір сөзім бар...</em></div>
+          <div class="safe2"><i>✓</i>Хатты тек редакция оқиды, атың жазылмайды</div>
+        </div>
+        <div class="call">Қиын болса, жалғыз қалма<b>111</b></div>
+        <div class="btn">Сырымды жіберейін</div>
+      </div>
+      <div class="sb" style="color:#fff;position:absolute;left:0;right:0;top:0;z-index:30"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Сыр<small>атың жасырын қалады</small></div>
+  </div>
+
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="sb"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="scr">
+        <div class="top"><div><div class="hello" style="margin-top:0">Жүректен жүрекке</div><div class="sub">Айтылмай қалған жылы сөздер</div></div></div>
+        <div class="chips2"><span class="on">Бәрі</span><span>Алғыс</span><span>Кешірім</span><span>Сағыныш</span></div>
+        <div class="letters">
+          <div class="lt l1"><span class="stamp"></span><div class="to">Ұстазыма</div><p>Сіз маған «қолыңнан келеді» дедіңіз. Сол бір ауыз сөз әлі есімде.</p><div class="ft"><span>7 сынып оқушысынан</span><span class="ht"><svg viewBox="0 0 16 16"><path d="M8 14S2 10.2 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4.2-6 8-6 8z" fill="currentColor"/></svg> 24</span></div></div>
+          <div class="lt l2"><span class="stamp"></span><div class="to">Досыма</div><p>Ренжітіп алғаным үшін кешір. Сенсіз үзіліс те ұзақ.</p><div class="ft"><span>9 сынып оқушысынан</span><span class="ht"><svg viewBox="0 0 16 16"><path d="M8 14S2 10.2 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4.2-6 8-6 8z" fill="currentColor"/></svg> 18</span></div></div>
+          <div class="lt l3"><span class="stamp"></span><div class="to">Әжеме</div><p>Бауырсағыңыздың иісін сағындым. Демалыста міндетті түрде барамын.</p><div class="ft"><span>6 сынып оқушысынан</span><span class="ht"><svg viewBox="0 0 16 16"><path d="M8 14S2 10.2 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4.2-6 8-6 8z" fill="currentColor"/></svg> 31</span></div></div>
+        </div>
+      </div>
+      <div class="tab"><a class="on"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Басты</a><a><svg viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>Оқу</a><span class="mid"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><a><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>Үздіктер</a><a><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Газет</a></div>
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Жүректен жүрекке<small>ай сайынғы жылы хаттар</small></div>
+  </div>
+
+  <div>
+    <div class="ph"><div class="island"></div>
+      <div class="sb"><span>9:41</span><i>5G <b></b></i></div>
+      <div class="scr">
+        <div class="hello" style="margin-top:0">Газет</div><div class="sub">Сенің есіміңді күтіп тұр</div>
+        <div class="subhero"><b>«Ұлан» үйіңе өзі келеді</b><small>Мақалаң шықса, атыңды қағаздан оқып, әке-шешеңе көрсетесің</small><img src="../img/3d/b-paper.webp" alt=""></div>
+        <div class="perks2"><div><i style="background:#FFF1E2"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FF7A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13v9H3zM16 10h3l2 3v3h-5M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1"/></svg></i>Апта сайын пошта жеткізеді</div><div><i style="background:#EFE8FF"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#6A3BEA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></i>Мақалаң қағазға шығады</div></div>
+        <div class="kaspi"><img src="../kaspi_logo.png" alt="">Kaspi арқылы жазылу</div>
+        <div class="btn ol" style="margin-top:8px">Әке-шешеме жіберейін</div>
+      </div>
+
+      <div class="hi"></div>
+    </div>
+    <div class="cap">Газет<small>бір минутта жазыласың</small></div>
+  </div>
+
+</div>
+
+<div class="note">
+  <b>Видеодан не алынды.</b> Түрлі түсті тақталар коллажы мен кейіпкерлер, қызғылт сары негізгі батырма, айдың тұғыры, жеңіс экраны. Екінші суреттен ойын стиліндегі ережелер парағы. Кейіпкер ретінде бізде бар Балақай стикерлері қолданылды.
+  <b>Функциясы</b> ulandigital.kz сайтымен бірдей. Эскиздегі жұлдыз саны, мақала саны мен аттар тек мысал.
+</div>
+
+</body>
+</html>
