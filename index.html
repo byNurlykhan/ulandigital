@@ -23,12 +23,12 @@
     <link rel="canonical" href="https://ulandigital.kz/">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light only">
-    <style>html,body{background:#F6F5FB;color-scheme:light}</style>
+    <style>html,body{background:#F4EFE8;color-scheme:light}</style>
     <title>Ұлан digital. Жас тілшілер мен жасөспірімдер платформасы</title>
 
     <!-- Телефонға қосымша ретінде орнату (PWA) -->
     <link rel="manifest" href="/manifest.webmanifest">
-    <meta name="theme-color" content="#F5F3FB">
+    <meta name="theme-color" content="#F4EFE8">
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1286,6 +1286,63 @@
             .v-hero { padding: 14px 16px 60px; min-height: 184px; }
             .v-hero h1 { font-size: 28px; }
         }
+
+        /* ============ v11: жылы ойын стилі ============ */
+        :root { --bg: #F4EFE8; --soft: #F1EAE0; --line: #ECE4D9; --orange: #FF7A1A;
+            --grad: linear-gradient(180deg, #FF9A3D 0%, #FF7A1A 100%); }
+        body { background: radial-gradient(60% 40% at 100% 0%, #FFE9D3 0%, rgba(255,233,211,0) 70%), radial-gradient(60% 40% at 0% 100%, #EFE6FF 0%, rgba(239,230,255,0) 70%), #F4EFE8 fixed; }
+        ::-webkit-scrollbar-thumb { background: #E2CDB4; } ::-webkit-scrollbar-thumb:hover { background: #FF7A1A; }
+        .u-btn-grad { background: var(--grad); box-shadow: 0 12px 24px -10px rgba(255,122,26,.75); }
+        .u-btn-grad:hover { box-shadow: 0 16px 30px -10px rgba(255,122,26,.85); }
+        .u-btn-kaspi { background: #16171B; box-shadow: 0 12px 24px -12px rgba(0,0,0,.5); } .u-btn-kaspi:hover { background: #000; }
+        .u-grad-text { background: linear-gradient(90deg,#FF9A3D,#FF6A00); -webkit-background-clip: text; background-clip: text; }
+        .u-tabbar a.on:not(.mid), .u-tabbar.tb4 a.on { color: #E8650C !important; background: #FFF0E2; }
+        .v-snav a.on { background: #FFF0E2 !important; color: #E8650C !important; }
+        .v-snav a:hover { background: rgba(255,122,26,.08) !important; }
+
+        /* басты: апта тақырыбы сияқты көк тақта */
+        .v-hero { background: radial-gradient(60% 60% at 0% 0%, rgba(255,255,255,.22), transparent 60%), linear-gradient(150deg,#36C7FF 0%,#2E7BFF 62%,#5B4BF0 100%);
+            box-shadow: 0 20px 40px -24px rgba(46,123,255,.8); }
+        .v-hero h1 span { background: linear-gradient(90deg,#FFE9A8,#FFB547); -webkit-background-clip: text; background-clip: text; }
+        .v-hero img { width: auto; height: 172px; right: 10px; bottom: 48px; }
+        .v-live { background: linear-gradient(90deg,#FF9A3D,#FF7A1A) !important; box-shadow: 0 12px 24px -14px rgba(255,122,26,.8) !important; }
+        .v-live em { color: #E8650C !important; }
+
+        /* төрт үлкен тақта, әрқайсысында Балақай */
+        .v-tile { justify-content: flex-start; min-height: 128px; padding: 14px; border-radius: 26px; box-shadow: 0 12px 24px -16px rgba(0,0,0,.35); }
+        .v-tile::before { display: none; }
+        .v-tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
+        @media (min-width: 768px) { .v-tiles { grid-template-columns: 1fr 1fr !important; } }
+        .v-wlive { background: linear-gradient(160deg,#FFB547,#FF7A1A) !important; box-shadow: 0 14px 28px -18px rgba(255,122,26,.9) !important; }
+        .v-wlive em { color: #E8650C !important; }
+        .v-tile b { font-size: 19px; font-weight: 900; z-index: 2; }
+        .v-tile small { z-index: 2; max-width: 56%; margin-top: 3px; }
+        .v-tile img { position: absolute; right: 4px; bottom: 0; height: 116px; width: auto; z-index: 1; pointer-events: none; }
+        .v-tile img.w { height: 112px; right: -6px; }
+        .x-or { background: linear-gradient(160deg,#FFB547,#FF7A1A); } .x-vio { background: linear-gradient(160deg,#A57BFF,#7446E8); }
+        .x-mint { background: linear-gradient(160deg,#4FE0A6,#14B886); } .x-dark { background: linear-gradient(160deg,#2C2D33,#121317); }
+        @media (min-width: 768px) {
+            .v-tile { min-height: 172px; padding: 18px; }
+            .v-tile b { font-size: 23px; }
+            .v-tile img { height: 156px; } .v-tile img.w { height: 140px; }
+        }
+        .v-tip { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 12px 14px 0 12px; border: 0; border-radius: 22px; text-align: left; cursor: pointer; font-family: inherit;
+            color: #fff; background: linear-gradient(120deg,#8B5CF6,#6A3BEA); box-shadow: 0 14px 26px -18px rgba(106,59,234,.9); overflow: hidden; }
+        .v-tip img { height: 88px; width: auto; align-self: flex-end; flex-shrink: 0; }
+        .v-tip b { display: block; font-size: 15.5px; font-weight: 900; }
+        .v-tip small { display: block; font-size: 13px; font-weight: 700; opacity: .9; line-height: 1.4; margin-top: 2px; padding-bottom: 12px; }
+
+        /* бөлім карточкалары жылы түске */
+        .v-cell, .v-row, .v-card { box-shadow: 0 6px 16px -12px rgba(80,50,20,.35); }
+        #ulantSvg { width: auto !important; max-height: 260px; }
+
+        /* төменгі жолақ: жіңішке */
+        .u-footer.ft-slim { background: transparent; box-shadow: none; border-radius: 0; margin-top: 8px; padding: 10px 0 14px; border-top: 1px solid rgba(120,90,50,.12); }
+        .ft-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 14px; font-size: 12px; font-weight: 700; color: var(--ink3); }
+        .ft-l { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+        .ft-l a, .ft-l button { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--ink2); cursor: pointer; }
+        .ft-l a:hover, .ft-l button:hover { color: #E8650C; }
+        @media (max-width: 599px) { .ft-row { justify-content: center; text-align: center; } .ft-l { justify-content: center; } }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden" id="body">
@@ -1327,7 +1384,7 @@
                 <a href="#subscribe" data-pg="subscribe">Жазылу</a>
             </div>
             <a href="#write" class="u-btn u-btn-grad u-btn-sm u-nav-write"><svg class="ic"><use href="#i-pen"/></svg> Хат жазу</a>
-            <button type="button" class="u-nav-ai" onclick="openUlantChat()" aria-label="UlantAI-мен сөйлесу"><img src="balaqai_face.png" alt=""><span>UlantAI</span></button>
+            <button type="button" class="u-nav-ai" onclick="openUlantChat()" aria-label="UlantAI-мен сөйлесу"><img src="img/3d/b-face.webp" alt=""><span>UlantAI</span></button>
         </div>
     </nav>
 
@@ -1355,7 +1412,7 @@
             <small>Апта сайын үйіңе келеді, мақалаң қағазға шығады</small>
             <a href="https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR" target="_blank" rel="noopener">Жазылу</a>
         </div>
-        <button type="button" class="v-me" onclick="openUlantChat()"><img src="balaqai_face.png" alt=""><span><b>Ұлантай</b><small>сұрағың болса жаз</small></span><svg class="si" aria-hidden="true"><use href="#v-spark"/></svg></button>
+        <button type="button" class="v-me" onclick="openUlantChat()"><img src="img/3d/b-face.webp" alt=""><span><b>Ұлантай</b><small>сұрағың болса жаз</small></span><svg class="si" aria-hidden="true"><use href="#v-spark"/></svg></button>
     </aside>
 
     <!-- ============ КОМПЬЮТЕР: оң жақтағы виджеттер ============ -->
@@ -1395,9 +1452,9 @@
             <div class="v-home"><div class="v-left">
             <div class="v-hero">
                 <span class="v-date" id="vDate">«Ұлан» газеті</span>
-                <h1>Сәлем,<br><span>досым!</span></h1>
-                <p>Бүгін не істейміз, ә?</p>
-                <img src="balaqai.png" alt="Балақай қол бұлғап тұр" fetchpriority="high">
+                <h1>Армысың,<br><span>досым!</span></h1>
+                <p>Бүгін көңіл-күйің қалай?</p>
+                <img src="img/3d/b-reporter.webp" alt="Балақай микрофон ұстап тұр" fetchpriority="high">
             </div>
             <div class="v-stats">
                 <div><b class="c1">1930</b><small>жылдан бері</small></div>
@@ -1406,12 +1463,12 @@
             </div>
             </div><div class="v-right">
             <a href="#write" class="v-live" id="hbLive"><span class="dot"></span>Қазір <b id="liveCount">24</b> досың хат жазуда<em>Қосыл</em></a>
-            <h2 class="v-h">Не істейміз?</h2>
+            <h2 class="v-h">Бүгін не істейміз?</h2>
             <div class="v-tiles">
-                <a href="#learn" class="v-tile t-blue"><span class="gi" aria-hidden="true"><svg><use href="#v-book"/></svg></span><b>Оқы</b><small>жаңалық, хат, сабақ</small></a>
-                <a href="#write" class="v-tile t-pink"><span class="gi" aria-hidden="true"><svg><use href="#v-pen"/></svg></span><b>Жаз</b><small>мақала, сыр, хат</small></a>
-                <a href="#subscribe" class="v-tile t-orange"><span class="gi" aria-hidden="true"><svg><use href="#v-truck"/></svg></span><b>Жазыл</b><small>газет үйіңе келеді</small></a>
-                <button type="button" onclick="openUlantChat()" class="v-tile t-pur"><span class="gi" aria-hidden="true"><svg><use href="#v-spark"/></svg></span><b>Ұлантайдан сұра</b><small>жазуға көмектеседі</small></button>
+                <a href="#learn" class="v-tile x-or"><b>Оқу</b><small>құрдастарың не жазды</small><img src="img/3d/b-read.webp" alt="" loading="lazy"></a>
+                <a href="#write" class="v-tile x-vio"><b>Жазу</b><small>ойыңды ақтар</small><img class="w" src="img/3d/b-write.webp" alt="" loading="lazy"></a>
+                <a href="#school" class="v-tile x-mint"><b>Медиа<br>мектеп</b><small>тілшінің бес өсиеті</small><img src="img/3d/b-medal.webp" alt="" loading="lazy"></a>
+                <a href="#subscribe" class="v-tile x-dark"><b>Газет</b><small>үйіңе келеді</small><img src="img/3d/b-paper.webp" alt="" loading="lazy"></a>
             </div>
             <div class="v-grid" style="margin-top:10px">
                 <a href="#editorial-team" class="v-cell"><span class="v-ic g-green" aria-hidden="true"><svg><use href="#v-users"/></svg></span>Редакция</a>
@@ -1419,6 +1476,7 @@
                 <a href="#about" class="v-cell"><span class="v-ic g-teal" aria-hidden="true"><svg><use href="#v-clock"/></svg></span>Тарихы</a>
                 <a href="#safety" class="v-cell"><span class="v-ic g-green" aria-hidden="true"><svg><use href="#v-shield"/></svg></span>Қауіпсіз</a>
             </div>
+            <button type="button" class="v-tip" onclick="openUlantChat()"><img src="img/3d/b-idea.webp" alt="" loading="lazy"><span><b>Ұлантайдың кеңесі</b><small>Жүректен шыққан сөз жүрекке жетеді. Тақырып таппасаң, маған жаз, бірге іздейміз.</small></span></button>
             </div></div>
         </div>
     </header>
@@ -1479,7 +1537,7 @@
                 <div class="u-ai-art">
                     <div id="ulantBubble" class="ulant-bubble text-center" style="margin-bottom:18px;max-width:280px;position:relative;z-index:2">Сәлем! Мен UlantAI-мын</div>
                     <div class="ulant-float" style="display:flex;justify-content:center;width:100%">
-                        <img id="ulantSvg" src="balaqai.png" alt="UlantAI, Ұланның балақайы" onclick="tickleUlant()" title="Мені түртіп көр!" loading="lazy">
+                        <img id="ulantSvg" src="img/3d/b-idea.webp" alt="UlantAI, Ұланның балақайы" onclick="tickleUlant()" title="Мені түртіп көр!" loading="lazy">
                     </div>
                 </div>
                 <div class="u-ai-text">
@@ -1555,7 +1613,7 @@
             <div id="newsEmpty" class="hidden u-empty">Әзірге жаңалық жоқ. Жуырда толтырылады!</div>
             <div id="newsGrid" class="nf"></div>
             <div class="sc-cta u-reveal">
-                <span class="u-avatar" style="width:64px;height:64px"><img src="balaqai_face.png" alt=""></span>
+                <span class="u-avatar" style="width:64px;height:64px"><img src="img/3d/b-face.webp" alt=""></span>
                 <div class="sc-cta-txt">
                     <span class="u-chip green" style="margin-bottom:6px"><svg class="ic"><use href="#i-school"/></svg> Біздің мектепте</span>
                     <h3 class="u-h3">Мектебіңде қызық оқиға болды ма?</h3>
@@ -1612,7 +1670,7 @@
                     <h3 style="max-width:62%">Бәрін оқып шықтың ба? <svg class="ic"><use href="#i-star"/></svg></h3>
                     <p style="max-width:62%">Енді «Журналистің бес дағдысын біледі» сертификатын ал!</p>
                     <a href="#certificate" class="u-btn u-btn-dark u-btn-sm" style="align-self:flex-start;margin-top:auto"><svg class="ic"><use href="#i-medal"/></svg> Сертификат алу</a>
-                    <img src="balaqai.png" alt="" loading="lazy" style="position:absolute;right:-18px;bottom:-24px;width:42%;max-width:190px">
+                    <img src="img/3d/b-medal.webp" alt="" loading="lazy" style="position:absolute;right:8px;bottom:0;height:88%;max-height:210px;width:auto">
                 </div>
             </div>
 
@@ -1646,7 +1704,7 @@
             <div class="u-cert-grid">
                 <div class="u-card u-pad u-form">
                     <div class="u-form-head">
-                        <span class="u-avatar"><img src="balaqai_face.png" alt=""></span>
+                        <span class="u-avatar"><img src="img/3d/b-face.webp" alt=""></span>
                         <div><h3 class="u-h3">Сертификатқа атың</h3><p class="u-muted" style="font-size:13px;font-weight:700">Есімің бірден суретте пайда болады</p></div>
                     </div>
                     <div class="u-field">
@@ -1682,7 +1740,7 @@
 
             <form id="articleForm" class="u-card u-pad u-form">
                 <div class="u-form-head">
-                    <span class="u-avatar"><img src="balaqai_face.png" alt=""></span>
+                    <span class="u-avatar"><img src="img/3d/b-face.webp" alt=""></span>
                     <div><h3 class="u-h3">Мақалаңды күтемін! <svg class="ic"><use href="#i-sparkle"/></svg></h3><p class="u-muted" style="font-size:13px;font-weight:700">* белгісі бар өрістер міндетті</p></div>
                 </div>
                 <div class="u-field">
@@ -1815,7 +1873,7 @@
                     <h3 style="font-weight:900;font-size:24px;line-height:1.15;max-width:70%">«Жас тілші» куәлігі</h3>
                     <p style="font-weight:700;font-size:14.5px;line-height:1.5;max-width:68%;opacity:.95">Белсенді хат жазып, мақаласы жарық көрген оқушыға ресми <b>«Жас тілші» куәлігі</b> және брендтік мерч жиынтығы беріледі!</p>
                     <span class="num">•••• 2026-ULAN</span>
-                    <img class="boy" src="balaqai.png" alt="" loading="lazy">
+                    <img class="boy" src="img/3d/b-reporter.webp" alt="" loading="lazy">
                 </div>
             </div>
         </div>
@@ -1902,39 +1960,29 @@
     </section>
 
     <!-- ============ ФУТЕР ============ -->
-    <footer class="u-footer">
-        <div class="u-wrap ft-wrap">
-            <div class="u-footer-top">
-                <div style="display:flex;align-items:center;gap:14px">
-                    <span class="u-avatar ft-ava"><img src="balaqai_face.png" alt=""></span>
-                    <div>
-                        <div class="ft-name">«Ұлан» газеті</div>
-                        <p class="u-muted ft-copy">© 1930-2026. Балалар мен жасөспірімдердің республикалық газеті</p>
-                    </div>
-                </div>
-                <div class="u-footer-links">
-                    <button type="button" onclick="installApp()" class="u-btn u-btn-grad u-btn-sm js-install"><svg class="ic"><use href="#i-phone"/></svg> Телефонға орнату</button>
-                    <a href="https://ulan.kazgazeta.kz/" target="_blank" rel="noopener" class="u-btn u-btn-ghost u-btn-sm"><svg class="ic"><use href="#i-globe"/></svg> Ресми сайт</a>
-                    <a href="https://www.instagram.com/balamendana/" target="_blank" rel="noopener" class="u-btn u-btn-ghost u-btn-sm"><svg class="ic"><use href="#i-camera"/></svg> Instagram</a>
-                    <a href="https://chat.whatsapp.com/G9BJlwIbUFTHWYECcEBPCY" target="_blank" rel="noopener" class="u-btn u-btn-sm" style="background:#DDF7E7;color:#11893F"><svg class="ic"><use href="#i-chat"/></svg> WhatsApp</a>
-                </div>
-            </div>
-            <div class="u-muted ft-bottom">
-                <p><button onclick="openAdmin()" style="background:none;border:0;cursor:pointer;color:var(--ink3);font-family:inherit;font-weight:800;font-size:11px;letter-spacing:.15em;text-transform:uppercase">Редакция</button></p>
-            </div>
+    <footer class="u-footer ft-slim">
+        <div class="u-wrap ft-row">
+            <span class="ft-c">© 1930-2026 «Ұлан» газеті</span>
+            <nav class="ft-l" aria-label="Сілтемелер">
+                <button type="button" onclick="installApp()" class="js-install">Телефонға орнату</button>
+                <a href="https://ulan.kazgazeta.kz/" target="_blank" rel="noopener">Ресми сайт</a>
+                <a href="https://www.instagram.com/balamendana/" target="_blank" rel="noopener">Instagram</a>
+                <a href="https://chat.whatsapp.com/G9BJlwIbUFTHWYECcEBPCY" target="_blank" rel="noopener">WhatsApp</a>
+                <button type="button" onclick="openAdmin()">Редакция</button>
+            </nav>
         </div>
     </footer>
 
     <!-- ============ ULANTAI ЧАТ ============ -->
     <button id="ulantFab" onclick="openUlantChat()" aria-label="UlantAI чатын ашу"
         class="fixed z-50 rounded-full transition-transform">
-        <img src="balaqai_face.png" alt="">
+        <img src="img/3d/b-face.webp" alt="">
     </button>
 
     <div id="ulantChatModal" class="u-modal-bg u-chat-wrap fixed inset-0 z-[70] hidden opacity-0 transition-opacity duration-300 flex justify-center">
         <div class="u-sheet u-chat-sheet flex flex-col overflow-hidden" style="box-shadow:var(--shadow-lg)">
             <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(120deg,#E7DEFF,#FFE1EF);flex-shrink:0">
-                <span class="u-avatar" style="width:46px;height:46px"><img src="balaqai_face.png" alt=""></span>
+                <span class="u-avatar" style="width:46px;height:46px"><img src="img/3d/b-face.webp" alt=""></span>
                 <div style="flex-grow:1;min-width:0">
                     <p style="font-weight:900;font-size:16px">UlantAI</p>
                     <p style="font-size:12px;font-weight:700;color:var(--ink2)"><span class="u-online"></span>&nbsp; желіде, «Ұланның» виртуалды досы</p>
@@ -2000,7 +2048,7 @@
                     <!-- Кірмеген күй -->
                     <div id="scAuth">
                         <div class="u-form-head">
-                            <span class="u-avatar"><img src="balaqai_face.png" alt=""></span>
+                            <span class="u-avatar"><img src="img/3d/b-face.webp" alt=""></span>
                             <div><h3 class="u-h3">Мектеп тілшісі бол!</h3><p class="u-muted" style="font-size:13px;font-weight:700">Жазу үшін алдымен тіркел</p></div>
                         </div>
                         <div class="sc-tabs" role="tablist">
@@ -2187,7 +2235,7 @@
             <div id="modalIcon" style="background:linear-gradient(160deg,#FFE9A8,#FFC6DE);padding:26px 0 0;display:flex;justify-content:center;position:relative">
                 <span class="u-spark" style="top:18px;left:22%;font-size:20px">✦</span>
                 <span class="u-spark" style="top:40px;right:22%;font-size:16px;animation-delay:.6s">✦</span>
-                <img src="balaqai.png" alt="" style="width:150px;display:block">
+                <img src="img/3d/b-trophy.webp" alt="" style="height:190px;width:auto;display:block">
             </div>
             <div style="padding:22px 24px 0;display:flex;flex-direction:column;gap:12px">
                 <h3 id="modalTitle" style="font-weight:900;font-size:26px;line-height:1.15">Поштаға дайындалды!</h3>
@@ -3846,7 +3894,7 @@
                     <div class="nf-list">${side.map(newsRowHtml).join('')}</div>
                     ${news.length > NEWS_ON_PAGE ? `
                     <div class="nf-hint">
-                        <span class="u-avatar" style="width:46px;height:46px"><img src="balaqai_face.png" alt=""></span>
+                        <span class="u-avatar" style="width:46px;height:46px"><img src="img/3d/b-face.webp" alt=""></span>
                         <p>Мақаланы ашып оқысаң, соңында тағы <b>${news.length - NEWS_ON_PAGE}</b> қызықты материал күтіп тұр!</p>
                     </div>` : ''}
                 </div>` : '';

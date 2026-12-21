@@ -1,11 +1,13 @@
 // «Ұлан digital» – қосымша (PWA) ретінде жұмыс істеуге арналған Service Worker.
 // Беттің өзі әрқашан желіден алынады (жаңа нұсқа бірден көрінеді),
 // желі болмаса – соңғы сақталған нұсқасы ашылады.
-const CACHE = 'ulan-v9';
+const CACHE = 'ulan-v10';
 const SHELL = [
   '/',
   '/balaqai.png',
   '/balaqai_face.png',
+  '/img/3d/b-face.webp',
+  '/img/3d/b-reporter.webp',
   '/ulan_logo.png',
   '/kaspi_logo.png',
   '/icons/icon-192.png',
