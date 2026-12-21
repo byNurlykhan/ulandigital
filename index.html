@@ -1523,6 +1523,66 @@
             background: linear-gradient(180deg,#FFA04D,#FF7A1A); box-shadow: 0 8px 18px -6px rgba(255,122,26,.8); border: 3px solid #fff; }
         .tb-mid svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
         body.paged:not(.pg-inner) #best-reporter { padding-top: 84px !important; }
+
+        /* v11: телефондағы басты бет, эскиз 2 */
+        .m-home { display: none; }
+        @media (max-width: 899px) {
+            .m-home { display: block; }
+            body.paged:has(header.u-hero.pg-on) .u-nav { display: none !important; }
+            body.paged header.u-hero.pg-on { padding-top: calc(16px + env(safe-area-inset-top)) !important; }
+            header.u-hero .v-hero, header.u-hero .v-stats, header.u-hero .v-theme, header.u-hero .v-live, header.u-hero .v-h { display: none !important; }
+            header.u-hero .v-tiles { margin-top: 12px; }
+        }
+        .m-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .m-ava { width: 46px; height: 46px; border-radius: 50%; background: #FFE3C7; overflow: hidden; border: 2px solid #fff; box-shadow: 0 4px 10px -4px rgba(0,0,0,.2); padding: 0; cursor: pointer; flex-shrink: 0; }
+        .m-ava img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .m-coins { display: flex; gap: 6px; min-width: 0; }
+        .m-coins span { display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px; border-radius: 18px; background: #fff; font-weight: 800; font-size: 13px; color: var(--ink2); box-shadow: 0 4px 12px -8px rgba(0,0,0,.3); white-space: nowrap; }
+        .m-coins b { font-weight: 900; color: var(--ink); }
+        .m-coins i { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
+        .m-coins i.g { background: linear-gradient(135deg,#FFD15C,#FF9A1A); } .m-coins i.b { background: linear-gradient(135deg,#7BC6FF,#2E7BFF); }
+        .m-hello { font-weight: 900; font-size: 30px; letter-spacing: -.02em; margin-top: 14px; line-height: 1.1; color: var(--ink); }
+        .m-hello em { font-style: normal; color: #FF7A1A; }
+        .m-sub { color: var(--ink2); font-weight: 700; font-size: 15px; margin-top: 4px; }
+        .m-theme { display: block; margin-top: 14px; border-radius: 28px; height: 172px; background: linear-gradient(120deg,#2E9BFF,#36C7FF); position: relative; overflow: hidden; color: #fff; padding: 18px; text-decoration: none; }
+        .m-theme small { font-weight: 800; font-size: 12px; background: rgba(255,255,255,.22); padding: 4px 10px; border-radius: 10px; }
+        .m-theme b { display: block; font-weight: 900; font-size: 19px; line-height: 1.2; margin-top: 10px; max-width: 58%; position: relative; z-index: 2; }
+        .m-theme .go { position: absolute; left: 18px; bottom: 16px; height: 38px; padding: 0 18px; border-radius: 19px; background: #fff; color: #1F6FE0; font-weight: 900; font-size: 14px; display: flex; align-items: center; z-index: 2; }
+        .m-theme img { position: absolute; right: 8px; bottom: 0; height: 166px; width: auto; }
+
+        /* v11: қарсы алу экраны, эскиз 1 */
+        html.wl-lock, html.wl-lock body { overflow: hidden; }
+        .wl { position: fixed; inset: 0; z-index: 95; background: #F4EFE8; overflow-y: auto; transition: opacity .25s, transform .25s; }
+        .wl.out { opacity: 0; transform: scale(1.03); }
+        .wl-in { max-width: 480px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: calc(8px + env(safe-area-inset-top)) 8px calc(20px + env(safe-area-inset-bottom)); }
+        .wl-bento { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 150fr 120fr 128fr; gap: 8px; height: min(52vh, 430px); min-height: 330px; }
+        .wt { border-radius: 26px; position: relative; overflow: hidden; }
+        .wt img { position: absolute; width: auto; }
+        .wt1 { grid-column: 1; grid-row: 1 / 3; background: linear-gradient(170deg,#36C7FF 0%,#2E7BFF 100%); padding: 22px 16px 0; color: #fff; }
+        .wt1 .ic { position: absolute; top: 18px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; }
+        .wt1 .ic svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .wt1 b { display: block; font-weight: 900; font-size: 28px; line-height: 1.05; position: relative; z-index: 2; }
+        .wt1 img { height: 64%; right: 6px; bottom: 8px; }
+        .wt2 { grid-column: 2; grid-row: 1; background: linear-gradient(160deg,#9B6BFF,#6A3BEA); }
+        .wt2 img { height: 82%; right: 4px; bottom: 0; }
+        .wt2 .q { position: absolute; left: 14px; top: 20%; font-size: 48px; font-weight: 900; color: rgba(255,255,255,.35); }
+        .wt5 { grid-column: 2; grid-row: 2 / 4; background: linear-gradient(160deg,#FFB547,#FF7A1A); }
+        .wt5 img { height: 84%; left: 50%; transform: translateX(-50%); bottom: 8px; }
+        .wt3 { grid-column: 1; grid-row: 3; background: repeating-linear-gradient(135deg,#8F62FA 0 10px,#8558F4 10px 20px); color: #fff; padding: 16px 14px; }
+        .wt3 i { position: absolute; top: 14px; left: 14px; width: 8px; height: 8px; border-radius: 50%; background: #BFFF00; }
+        .wt3 > b { display: block; font-weight: 900; font-size: 14px; line-height: 1.25; margin-top: 8px; }
+        .wt4 { position: absolute; left: 8px; right: 8px; bottom: 8px; background: #16171B; color: #fff; display: flex; align-items: center; gap: 7px; padding: 0 7px; height: 44px; border-radius: 22px; }
+        .wt4 span { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#FF9A3D,#FF6A00); display: grid; place-items: center; flex-shrink: 0; }
+        .wt4 svg { width: 18px; height: 18px; fill: #fff; }
+        .wt4 b { font-weight: 900; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .wl-txt { padding: 22px 10px 0; text-align: center; margin-top: auto; margin-bottom: auto; }
+        .wl-txt h2 { font-weight: 900; font-size: 27px; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+        .wl-txt p { color: var(--ink2); font-weight: 700; font-size: 14.5px; line-height: 1.5; margin-top: 8px; }
+        .wl-go, .wl-ol { display: grid; place-items: center; width: 100%; height: 56px; border-radius: 28px; font: inherit; font-weight: 900; font-size: 16.5px; cursor: pointer; }
+        .wl-go { margin-top: 20px; border: 0; color: #fff; background: linear-gradient(180deg,#FF9A3D,#FF7A1A); box-shadow: 0 10px 22px -10px rgba(255,122,26,.8); }
+        .wl-ol { margin-top: 10px; border: 1.5px solid #CFCAC2; color: var(--ink); background: rgba(255,255,255,.5); }
+        @media (min-width: 900px) { .wl { display: none !important; } }
+        .u-tabbar.tb4 { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 33px; box-shadow: 0 12px 30px -14px rgba(0,0,0,.35) !important; }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden" id="body">
@@ -1631,6 +1691,18 @@
     <header class="u-hero hub">
         <div class="hub-wrap">
             <div class="v-home"><div class="v-left">
+            <div class="m-home">
+                <div class="m-top">
+                    <button type="button" class="m-ava" onclick="openUlantChat()" aria-label="Ұлантаймен сөйлесу"><img src="img/3d/b-face.webp" alt=""></button>
+                    <div class="m-coins">
+                        <span><i class="g"></i><b id="mCert">300+</b> сертификат</span>
+                        <span><i class="b"></i><b id="mNews">0</b> мақала</span>
+                    </div>
+                </div>
+                <h1 class="m-hello">Армысың, <em>досым!</em></h1>
+                <p class="m-sub">Бүгін көңіл-күйің қалай?</p>
+                <a href="#write-article" class="m-theme"><small>Апта тақырыбы</small><b>Маған жылу сыйлаған адам</b><span class="go">Жазайын</span><img src="img/3d/b-reporter.webp" alt="Балақай микрофон ұстап тұр"></a>
+            </div>
             <div class="v-hero">
                 <span class="v-date" id="vDate">«Ұлан» газеті</span>
                 <h1>Армысың,<br><span>досым!</span></h1>
@@ -3092,6 +3164,8 @@
             if (cc) cc.textContent = publicStats.certCount || 0;
             const ch = document.getElementById('certCountHome');
             if (ch && publicStats.certCount) ch.textContent = publicStats.certCount;
+            const mc = document.getElementById('mCert');
+            if (mc && publicStats.certCount) mc.textContent = publicStats.certCount;
             const cr = document.getElementById('certCountRail');
             if (cr && publicStats.certCount) cr.textContent = publicStats.certCount;
             // Жаңалық карточкаларындағы 👁 сандарын жаңарту
@@ -4193,6 +4267,8 @@
         let newsRubric = '';
         function setNewsRubric(r) { newsRubric = r; renderNews(allNews); }
         function renderNewsChips(news) {
+            const mn = document.getElementById('mNews');
+            if (mn) mn.textContent = news.length;
             const box = document.getElementById('newsChips');
             if (!box) return;
             const rubs = [...new Set(news.map(n => n.rubric).filter(Boolean))];
@@ -5556,6 +5632,47 @@
                 if (desk()) { const id = idFromHash(location.hash); if (id && id !== '__hero') setTimeout(function () { scrollToId(id); }, 60); }
                 else settleLater();
             });
+        })();
+    </script>
+
+    <!-- Алғаш ашқанда: қарсы алу экраны (тек телефонда) -->
+    <div id="welcome" class="wl" hidden role="dialog" aria-label="«Ұлан» сайтына қош келдің">
+        <div class="wl-in">
+            <div class="wl-bento">
+                <div class="wt wt1"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><b>ОҚЫ<br>ЖАЗ<br>ӨС</b><img src="img/3d/b-question.webp" alt=""></div>
+                <div class="wt wt2"><span class="q" aria-hidden="true">?</span><img src="img/3d/b-idea.webp" alt=""></div>
+                <div class="wt wt5"><img src="img/3d/b-trophy.webp" alt=""></div>
+                <div class="wt wt3"><i></i><b>Құрдастарың да осында</b><div class="wt4"><span><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 6L12 16.6 6.7 19.4l1.1-6L3.4 9.3l6-.8z"/></svg></span><b>Атың газетте!</b></div></div>
+            </div>
+            <div class="wl-txt">
+                <h2>Айтар сөзің бар ма?<br>Біз тыңдаймыз</h2>
+                <p>«Ұлан» 1930 жылдан бері балалардың сырласы. Әр хатыңды ықыласпен оқимыз.</p>
+                <button type="button" class="wl-go" onclick="closeWelcome()">Кеттік!</button>
+                <button type="button" class="wl-ol" onclick="shareWelcome(this)">Әке-шешеме көрсетейін</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function closeWelcome() {
+            try { localStorage.setItem('ulan_welcomed', '1'); } catch (e) {}
+            const w = document.getElementById('welcome');
+            w.classList.add('out');
+            setTimeout(function () { w.hidden = true; document.documentElement.classList.remove('wl-lock'); }, 260);
+        }
+        function shareWelcome(btn) {
+            const url = location.origin + '/';
+            const text = '«Ұлан» газетінің балаларға арналған сайты. Мен осында оқып, жазамын!';
+            if (navigator.share) { navigator.share({ title: '«Ұлан» digital', text: text, url: url }).catch(function () {}); return; }
+            const done = function () { const t = btn.textContent; btn.textContent = 'Сілтеме көшірілді'; setTimeout(function () { btn.textContent = t; }, 1800); };
+            if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(done, done); else done();
+        }
+        (function () {
+            let seen = false;
+            try { seen = localStorage.getItem('ulan_welcomed') === '1'; } catch (e) {}
+            const h = location.hash.replace('#', '');
+            if (seen || window.matchMedia('(min-width: 900px)').matches || (h && h !== 'body')) return;
+            document.getElementById('welcome').hidden = false;
+            document.documentElement.classList.add('wl-lock');
         })();
     </script>
 </body>
