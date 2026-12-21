@@ -1343,6 +1343,186 @@
         .ft-l a, .ft-l button { background: none; border: 0; padding: 4px 0; font: inherit; color: var(--ink2); cursor: pointer; }
         .ft-l a:hover, .ft-l button:hover { color: #E8650C; }
         @media (max-width: 599px) { .ft-row { justify-content: center; text-align: center; } .ft-l { justify-content: center; } }
+
+        /* v11: оқу таспасы */
+        .nf-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: -8px 0 14px; padding: 2px; }
+        .nf-chips::-webkit-scrollbar { display: none; }
+        .nf-chips button { flex-shrink: 0; height: 36px; padding: 0 15px; border-radius: 18px; border: 0; background: #fff; color: var(--ink2); font: 800 13.5px/1 inherit; font-family: inherit; cursor: pointer; box-shadow: 0 4px 12px -8px rgba(80,50,20,.35); }
+        .nf-chips button.on { background: var(--ink); color: #fff; }
+        .nf-feat { border: 0; border-radius: 26px; padding: 0; overflow: hidden; box-shadow: 0 14px 30px -20px rgba(80,50,20,.45); }
+        .nf-cover { border-radius: 0; }
+        .nf-fbody { padding: 16px 18px 18px; }
+        .nf-badge { background: rgba(255,255,255,.92) !important; color: #C95F0C !important; box-shadow: none !important; font-weight: 900; }
+        .nf-feat .more { background: linear-gradient(180deg,#FF9A3D,#FF7A1A); box-shadow: 0 10px 20px -10px rgba(255,122,26,.8); padding: 11px 18px; }
+        .nf-side { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+        .nf-side .nf-list { gap: 8px; }
+        .nf-side .nf-row { background: #fff; border-radius: 22px; box-shadow: 0 8px 18px -14px rgba(80,50,20,.4); }
+        .nf-side .nf-row::before { display: none; }
+        .nf-thumb { border-radius: 16px; width: 72px; height: 72px; background: linear-gradient(135deg,#FFB547,#FF7A1A); }
+        .nf-thumb .ic { filter: brightness(0) invert(1); opacity: .9; }
+        .nf-box:not(.nf-side) { border: 0; box-shadow: 0 14px 30px -22px rgba(80,50,20,.45); }
+
+        /* v11: мақала беті */
+        .rd-cover { margin: 0 !important; }
+        .rd-cover img { border-radius: 0 0 34px 34px !important; max-height: 420px; aspect-ratio: 4/3; }
+        @media (min-width: 900px) { .rd-cover img { aspect-ratio: 16/9; } }
+        .rd-head { padding-top: 18px; }
+        .rd-ava { background: #FFE3C7 !important; color: #C95F0C !important; }
+        .rd-body { color: #33363E; font-weight: 600; }
+        .rd-body > p:first-of-type::first-letter, .rd-body > .news-lead:first-child::first-letter { float: left; font-size: 3.1em; line-height: .86; font-weight: 900; color: #FF7A1A; padding: 6px 8px 0 0; }
+        .rd-body .news-lead { border-left-color: #FF9A3D; }
+        .rd-body .news-quote { background: linear-gradient(140deg,#FFF4E8 0%,#FFEFF6 100%); border-color: #FBE3CC; }
+        .rd-body .news-quote figcaption { border-top-color: #F3D6B8; }
+        .rd-actions .rd-copy { grid-column: 1 / -1; }
+        .rd-progress { background: linear-gradient(90deg,#FF9A3D,#FF7A1A); }
+
+        /* v11: мақала жазу қадамдары */
+        .wz { gap: 14px; }
+        .wz-top { display: flex; flex-direction: column; gap: 8px; }
+        .wz-count { font-size: 12.5px; font-weight: 800; color: var(--ink3); }
+        .wz-bar { display: flex; gap: 6px; } .wz-bar i { flex: 1; height: 6px; border-radius: 3px; background: #EDE5DA; } .wz-bar i.on { background: #FF7A1A; }
+        .wz-step { display: flex; flex-direction: column; gap: 14px; }
+        .wz-step[hidden] { display: none; }
+        .wz-q { font-weight: 900; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+        .wz-q small { display: block; font-size: 14px; font-weight: 700; color: var(--ink2); margin-top: 6px; letter-spacing: 0; }
+        .wz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        @media (min-width: 640px) { .wz-opts { grid-template-columns: repeat(4,1fr); } }
+        .wz-opts button { min-height: 70px; border-radius: 20px; border: 2px solid #EFE7DC; background: #fff; text-align: left; padding: 10px 14px; font: inherit; font-weight: 900; font-size: 15px; color: var(--ink); cursor: pointer; }
+        .wz-opts button small { display: block; font-weight: 700; font-size: 12px; color: var(--ink2); }
+        .wz-opts button.on { border-color: #FF7A1A; background: #FFF4EA; }
+        .wz-area { position: relative; } .wz-area textarea { padding-bottom: 30px; }
+        .wz-words { position: absolute; right: 14px; bottom: 10px; font-size: 12px; font-weight: 900; color: #14B886; }
+        .wz-help { display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border: 0; border-radius: 18px; background: #EFE8FF; color: #4B2DB0; font: inherit; font-weight: 800; font-size: 13px; line-height: 1.4; text-align: left; cursor: pointer; }
+        .wz-help img { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+        .wz-nav { display: flex; gap: 10px; margin-top: 4px; }
+        .wz-nav .u-btn { flex: 1; padding: 16px; font-size: 16px; }
+        .wz-nav .u-btn[hidden] { display: none; }
+        #wzBack { flex: 0 0 auto; }
+
+        /* v11: сыр */
+        .u-anon-band { background: linear-gradient(180deg,#2A1E5C 0%,#5233B8 340px,transparent 340px) !important; }
+        .u-anon-band .u-head h2, .u-anon-band .u-head p { color: #fff; }
+        .u-anon-band .u-head p { opacity: .85; }
+        .an-lock { width: 64px; height: 64px; border-radius: 22px; background: rgba(255,255,255,.16); display: grid; place-items: center; }
+        .an-lock svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .u-anon-band .u-card { border: 0; border-radius: 28px; box-shadow: 0 24px 44px -26px rgba(40,20,100,.6); }
+        .u-anon-band .u-cats { display: flex !important; flex-wrap: wrap; gap: 6px; }
+        .u-anon-band .category-btn { flex-direction: row !important; align-items: center !important; padding: 8px 14px 8px 8px; border-radius: 999px; background: #F4F0FB; color: #4B2DB0; font-size: 13.5px; border: 0; }
+        .u-anon-band .category-btn .u-tile { width: 26px; height: 26px; border-radius: 50%; box-shadow: none; }
+        .u-anon-band .category-btn.is-active { background: #6A3BEA; color: #fff; box-shadow: none; }
+        .u-anon-band textarea { background: #F8F6FB; }
+        .an-safe { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #13965F; }
+        .an-safe i { width: 22px; height: 22px; border-radius: 50%; background: #DDF6EA; display: grid; place-items: center; font-style: normal; font-size: 12px; flex-shrink: 0; }
+        .an-send { background: linear-gradient(180deg,#8B5CF6,#6A3BEA) !important; color: #fff !important; box-shadow: 0 12px 24px -12px rgba(106,59,234,.8); }
+        .u-anon-band .u-sos { background: #EAF4FF; color: #1D4C8F; }
+
+        /* v11: жүректен жүрекке */
+        .jh-band { background: transparent !important; }
+        .jh-cta { background: linear-gradient(150deg,#FF8FB8 0%,#E0459B 100%) !important; }
+        .jh-cta p { color: rgba(255,255,255,.88) !important; }
+        .jh-cta .u-btn { background: #fff; color: #C2337F; }
+        .jh-steps { border: 0; }
+        .jh-steps .n { background: #FFE6EF; color: #C2337F; }
+        .jh-card { border: 0 !important; box-shadow: 0 12px 26px -20px rgba(80,50,20,.5) !important; background: color-mix(in srgb, var(--k) 9%, #fff) !important; padding-right: 58px; }
+        .jh-card::after { content: ''; position: absolute; right: 16px; top: 16px; width: 30px; height: 36px; border-radius: 6px; border: 2px dashed var(--k); opacity: .35; }
+        .jh-text { color: color-mix(in srgb, var(--k) 55%, #1C1633); }
+        .jh-foot { border-top-color: color-mix(in srgb, var(--k) 25%, transparent); }
+        .jh-f.is-active { background: var(--ink) !important; color: #fff !important; border-color: var(--ink) !important; }
+
+        /* v11: медиа мектеп */
+        .ms-hero { position: relative; overflow: hidden; border-radius: 30px; padding: 24px 22px; min-height: 250px; margin-bottom: 22px; color: #fff; display: flex; align-items: flex-end;
+            background: radial-gradient(circle at 20px 20px, rgba(255,255,255,.16) 2.5px, transparent 3px) 0 0/46px 46px, radial-gradient(90% 80% at 70% 45%, #A47BFF 0%, #7446E8 50%, #5226C9 100%);
+            box-shadow: 0 22px 40px -26px rgba(82,38,201,.9); }
+        .ms-txt { position: relative; z-index: 2; max-width: 60%; }
+        .ms-chip { display: inline-block; font-size: 12.5px; font-weight: 900; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.2); }
+        .ms-h { font-weight: 900; font-size: clamp(28px,4.6vw,46px); line-height: 1.05; letter-spacing: -.01em; margin: 10px 0 8px; text-shadow: 0 3px 0 #3A1890; }
+        .ms-txt p { font-weight: 700; font-size: 14px; line-height: 1.5; opacity: .9; }
+        .ms-hero img { position: absolute; right: 10px; bottom: 0; height: 92%; max-height: 300px; width: auto; }
+        @media (max-width: 560px) { .ms-hero { min-height: 300px; } .ms-txt { max-width: 64%; } .ms-hero img { height: 76%; right: 0; } .ms-txt p { font-size: 13px; } }
+        .u-rule { border: 0 !important; border-radius: 26px; box-shadow: 0 12px 26px -20px rgba(80,50,20,.45) !important; }
+        .u-rule .num { background: #EFE8FF; color: #6A3FE0; }
+
+        /* v11: сертификат, жеңіс сәті */
+        .win-hero { width: 230px; height: 230px; border-radius: 50%; display: grid; place-items: end center; overflow: hidden;
+            background: repeating-conic-gradient(from 0deg at 50% 60%, #FFE2BC 0 10deg, #FFF4E3 10deg 20deg); }
+        .win-hero img { height: 92%; width: auto; }
+        .win-badge { background: #FFF1DC !important; color: #C95F0C !important; box-shadow: none !important; }
+        .win-badge i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: #FF9A3D; color: #fff; display: grid; place-items: center; font-size: 12px; }
+
+        /* v11: газет */
+        .x-sub { background: linear-gradient(160deg,#FFB547,#FF7A1A) !important; box-shadow: 0 20px 40px -24px rgba(255,122,26,.85) !important; min-height: 250px; }
+        .x-sub b { max-width: 56% !important; }
+        .x-sub > small { max-width: 52% !important; }
+        .x-sub-img { position: absolute; right: 4px; bottom: 0; height: 92%; max-height: 260px; width: auto; }
+
+        /* v11: Ұлантай чаты */
+        .ch-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #fff; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+        .ch-on { font-size: 12px; font-weight: 800; color: #14B886; }
+        #ulantMsgs { background: #F4EFE8; }
+        .u-chat-bot { background: #fff !important; box-shadow: 0 6px 14px -10px rgba(80,50,20,.35); }
+        .ch-foot { flex-shrink: 0; padding: 10px 12px 12px; background: #F4EFE8; }
+        .ch-quick { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; }
+        .ch-quick::-webkit-scrollbar { display: none; }
+        .ch-quick button { flex-shrink: 0; height: 34px; padding: 0 13px; border-radius: 17px; border: 1.5px solid #F7C9A0; background: #fff; color: #C95F0C; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+        .ch-foot .u-input { background: #fff; border-radius: 26px; }
+        #ulantSendBtn { border-radius: 50% !important; height: 52px; }
+
+        /* v11: медиа мектеп ойыны */
+        .ms-bar { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; }
+        .ms-prog { flex: 1; display: flex; gap: 5px; } .ms-prog i { flex: 1; height: 7px; border-radius: 4px; background: #E7E0F6; transition: background .3s; } .ms-prog i.on { background: #6A3FE0; }
+        #msCount { font-weight: 900; font-size: 13px; color: #6A3FE0; }
+        #school .u-rule[hidden] { display: none !important; }
+        .ms-next { display: flex; width: 100%; max-width: 420px; margin: 16px auto 0; }
+        .ms-done { grid-column: 1 / -1; align-items: center; text-align: center; padding: 26px 20px 22px;
+            background: radial-gradient(110% 70% at 50% 0%, #FFE9C9 0%, #fff 70%) !important; }
+        .ms-done .win-hero { width: 210px; height: 210px; }
+        .ms-done h3 { font-size: 26px; }
+        .ms-done p { max-width: 420px; }
+        .ms-done .win-badge i { background: linear-gradient(135deg,#FFD15C,#FF9A1A); }
+        .ms-done-btns { display: grid; gap: 8px; width: 100%; max-width: 420px; margin-top: 6px; }
+        .ms-again { border: 0; background: none; font: inherit; font-weight: 800; font-size: 13px; color: var(--ink3); cursor: pointer; padding: 6px; }
+
+        /* v11: үздіктер тұғыры */
+        .pod { display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding-top: 44px; margin-bottom: 8px; }
+        .pp { flex: 1; max-width: 120px; text-align: center; position: relative; min-width: 0; }
+        .pp .av, .pod-li .av { border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 900; }
+        .pp .av { width: 62px; height: 62px; margin: 0 auto; font-size: 19px; border: 3px solid #fff; box-shadow: 0 8px 16px -8px rgba(0,0,0,.35); }
+        .pp .nm { display: block; font-weight: 900; font-size: 13.5px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .pp .pt { display: inline-block; font-size: 11px; font-weight: 800; color: var(--ink2); background: var(--soft); border-radius: 8px; padding: 1px 7px; margin-top: 3px; }
+        .pp .col { margin-top: 8px; border-radius: 16px 16px 0 0; display: grid; justify-items: center; padding-top: 12px; color: rgba(255,255,255,.95); font-weight: 900; font-size: 34px; }
+        .pp.p1 .av { width: 78px; height: 78px; border-color: #FFB547; font-size: 22px; }
+        .pp.p1 .col { height: 150px; background: linear-gradient(180deg,#FF8A2A,rgba(255,138,42,.12)); }
+        .pp.p2 .col { height: 100px; background: linear-gradient(180deg,#6BA8FF,rgba(107,168,255,.12)); }
+        .pp.p3 .col { height: 78px; background: linear-gradient(180deg,#FFCE47,rgba(255,206,71,.12)); }
+        .pp .crown { position: absolute; left: 50%; transform: translateX(-50%); top: -32px; width: 44px; }
+        .pod-list { display: flex; flex-direction: column; gap: 8px; }
+        .pod-li { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 18px; background: #F7F5F1; }
+        .pod-li .av { width: 40px; height: 40px; font-size: 14px; flex-shrink: 0; }
+        .pod-li b { display: block; font-weight: 900; font-size: 14.5px; } .pod-li small { color: var(--ink2); font-weight: 700; font-size: 12px; }
+        .pod-li .n { margin-left: auto; font-weight: 900; font-size: 13px; color: var(--ink3); padding-right: 6px; }
+        #best-reporter .u-best-grid > :last-child { order: -1; }
+        @media (min-width: 1000px) { #best-reporter .u-best-grid { grid-template-columns: 1.4fr 1fr; } }
+
+        /* v11: апта тақырыбы */
+        .v-theme { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 14px 14px 14px 18px; border-radius: 24px; background: #fff; box-shadow: 0 12px 26px -20px rgba(80,50,20,.5); text-decoration: none; color: var(--ink); }
+        .v-theme span { flex: 1; min-width: 0; }
+        .v-theme small { display: inline-block; font-weight: 800; font-size: 11.5px; color: #1F6FE0; background: #E6F1FF; padding: 3px 9px; border-radius: 9px; }
+        .v-theme b { display: block; font-weight: 900; font-size: 17px; line-height: 1.2; margin-top: 6px; }
+        .v-theme em { flex-shrink: 0; font-style: normal; height: 38px; padding: 0 16px; border-radius: 19px; display: flex; align-items: center; color: #fff; font-weight: 900; font-size: 13.5px; background: linear-gradient(180deg,#FFA04D,#FF7A1A); }
+
+        /* v11: Ұнады */
+        .rd-like svg { width: 18px; height: 18px; fill: none; stroke: #FF6FA0; stroke-width: 1.8; }
+        .rd-like.on { background: #FFE8F0 !important; color: #C2337F !important; }
+        .rd-like.on svg { fill: #FF6FA0; }
+        .rd-actions .rd-copy { grid-column: auto; }
+
+        /* v11: бес батырмалы мәзір, ортасы «Жазу» */
+        .u-tabbar.tb4.tb5 { grid-template-columns: repeat(5, 1fr) !important; overflow: visible; }
+        .u-tabbar.tb4 a.tb-mid, .u-tabbar.tb4 a.tb-mid.on { background: none !important; box-shadow: none !important; justify-content: center; }
+        .tb-mid span { width: 54px; height: 54px; margin-top: -26px; border-radius: 50%; display: grid; place-items: center;
+            background: linear-gradient(180deg,#FFA04D,#FF7A1A); box-shadow: 0 8px 18px -6px rgba(255,122,26,.8); border: 3px solid #fff; }
+        .tb-mid svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+        body.paged:not(.pg-inner) #best-reporter { padding-top: 84px !important; }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden" id="body">
@@ -1384,7 +1564,7 @@
                 <a href="#subscribe" data-pg="subscribe">Жазылу</a>
             </div>
             <a href="#write" class="u-btn u-btn-grad u-btn-sm u-nav-write"><svg class="ic"><use href="#i-pen"/></svg> Хат жазу</a>
-            <button type="button" class="u-nav-ai" onclick="openUlantChat()" aria-label="UlantAI-мен сөйлесу"><img src="img/3d/b-face.webp" alt=""><span>UlantAI</span></button>
+            <button type="button" class="u-nav-ai" onclick="openUlantChat()" aria-label="UlantAI-мен сөйлесу"><img src="img/3d/b-face.webp" alt=""><span>Ұлантай</span></button>
         </div>
     </nav>
 
@@ -1396,7 +1576,7 @@
             <a href="#body" data-pg="home"><svg class="si" aria-hidden="true"><use href="#v-home"/></svg>Басты</a>
             <a href="#learn" data-pg="learn"><svg class="si" aria-hidden="true"><use href="#v-book"/></svg>Оқу</a>
             <a href="#write" data-pg="write"><svg class="si" aria-hidden="true"><use href="#v-pen"/></svg>Жазу</a>
-            <a href="#subscribe" data-pg="subscribe"><svg class="si" aria-hidden="true"><use href="#v-paper"/></svg>Жазылу</a>
+            <a href="#subscribe" data-pg="subscribe"><svg class="si" aria-hidden="true"><use href="#v-paper"/></svg>Газет</a>
             <p>Бөлімдер</p>
             <a href="#news" data-sec="news"><svg class="si" aria-hidden="true"><use href="#v-paper"/></svg>Жаңалықтар</a>
             <a href="#heart" data-sec="heart"><svg class="si" aria-hidden="true"><use href="#v-heart"/></svg>Ай хаттары</a>
@@ -1436,11 +1616,12 @@
     </aside>
 
     <!-- Мобильді таб-бар: әр батырма жеке бетті ашады -->
-    <div class="u-tabbar tb4" aria-label="Мобильді мәзір">
+    <div class="u-tabbar tb4 tb5" aria-label="Мобильді мәзір">
         <a href="#body" data-pg="home"><svg class="tbi" aria-hidden="true"><use href="#v-home"/></svg>Басты</a>
         <a href="#learn" data-pg="learn"><svg class="tbi" aria-hidden="true"><use href="#v-book"/></svg>Оқу</a>
-        <a href="#write" data-pg="write"><svg class="tbi" aria-hidden="true"><use href="#v-pen"/></svg>Жазу</a>
-        <a href="#subscribe" data-pg="subscribe"><svg class="tbi" aria-hidden="true"><use href="#v-paper"/></svg>Жазылу</a>
+        <a href="#write" data-pg="write" class="tb-mid" aria-label="Жазу"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a>
+        <a href="#best-reporter" data-pg="best"><svg class="tbi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg>Үздіктер</a>
+        <a href="#subscribe" data-pg="subscribe"><svg class="tbi" aria-hidden="true"><use href="#v-paper"/></svg>Газет</a>
     </div>
 
     <!-- Ішкі беттің басы: бөлім ішіндегі ауыстырғыштар (JS толтырады) -->
@@ -1461,6 +1642,7 @@
                 <div><b class="c2" id="certCountHome">300+</b><small>сертификат</small></div>
                 <div><b class="c3">4</b><small>жазу жолы</small></div>
             </div>
+            <a href="#write-article" class="v-theme"><span><small>Апта тақырыбы</small><b>Маған жылу сыйлаған адам</b></span><em>Жазайын</em></a>
             </div><div class="v-right">
             <a href="#write" class="v-live" id="hbLive"><span class="dot"></span>Қазір <b id="liveCount">24</b> досың хат жазуда<em>Қосыл</em></a>
             <h2 class="v-h">Бүгін не істейміз?</h2>
@@ -1535,7 +1717,7 @@
             <div class="u-ai u-reveal">
                 <div class="u-ai-bg">Сәлем!</div>
                 <div class="u-ai-art">
-                    <div id="ulantBubble" class="ulant-bubble text-center" style="margin-bottom:18px;max-width:280px;position:relative;z-index:2">Сәлем! Мен UlantAI-мын</div>
+                    <div id="ulantBubble" class="ulant-bubble text-center" style="margin-bottom:18px;max-width:280px;position:relative;z-index:2">Армысың! Мен Ұлантаймын</div>
                     <div class="ulant-float" style="display:flex;justify-content:center;width:100%">
                         <img id="ulantSvg" src="img/3d/b-idea.webp" alt="UlantAI, Ұланның балақайы" onclick="tickleUlant()" title="Мені түртіп көр!" loading="lazy">
                     </div>
@@ -1560,10 +1742,9 @@
         <div class="u-wrap">
             <div class="u-head row">
                 <div style="display:flex;flex-direction:column;gap:12px">
-                    <span class="u-chip orange"><svg class="ic"><use href="#i-trophy"/></svg> Мотивация</span>
-                    <h2 class="u-h2">Айдың үздік тілшісі</h2>
+                    <h2 class="u-h2">Айдың үздік қаламгерлері</h2>
                 </div>
-                <p class="u-lead" style="font-size:15px">Ең белсенді әрі сапалы жазатын тілшілерімізді мақтан тұтамыз!</p>
+                <p class="u-lead" style="font-size:15px"><b id="bestMonth"></b> Ең көп әрі ең жылы жазған құрдастарың осылар.</p>
             </div>
 
             <div class="u-best-grid">
@@ -1579,14 +1760,8 @@
                 </div>
 
                 <div class="u-card u-pad u-reveal">
-                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
-                        <span class="u-tile sm t-yellow"><svg class="ic"><use href="#i-star"/></svg></span>
-                        <div>
-                            <h3 class="u-h3">Үміткерлер тізімі</h3>
-                            <p class="u-muted" style="font-size:13px;font-weight:700">«Айдың үздік тілшісі» атағына үміткерлер</p>
-                        </div>
-                    </div>
-                    <div id="candidatesList" style="display:flex;flex-direction:column;gap:8px"></div>
+                    <div id="podium" class="pod" hidden></div>
+                    <div id="candidatesList" class="pod-list"></div>
                     <div id="candidatesEmpty" class="hidden u-muted" style="font-weight:800;padding:12px 0">Әзірге үміткер жоқ.</div>
                 </div>
             </div>
@@ -1604,13 +1779,14 @@
             <div class="u-head row">
                 <div style="display:flex;flex-direction:column;gap:12px">
                     <span class="u-chip blue"><svg class="ic"><use href="#i-news"/></svg> Ақпараттық лента</span>
-                    <h2 class="u-h2">Соңғы жаңалықтар</h2>
+                    <h2 class="u-h2">Жаңалықтар</h2>
                 </div>
-                <p class="u-lead" style="font-size:15px">«Ұлан» тілшілерінің ең жаңа материалдары</p>
+                <p class="u-lead" style="font-size:15px">Құрдастарың не жазды екен?</p>
             </div>
 
             <div id="newsLoading" class="u-empty">Жаңалықтар жүктелуде... <svg class="ic"><use href="#i-clock"/></svg></div>
             <div id="newsEmpty" class="hidden u-empty">Әзірге жаңалық жоқ. Жуырда толтырылады!</div>
+            <div id="newsChips" class="nf-chips" hidden></div>
             <div id="newsGrid" class="nf"></div>
             <div class="sc-cta u-reveal">
                 <span class="u-avatar" style="width:64px;height:64px"><img src="img/3d/b-face.webp" alt=""></span>
@@ -1632,47 +1808,55 @@
     <!-- ============ МЕДИА МЕКТЕП ============ -->
     <section id="school" class="u-section" style="padding-top:0">
         <div class="u-wrap">
-            <div class="u-head row">
-                <div style="display:flex;flex-direction:column;gap:12px">
-                    <span class="u-chip purple"><svg class="ic"><use href="#i-cap"/></svg> Ұланның медиа мектебі</span>
-                    <h2 class="u-h2">Жас журналистің 5 алтын ережесі</h2>
+            <div class="ms-hero">
+                <div class="ms-txt">
+                    <span class="ms-chip">Ұланның медиа мектебі</span>
+                    <h2 class="ms-h">Тілшінің бес өсиеті</h2>
+                    <p>Өз парақшаңды, блогыңды жүргізсең, үлкен журналист сияқты жауап бересің. Мына бес ережені есіңе сақта.</p>
                 </div>
-                <p class="u-lead" style="font-size:15px">Өз парақшаңды, блогыңды жүргізсең, үлкен журналист сияқты жауап бересің. Мына бес ережені есіңе сақта.</p>
+                <img src="img/3d/b-pen.webp" alt="Балақай үлкен қаламды құшақтап тұр" loading="lazy">
             </div>
 
+            <div class="ms-bar"><div class="ms-prog" id="msProg"><i></i><i></i><i></i><i></i><i></i></div><span id="msCount">1 / 5</span></div>
             <div class="u-rules">
-                <div class="u-card u-rule u-reveal">
+                <div class="u-card u-rule">
                     <div class="top"><span class="u-tile t-blue"><svg class="ic"><use href="#i-search"/></svg></span><span class="num">01</span></div>
-                    <h3>Шындық пен анықтық</h3>
+                    <h3>Шындықтан тайма</h3>
                     <p>Тек анық білетін нәрсеңді жаз. Біреуден естіген өсекті, интернетте көзің шалған тексерілмеген хабарды бірден жариялама. Оқырман саған сеніп оқиды ғой. Сондықтан әр деректі жазбас бұрын тексер, сенімді жерден ал.</p>
                 </div>
-                <div class="u-card u-rule u-reveal">
+                <div class="u-card u-rule">
                     <div class="top"><span class="u-tile t-green"><svg class="ic"><use href="#i-like"/></svg></span><span class="num">02</span></div>
-                    <h3>Өзгелердің құқығын құрметтеу</h3>
+                    <h3>Өзгенің еңбегін сыйла</h3>
                     <p>Біреудің еңбегін өзіңдікі қылма. Басқа блогердің, сайттың, тіпті досыңның мәтінін, суретін не видеосын рұқсатсыз алып, «мен жасадым» деуге болмайды. Біреудің ойын пайдалансаң, атын ата, қайдан алғаныңды көрсет.</p>
                 </div>
-                <div class="u-card u-rule u-reveal">
+                <div class="u-card u-rule">
                     <div class="top"><span class="u-tile t-purple"><svg class="ic"><use href="#i-lock"/></svg></span><span class="num">03</span></div>
-                    <h3>Жеке өмірге қол сұқпау</h3>
+                    <h3>Біреудің сырын ашпа</h3>
                     <p>Әр адамның өз құпиясы бар. Досыңның, мұғаліміңнің, көршіңнің жеке өмірі туралы олар рұқсат етпесе жазба. Біреу туралы жазар алдында не суретін салар алдында сол адамнан сұра.</p>
                 </div>
-                <div class="u-card u-rule u-reveal">
+                <div class="u-card u-rule">
                     <div class="top"><span class="u-tile t-orange"><svg class="ic"><use href="#i-scales"/></svg></span><span class="num">04</span></div>
-                    <h3>Әділдік және бейтараптық</h3>
+                    <h3>Екі жақты да тыңда</h3>
                     <p>Дау болса, екі жақты да тыңда. Біреуді балағаттап, кемсітіп, жала жауып жазуға болмайды. Интернетте біреуді мазақтап, қорлау да осыған жатады. Жақсы блогер ондайға бармайды.</p>
                 </div>
-                <div class="u-card u-rule u-reveal">
+                <div class="u-card u-rule">
                     <div class="top"><span class="u-tile t-pink"><svg class="ic"><use href="#i-pen"/></svg></span><span class="num">05</span></div>
-                    <h3>Қателікті мойындау мен түзету</h3>
+                    <h3>Қатеңді мойында</h3>
                     <p>Байқамай қате жазып қойсаң, жасырма. Бірден түзет те, оқырманнан кешірім сұра. Қатесін мойындай алатын адам ересек адам ғой.</p>
                 </div>
-                <div class="u-card u-rule hl u-reveal" style="position:relative;overflow:hidden;min-height:220px">
-                    <h3 style="max-width:62%">Бәрін оқып шықтың ба? <svg class="ic"><use href="#i-star"/></svg></h3>
-                    <p style="max-width:62%">Енді «Журналистің бес дағдысын біледі» сертификатын ал!</p>
-                    <a href="#certificate" class="u-btn u-btn-dark u-btn-sm" style="align-self:flex-start;margin-top:auto"><svg class="ic"><use href="#i-medal"/></svg> Сертификат алу</a>
-                    <img src="img/3d/b-medal.webp" alt="" loading="lazy" style="position:absolute;right:8px;bottom:0;height:88%;max-height:210px;width:auto">
+                <div class="u-card u-rule ms-done" hidden>
+                    <div class="win-hero" aria-hidden="true"><img src="img/3d/b-trophy.webp" alt="" loading="lazy"></div>
+                    <h3>Жарайсың, қаламгер!</h3>
+                    <p>Тілшінің бес өсиетін түгел оқып шықтың. Сертификатың сені күтіп тұр.</p>
+                    <span class="u-chip win-badge"><i>5</i> Бес өсиет түгел оқылды</span>
+                    <div class="ms-done-btns">
+                        <a href="#certificate" class="u-btn u-btn-grad">Сертификатымды алайын</a>
+                        <button type="button" class="u-btn u-btn-soft" onclick="shareRules(this)">Достарыма көрсетейін</button>
+                    </div>
+                    <button type="button" class="ms-again" onclick="msRestart()">Басынан қайта оқимын</button>
                 </div>
             </div>
+            <button type="button" class="u-btn u-btn-grad ms-next" id="msNext" onclick="msNext()">Келесі өсиет</button>
 
             <!-- ЖАС ТІЛШІ МАҚАЛАНЫ ҚАЛАЙ ЖАЗУ КЕРЕК? -->
             <div style="margin-top:56px">
@@ -1695,10 +1879,10 @@
     <section id="certificate" class="u-section" style="padding-top:0">
         <div class="u-wrap">
             <div class="u-head center">
-                <span class="u-chip orange"><svg class="ic"><use href="#i-medal"/></svg> Онлайн сертификат</span>
-                <h2 class="u-h2">Сертификатыңды ал!</h2>
-                <p class="u-lead" style="font-size:15px">Медиа мектептің бес ережесін оқып шықтың ба? Онда аты-жөніңді жаз да, «Журналистің бес дағдысын біледі» сертификатын PDF не сурет қылып жүктеп ал.</p>
-                <span class="u-chip"><svg class="ic"><use href="#i-star"/></svg> Бүгінге дейін <b id="certCountPublic">0</b> адам жүктеп алды</span>
+                <div class="win-hero" aria-hidden="true"><img src="img/3d/b-medal.webp" alt="" loading="lazy"></div>
+                <h2 class="u-h2">Сертификатың дайын</h2>
+                <p class="u-lead" style="font-size:15px">Атыңды жаз. «Журналистің бес дағдысын біледі» деген сертификат бірден дайын болады.</p>
+                <span class="u-chip win-badge"><i>★</i> Бүгінге дейін <b id="certCountPublic">0</b> бала алды</span>
             </div>
 
             <div class="u-cert-grid">
@@ -1716,8 +1900,8 @@
                         <svg class="ic"><use href="#i-check"/></svg> Бұл телефоннан сертификат алынған екен. Атауы <b id="certClaimedName"></b>, күні <span id="certClaimedDate"></span>. Бір құрылғыға бір-ақ рет беріледі.
                     </div>
                     <div class="u-grid2" style="grid-template-columns:1fr 1fr">
-                        <button id="certPdfBtn" onclick="downloadCert('pdf')" class="u-btn u-btn-grad"><svg class="ic"><use href="#i-doc"/></svg> PDF</button>
-                        <button id="certJpgBtn" onclick="downloadCert('jpeg')" class="u-btn u-btn-dark"><svg class="ic"><use href="#i-image"/></svg> JPG</button>
+                        <button id="certPdfBtn" onclick="downloadCert('pdf')" class="u-btn u-btn-grad"><svg class="ic"><use href="#i-doc"/></svg> PDF алайын</button>
+                        <button id="certJpgBtn" onclick="downloadCert('jpeg')" class="u-btn u-btn-soft"><svg class="ic"><use href="#i-image"/></svg> Суретін алайын</button>
                     </div>
                     <p class="u-hint"><svg class="ic"><use href="#i-bulb"/></svg> Сертификатта аты-жөнің мен берілген күн автоматты жазылады.</p>
                 </div>
@@ -1734,51 +1918,77 @@
         <div class="u-wrap" style="max-width:860px">
             <div class="u-head center">
                 <span class="u-chip blue"><svg class="ic"><use href="#i-mailbox"/></svg> Қабылдау бөлмесі</span>
-                <h2 class="u-h2">«Хат жазамын» бөлімі</h2>
-                <p class="u-lead" style="font-size:15px">Мақалаңды барлық қажетті деректермен жүйелі түрде жолда</p>
+                <h2 class="u-h2">Мақала жазайық</h2>
+                <p class="u-lead" style="font-size:15px">Төрт қадам. Асықпай, бірге жазамыз</p>
             </div>
 
-            <form id="articleForm" class="u-card u-pad u-form">
-                <div class="u-form-head">
-                    <span class="u-avatar"><img src="img/3d/b-face.webp" alt=""></span>
-                    <div><h3 class="u-h3">Мақалаңды күтемін! <svg class="ic"><use href="#i-sparkle"/></svg></h3><p class="u-muted" style="font-size:13px;font-weight:700">* белгісі бар өрістер міндетті</p></div>
+            <form id="articleForm" class="u-card u-pad u-form wz" novalidate>
+                <div class="wz-top">
+                    <span class="wz-count" id="wzCount">4 қадамның біріншісі</span>
+                    <div class="wz-bar"><i class="on"></i><i></i><i></i><i></i></div>
                 </div>
-                <div class="u-field">
-                    <label class="u-label" for="artTitle"><svg class="ic"><use href="#i-pin"/></svg> Мақаланың тақырыбы *</label>
-                    <input type="text" id="artTitle" required class="u-input" placeholder="мысалы, Мектебімізде эко-клуб ашылды">
-                </div>
-                <div class="u-field">
-                    <label class="u-label" for="artLead"><svg class="ic"><use href="#i-sparkle"/></svg> Қысқаша баянда (анонс, лид) *</label>
-                    <textarea id="artLead" required rows="2" class="u-input" placeholder="Мақаланың негізгі мазмұны туралы қысқаша..."></textarea>
-                </div>
-                <div class="u-field">
-                    <label class="u-label" for="artBody"><svg class="ic"><use href="#i-note"/></svg> Мақаланың толық мәтіні *</label>
-                    <textarea id="artBody" required rows="7" class="u-input" placeholder="Осы жерге мақалаңның толық мәтінін жаз немесе қой..."></textarea>
-                </div>
-                <div class="u-grid2">
-                    <div class="u-field">
-                        <label class="u-label" for="artAuthor"><svg class="ic"><use href="#i-user"/></svg> Авторы (толық аты-жөні) *</label>
-                        <input type="text" id="artAuthor" required class="u-input" placeholder="Аты-жөніңді енгіз">
-                    </div>
-                    <div class="u-field">
-                        <label class="u-label" for="artPhone"><svg class="ic"><use href="#i-phone"/></svg> WhatsApp нөмірі *</label>
-                        <input type="tel" id="artPhone" required class="u-input" placeholder="+7 (707) 000-00-00">
+
+                <div class="wz-step" data-s="1">
+                    <h3 class="wz-q">Не туралы жазасың?<small>Жүрегіңе жақынын таңда, қалғанын бірге табамыз</small></h3>
+                    <div class="wz-opts" id="wzOpts">
+                        <button type="button" data-h="мысалы, Біздің сыныптағы ең мейірімді бала">Мектебім<small>сыныптағы қызық</small></button>
+                        <button type="button" data-h="мысалы, Әжемнің бауырсағы">Отбасым<small>үйдегі жылу</small></button>
+                        <button type="button" data-h="мысалы, Он жылдан кейінгі мен">Арманым<small>болашаққа хат</small></button>
+                        <button type="button" data-h="мысалы, Мектебімізде эко-клуб ашылды">Басқа<small>өзім айтамын</small></button>
                     </div>
                 </div>
-                <p class="u-hint"><svg class="ic"><use href="#i-lock"/></svg> Нөміріңді тек редакция мен сайтты жасаған адам көреді. Басқа ешкімге берілмейді.</p>
-                <div class="u-grid2">
+
+                <div class="wz-step" data-s="2" hidden>
+                    <h3 class="wz-q">Мақалаңа ат қойшы<small>Қысқа болсын, оқырман бірден қызықсын</small></h3>
                     <div class="u-field">
-                        <label class="u-label" for="artAddress"><svg class="ic"><use href="#i-pin"/></svg> Мекенжайы (облыс, қала, аудан, ауыл) *</label>
-                        <input type="text" id="artAddress" required class="u-input" placeholder="Тұрғылықты мекенжайың">
+                        <label class="u-label" for="artTitle">Мақалаңның аты *</label>
+                        <input type="text" id="artTitle" required class="u-input" placeholder="мысалы, Мектебімізде эко-клуб ашылды">
                     </div>
                     <div class="u-field">
-                        <label class="u-label" for="artSchool"><svg class="ic"><use href="#i-school"/></svg> Мектебі, сыныбы *</label>
-                        <input type="text" id="artSchool" required class="u-input" placeholder="Мектеп атауы мен сыныбың">
+                        <label class="u-label" for="artLead">Бір-екі сөйлеммен не туралы екенін айт *</label>
+                        <textarea id="artLead" required rows="2" class="u-input" placeholder="Оқырман бірден түсінетіндей қысқа жаз"></textarea>
                     </div>
                 </div>
-                <button type="submit" id="artSubmitBtn" class="u-btn u-btn-grad u-btn-block" style="margin-top:6px;font-size:17px;padding:17px">
-                    <span>Мақаланы редакцияға жіберу <svg class="ic"><use href="#i-rocket"/></svg></span>
-                </button>
+
+                <div class="wz-step" data-s="3" hidden>
+                    <h3 class="wz-q">Енді ойыңды ақтар<small>Асықпа, өз сөзіңмен еркін жаз</small></h3>
+                    <div class="u-field">
+                        <label class="u-label" for="artBody">Мақаланың толық мәтіні *</label>
+                        <div class="wz-area"><textarea id="artBody" required rows="9" class="u-input" placeholder="Бәрі қалай басталды? Кім болды? Сен не сездің?"></textarea><span class="wz-words" id="wzWords">0 сөз</span></div>
+                    </div>
+                    <button type="button" class="wz-help" onclick="openUlantChat()"><img src="img/3d/b-face.webp" alt=""><span id="wzHint">Тығырыққа тірелсең, маған жаз. Сөйлемді бірге жалғастырамыз.</span></button>
+                </div>
+
+                <div class="wz-step" data-s="4" hidden>
+                    <h3 class="wz-q">Сен кімсің?<small>Мақалаң газетке шықса, атыңды осылай жазамыз</small></h3>
+                    <div class="u-grid2">
+                        <div class="u-field">
+                            <label class="u-label" for="artAuthor">Аты-жөнің *</label>
+                            <input type="text" id="artAuthor" required class="u-input" placeholder="Аты-жөніңді жаз">
+                        </div>
+                        <div class="u-field">
+                            <label class="u-label" for="artPhone">WhatsApp нөмірің *</label>
+                            <input type="tel" id="artPhone" required class="u-input" placeholder="+7 (707) 000-00-00">
+                        </div>
+                    </div>
+                    <p class="u-hint"><svg class="ic"><use href="#i-lock"/></svg> Нөміріңді тек редакция мен сайтты жасаған адам көреді. Басқа ешкімге берілмейді.</p>
+                    <div class="u-grid2">
+                        <div class="u-field">
+                            <label class="u-label" for="artAddress">Қай жерден жазып отырсың? *</label>
+                            <input type="text" id="artAddress" required class="u-input" placeholder="облыс, қала, аудан, ауыл">
+                        </div>
+                        <div class="u-field">
+                            <label class="u-label" for="artSchool">Мектебің, сыныбың *</label>
+                            <input type="text" id="artSchool" required class="u-input" placeholder="Мектеп атауы мен сыныбың">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wz-nav">
+                    <button type="button" class="u-btn u-btn-ghost" id="wzBack" onclick="artGo(artStep-1)" hidden>Артқа</button>
+                    <button type="button" class="u-btn u-btn-grad" id="wzNext" onclick="artNext()">Әрі қарай</button>
+                    <button type="submit" id="artSubmitBtn" class="u-btn u-btn-grad" hidden><span>Редакцияға жіберейін</span></button>
+                </div>
             </form>
         </div>
     </section>
@@ -1787,14 +1997,14 @@
     <section id="anonymous-zone" class="u-section u-anon-band">
         <div class="u-wrap" style="max-width:860px">
             <div class="u-head center">
-                <span class="u-chip pink"><svg class="ic"><use href="#i-lock"/></svg> Анонимдік айдар</span>
+                <span class="an-lock" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
                 <h2 class="u-h2">«Ержеттім... Бойжеттім...»</h2>
-                <p class="u-lead" style="font-size:15px">Ішкі сырыңмен, ешкімге айта алмаған уайымыңмен анонимді түрде бөліс. Біз сені қолдаймыз <svg class="ic"><use href="#i-heart"/></svg></p>
+                <p class="u-lead" style="font-size:15px">Ішіңде жүрген сөзді айт. Атыңды ешкім білмейді, біз тек тыңдаймыз.</p>
             </div>
 
             <div class="u-card u-pad u-form">
                 <div class="u-field">
-                    <span class="u-label">Хатың кімге арналған?</span>
+                    <span class="u-label">Кімге айтқың келеді?</span>
                     <div class="u-cats" id="categoryContainer">
                         <button type="button" onclick="selectCategory(this, 'Әке, мен ержеттім...')" class="category-btn"><span class="u-tile xs t-blue"><svg class="ic"><use href="#i-dad"/></svg></span><span>«Әке, мен ержеттім...»</span></button>
                         <button type="button" onclick="selectCategory(this, 'Анашым, сырласайықшы...')" class="category-btn"><span class="u-tile xs t-pink"><svg class="ic"><use href="#i-mom"/></svg></span><span>«Анашым, сырласайықшы...»</span></button>
@@ -1807,14 +2017,15 @@
                 <form id="anonymousForm" class="u-form">
                     <div class="u-field">
                         <label class="u-label" for="anonText"><svg class="ic"><use href="#i-thought"/></svg> Хатың *</label>
-                        <textarea required id="anonText" rows="6" class="u-input" placeholder="Жүрек сырыңды осы жерге ақтар..."></textarea>
+                        <textarea required id="anonText" rows="6" class="u-input" placeholder="Кейде айта алмай жүрген бір сөзім бар..."></textarea>
                     </div>
                     <div class="u-field">
                         <label class="u-label" for="anonContact"><svg class="ic"><use href="#i-mail"/></svg> Кері байланыс (міндетті емес)</label>
                         <input type="text" id="anonContact" class="u-input" placeholder="Аты-жөнің, поштаң немесе телефоның">
                     </div>
-                    <button type="submit" id="anonSubmitBtn" class="u-btn u-btn-dark u-btn-block" style="font-size:17px;padding:17px">
-                        <span>Анонимді хатты жолдау <svg class="ic"><use href="#i-lock"/></svg></span>
+                    <div class="an-safe"><i>✓</i>Хатты тек редакция оқиды, атың жазылмайды</div>
+                    <button type="submit" id="anonSubmitBtn" class="u-btn u-btn-block an-send" style="font-size:17px;padding:17px">
+                        <span>Сырымды жіберейін</span>
                     </button>
                     <div class="u-sos"><svg class="ic"><use href="#i-call"/></svg> Қиын болса, жалғыз қалма. Балалардың тегін сенім телефоны <a href="tel:111">111</a></div>
                 </form>
@@ -1827,7 +2038,7 @@
         <div class="u-wrap">
             <div class="u-head center">
                 <span class="u-chip pink"><svg class="ic"><use href="#i-heart"/></svg> Жүректен жүрекке</span>
-                <h2 class="u-h2">Айтылмай қалған сөзіңді жаз</h2>
+                <h2 class="u-h2">Айтылмай қалған жылы сөздер</h2>
                 <p class="u-lead">Хатқа ешкімнің атын жазбайсың. Өзіңді де, хат арналған адамды да сипаттап қана айтасың. Ең жылы хаттарды ай сайын «Ұлан» газеті мен Instagram парақшамызға шығарамыз.</p>
             </div>
             <div class="jh-top">
@@ -1927,18 +2138,18 @@
     <!-- ============ ЖАЗЫЛУ ============ -->
     <section id="subscribe" class="hub">
         <div class="hub-wrap">
-            <h1 class="hb-title">Жазылу</h1>
+            <h1 class="hb-title">Газет</h1>
+            <p class="hb-sub">Сенің есіміңді күтіп тұр</p>
             <div class="v-subwrap"><div class="v-subl">
-            <div class="v-sub">
-                <b>«Ұлан» апта сайын үйіңе келеді</b>
-                <small>Мақалаң шықса, өз атыңды қағаздан оқисың</small>
+            <div class="v-sub x-sub">
+                <b>«Ұлан» үйіңе өзі келеді</b>
+                <small>Мақалаң шықса, атыңды қағаздан оқып, әке-шешеңе көрсетесің</small>
                 <span class="kb"><img src="kaspi_logo.png" alt="">бір минутта</span>
-                <div class="v-np a" aria-hidden="true"><em>ҰЛАН</em><i></i><i></i><i class="s"></i></div>
-                <div class="v-np b" aria-hidden="true"><em>ҰЛАН</em><div class="ph"></div><i></i><i></i><i class="s"></i></div>
+                <img class="x-sub-img" src="img/3d/b-paper.webp" alt="Балақай газет оқып тұр" loading="lazy">
             </div>
             <div class="v-btns">
                 <a href="https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR" target="_blank" rel="noopener" class="v-btn dark"><img src="kaspi_logo.png" alt="Kaspi.kz">Kaspi арқылы жазылу</a>
-                <button type="button" onclick="shareKaspi()" class="v-btn light"><svg aria-hidden="true"><use href="#v-share"/></svg>Ата-анаға жіберу</button>
+                <button type="button" onclick="shareKaspi()" class="v-btn light"><svg aria-hidden="true"><use href="#v-share"/></svg>Әке-шешеме жіберейін</button>
             </div>
             </div><div class="v-subr">
             <h2 class="v-h">Жазылсаң</h2>
@@ -1981,18 +2192,23 @@
 
     <div id="ulantChatModal" class="u-modal-bg u-chat-wrap fixed inset-0 z-[70] hidden opacity-0 transition-opacity duration-300 flex justify-center">
         <div class="u-sheet u-chat-sheet flex flex-col overflow-hidden" style="box-shadow:var(--shadow-lg)">
-            <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(120deg,#E7DEFF,#FFE1EF);flex-shrink:0">
+            <div class="ch-head">
                 <span class="u-avatar" style="width:46px;height:46px"><img src="img/3d/b-face.webp" alt=""></span>
                 <div style="flex-grow:1;min-width:0">
-                    <p style="font-weight:900;font-size:16px">UlantAI</p>
-                    <p style="font-size:12px;font-weight:700;color:var(--ink2)"><span class="u-online"></span>&nbsp; желіде, «Ұланның» виртуалды досы</p>
+                    <p style="font-weight:900;font-size:16px">Ұлантай</p>
+                    <p class="ch-on">сені тыңдап отыр</p>
                 </div>
                 <button onclick="closeUlantChat()" class="u-x" style="background:#fff">✕</button>
             </div>
             <div id="ulantMsgs" class="flex-grow overflow-y-auto" style="padding:18px 14px;display:flex;flex-direction:column;gap:10px"></div>
-            <div style="flex-shrink:0;border-top:1px solid var(--line);padding:12px">
+            <div class="ch-foot">
+                <div class="ch-quick">
+                    <button type="button" onclick="ulantQuick(this)">Тақырып ұсыншы</button>
+                    <button type="button" onclick="ulantQuick(this)">Мәтінімді оқып шықшы</button>
+                    <button type="button" onclick="ulantQuick(this)">Атын бірге табайық</button>
+                </div>
                 <div style="display:flex;gap:8px">
-                    <input id="ulantInput" type="text" maxlength="500" placeholder="Сұрағыңды жаз..." class="u-input" style="flex-grow:1">
+                    <input id="ulantInput" type="text" maxlength="500" placeholder="Ұлантайға жазшы..." class="u-input" style="flex-grow:1">
                     <button id="ulantSendBtn" onclick="sendUlantMsg()" class="u-btn u-btn-grad" style="padding:0;width:52px;flex-shrink:0;border-radius:16px;font-size:18px"><svg class="ic"><use href="#i-send"/></svg></button>
                 </div>
                 <p class="u-muted" style="font-size:11px;font-weight:700;margin-top:8px;text-align:center">UlantAI жасанды интеллект, ол да қателесуі мүмкін. Маңызды нәрсені тексеріп ал.</p>
@@ -2011,6 +2227,10 @@
                 <span class="rd-progress" id="newsReaderProgress"></span>
             </div>
 
+            <figure id="newsDetailImageWrap" class="rd-cover hidden">
+                <img id="newsDetailImage" alt="">
+            </figure>
+
             <header class="rd-head">
                 <span id="newsDetailRubric" class="hidden u-rubric"></span>
                 <h1 id="newsDetailTitle" class="rd-title"></h1>
@@ -2023,19 +2243,17 @@
                 </div>
             </header>
 
-            <figure id="newsDetailImageWrap" class="rd-cover hidden">
-                <img id="newsDetailImage" alt="">
-            </figure>
-
             <div id="newsDetailBody" class="rd-body"></div>
 
             <div class="rd-actions">
-                <button onclick="shareNews()" class="u-btn u-btn-grad"><svg class="ic"><use href="#i-share"/></svg> Бөлісу</button>
-                <button onclick="copyNewsLink(this)" class="u-btn u-btn-ghost"><svg class="ic"><use href="#i-link"/></svg> Сілтемені көшіру</button>
+                <button type="button" id="rdLike" onclick="toggleNewsLike()" class="u-btn u-btn-soft rd-like" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14S2 10.2 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4.2-6 8-6 8z"/></svg> <span>Ұнады</span></button>
+                <button onclick="closeNewsDetail();location.hash='#write'" class="u-btn u-btn-grad"><svg class="ic"><use href="#i-pen"/></svg> Маған да жазғым келді</button>
+                <button onclick="shareNews()" class="u-btn u-btn-soft"><svg class="ic"><use href="#i-share"/></svg> Досыма жіберейін</button>
+                <button onclick="copyNewsLink(this)" class="u-btn u-btn-ghost rd-copy"><svg class="ic"><use href="#i-link"/></svg> Сілтемені көшіру</button>
             </div>
 
             <div class="rd-more" id="newsReaderMoreWrap">
-                <h3 class="u-h3" style="margin-bottom:12px">Тағы оқы</h3>
+                <h3 class="u-h3" style="margin-bottom:12px">Мұны да оқып көр</h3>
                 <div id="newsReaderMore" class="nf-list"></div>
             </div>
         </article>
@@ -2505,7 +2723,46 @@
                 school: document.getElementById('artSchool').value
             };
             const success = await sendDataToBackend(payload, submitBtn);
-            if (success) this.reset();
+            if (success) { this.reset(); artGo(1); }
+        });
+
+        // Мақала жазу: үш қадам
+        let artStep = 1;
+        const WZ_WORDS = ['біріншісі', 'екіншісі', 'үшіншісі', 'төртіншісі'];
+        function artGo(n) {
+            artStep = Math.max(1, Math.min(4, n));
+            document.querySelectorAll('#articleForm .wz-step').forEach(el => { el.hidden = +el.dataset.s !== artStep; });
+            document.querySelectorAll('#articleForm .wz-bar i').forEach((el, i) => el.classList.toggle('on', i < artStep));
+            document.getElementById('wzCount').textContent = '4 қадамның ' + WZ_WORDS[artStep - 1];
+            document.getElementById('wzBack').hidden = artStep === 1;
+            document.getElementById('wzNext').hidden = artStep === 4;
+            document.getElementById('artSubmitBtn').hidden = artStep !== 4;
+        }
+        function artNext() {
+            const step = document.querySelector('#articleForm .wz-step[data-s="' + artStep + '"]');
+            for (const f of step.querySelectorAll('[required]')) { if (!f.reportValidity()) return; }
+            artGo(artStep + 1);
+            document.getElementById('articleForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        document.getElementById('articleForm').addEventListener('submit', function (e) {
+            for (const f of this.querySelectorAll('[required]')) {
+                if (!f.checkValidity()) { e.preventDefault(); e.stopImmediatePropagation(); artGo(+f.closest('.wz-step').dataset.s); f.reportValidity(); return; }
+            }
+        }, true);
+        document.getElementById('wzOpts').addEventListener('click', function (e) {
+            const b = e.target.closest('button'); if (!b) return;
+            this.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+            document.getElementById('artTitle').placeholder = b.dataset.h;
+            setTimeout(function () { artGo(2); document.getElementById('artTitle').focus(); }, 220);
+        });
+        document.getElementById('artBody').addEventListener('input', function () {
+            const n = (this.value.trim().match(/\S+/g) || []).length;
+            document.getElementById('wzWords').textContent = n + ' сөз';
+            document.getElementById('wzHint').textContent =
+                n === 0 ? 'Тығырыққа тірелсең, маған жаз. Сөйлемді бірге жалғастырамыз.' :
+                n < 25 ? 'Әдемі басталды! Енді кім екенін, не болғанын жаз.' :
+                n < 90 ? 'Ойың ағып келеді екен. Сол кездегі сезіміңді де қос.' :
+                'Керемет! Соңында оқырманға не айтқың келетінін жаз.';
         });
 
         document.getElementById('anonymousForm').addEventListener('submit', async function(e) {
@@ -2530,6 +2787,58 @@
             }
         });
 
+        // «Ұнады»: оқушының өз белгісі, осы құрылғыда сақталады
+        function newsLikes() { try { return JSON.parse(localStorage.getItem('ulan_likes') || '[]'); } catch (e) { return []; } }
+        function syncNewsLike() {
+            const b = document.getElementById('rdLike'); if (!b) return;
+            const on = newsLikes().indexOf(String(currentNewsId)) > -1;
+            b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+        function toggleNewsLike() {
+            let l = newsLikes(); const id = String(currentNewsId);
+            l = l.indexOf(id) > -1 ? l.filter(x => x !== id) : l.concat(id).slice(-300);
+            try { localStorage.setItem('ulan_likes', JSON.stringify(l)); } catch (e) {}
+            syncNewsLike();
+        }
+        // Медиа мектеп: өсиеттер бір-бірлеп ашылады
+        let msK = 1;
+        function msDraw() {
+            const rules = document.querySelectorAll('#school .u-rule:not(.ms-done)');
+            const n = rules.length;
+            rules.forEach((r, i) => { r.hidden = i >= msK; });
+            document.querySelectorAll('#msProg i').forEach((b, i) => b.classList.toggle('on', i < msK));
+            document.getElementById('msCount').textContent = Math.min(msK, n) + ' / ' + n;
+            document.querySelector('#school .ms-done').hidden = msK <= n;
+            const nx = document.getElementById('msNext');
+            nx.hidden = msK > n;
+            nx.textContent = msK >= n ? 'Бәрін оқып шықтым' : 'Келесі өсиет';
+        }
+        function msNext() {
+            msK++;
+            try { localStorage.setItem('ulan_rules', String(msK)); } catch (e) {}
+            msDraw();
+            const rules = document.querySelectorAll('#school .u-rule:not(.ms-done)');
+            const t = msK > rules.length ? document.querySelector('#school .ms-done') : rules[msK - 1];
+            if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function msRestart() {
+            msK = 1;
+            try { localStorage.setItem('ulan_rules', '1'); } catch (e) {}
+            msDraw();
+            document.getElementById('school').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function shareRules(btn) {
+            const url = location.origin + '/#school';
+            const text = 'Мен тілшінің бес өсиетін түгел оқып шықтым. Сен де оқып көр!';
+            if (navigator.share) { navigator.share({ title: '«Ұлан». Тілшінің бес өсиеті', text: text, url: url }).catch(function () {}); return; }
+            const done = function () { const t = btn.textContent; btn.textContent = 'Сілтеме көшірілді'; setTimeout(function () { btn.textContent = t; }, 1800); };
+            if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(done, done); else done();
+        }
+        (function () {
+            try { msK = Math.max(1, parseInt(localStorage.getItem('ulan_rules') || '1', 10) || 1); } catch (e) {}
+            if (document.getElementById('msNext')) msDraw();
+        })();
+        function ulantQuick(b) { const i = document.getElementById('ulantInput'); i.value = b.textContent; sendUlantMsg(); }
         function openModal(title, desc) {
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalDescription').innerText = desc;
@@ -2562,7 +2871,7 @@
             requestAnimationFrame(function () { m.classList.remove('opacity-0'); });
             document.body.style.overflow = 'hidden';
             if (!ulantHistory.length) {
-                addUlantMsg('b', 'Сәлем! Мен UlantAI, «Ұлан» газетінің виртуалды досымын. Мақалаға тақырып іздеп жүрсің бе, жазғаныңды тексерткің келе ме, әлде журналистика туралы сұрағың бар ма? Жаза бер!');
+                addUlantMsg('b', 'Армысың, досым! Мен Ұлантаймын. Мақалаға тақырып таппай жүрсің бе, жазғаныңды бірге оқып шығайық па? Не айтсаң да, тыңдаймын.');
             }
             setTimeout(function () { document.getElementById('ulantInput').focus(); }, 350);
         }
@@ -2737,7 +3046,7 @@
             const el = document.getElementById('ulantBubble');
             if (!el) return;
             const phrases = [
-                'Сәлем! Мен UlantAI-мын',
+                'Армысың! Мен Ұлантаймын',
                 'Мақалаңа тақырып таба алмай отырсың ба?',
                 'Сұрағың болса қой, бірге жазайық!',
                 'Журналист болғың келе ме? Үйретем!',
@@ -3227,22 +3536,45 @@
         function renderCandidates(list) {
             const el = document.getElementById('candidatesList');
             const empty = document.getElementById('candidatesEmpty');
+            const pod = document.getElementById('podium');
             if (!el) return;
-            el.innerHTML = '';
+            el.innerHTML = ''; if (pod) { pod.innerHTML = ''; pod.hidden = true; }
             if (!list.length) { empty.classList.remove('hidden'); return; }
             empty.classList.add('hidden');
-            list.forEach((c, i) => {
+            const cols = ['#FF8A2A', '#6BA8FF', '#E5A800', '#8B5CF6', '#2FCB8E', '#FF6FA0', '#2E9BFF', '#14B8A6'];
+            const ini = n => (n || '?').trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('');
+            const pts = c => (c.certs ? c.certs + ' сертификат' : '');
+            if (pod) {
+                const order = [1, 0, 2];
+                order.forEach(i => {
+                    const c = list[i]; if (!c) return;
+                    const d = document.createElement('div');
+                    d.className = 'pp p' + (i + 1);
+                    d.innerHTML = (i === 0 ? '<svg class="crown" viewBox="0 0 46 30" aria-hidden="true"><path d="M3 26 6 6l10 9 7-13 7 13 10-9 3 20z" fill="#FFC531" stroke="#E59A00" stroke-width="2" stroke-linejoin="round"/></svg>' : '') +
+                        '<span class="av" style="background:' + cols[i] + '">' + escapeHtml(ini(c.name)) + '</span>' +
+                        '<b class="nm">' + escapeHtml((c.name || '').trim().split(/\s+/)[0]) + '</b>' +
+                        (pts(c) ? '<span class="pt">' + pts(c) + '</span>' : '') +
+                        '<div class="col">' + (i + 1) + '</div>';
+                    d.title = c.name || '';
+                    pod.appendChild(d);
+                });
+                pod.hidden = false;
+            }
+            list.slice(pod ? 3 : 0).forEach((c, k) => {
+                const i = k + (pod ? 3 : 0);
                 const row = document.createElement('div');
-                const medals = ['<svg class="ic" style="width:24px;height:24px"><use href="#i-medal"/></svg>'];
-                const tiles = ['t-yellow', 't-lav', 't-orange', 't-blue', 't-pink', 't-green', 't-purple', 't-lime'];
-                row.className = 'u-rank' + (i === 0 ? ' top' : '');
-                row.innerHTML =
-                    '<span class="u-tile xs ' + tiles[i % tiles.length] + '" style="color:var(--ink);font-weight:900;font-size:14px">' + escapeHtml((c.name || '?').trim().charAt(0).toUpperCase()) + '</span>' +
-                    '<span class="nm">' + escapeHtml(c.name) + '</span>' +
-                    '<span class="n">' + (i < 3 ? medals[0] : (i + 1)) + '</span>';
+                row.className = 'pod-li';
+                row.innerHTML = '<span class="av" style="background:' + cols[i % cols.length] + '">' + escapeHtml(ini(c.name)) + '</span>' +
+                    '<div><b>' + escapeHtml(c.name) + '</b>' + (pts(c) ? '<small>' + pts(c) + '</small>' : '') + '</div>' +
+                    '<span class="n">' + (i + 1) + '</span>';
                 el.appendChild(row);
             });
         }
+        (function () {
+            const M = ['Қаңтар', 'Ақпан', 'Наурыз', 'Сәуір', 'Мамыр', 'Маусым', 'Шілде', 'Тамыз', 'Қыркүйек', 'Қазан', 'Қараша', 'Желтоқсан'];
+            const d = new Date(), e = document.getElementById('bestMonth');
+            if (e) e.textContent = M[d.getMonth()] + ', ' + d.getFullYear() + '.';
+        })();
 
         async function saveBest() {
             if (!currentAdmin || currentAdmin.login !== 'nurlykhan') return;
@@ -3858,7 +4190,19 @@
                 </article>`;
         }
 
+        let newsRubric = '';
+        function setNewsRubric(r) { newsRubric = r; renderNews(allNews); }
+        function renderNewsChips(news) {
+            const box = document.getElementById('newsChips');
+            if (!box) return;
+            const rubs = [...new Set(news.map(n => n.rubric).filter(Boolean))];
+            if (rubs.length < 2) { box.hidden = true; return; }
+            box.hidden = false;
+            box.innerHTML = ['', ...rubs].map(r => `<button type="button" class="${r === newsRubric ? 'on' : ''}" onclick="setNewsRubric(this.dataset.r)" data-r="${escapeHtml(r)}">${r ? escapeHtml(r) : 'Бәрі'}</button>`).join('');
+        }
         function renderNews(news) {
+            renderNewsChips(news);
+            if (newsRubric) news = news.filter(n => n.rubric === newsRubric);
             const grid = document.getElementById('newsGrid');
             const shown = news.slice(0, newsVisible);
             if (!shown.length) { grid.innerHTML = ''; return; }
@@ -3872,7 +4216,7 @@
                     ${first.imageUrl ? `
                     <div class="nf-cover">
                         <img src="${escapeHtml(first.imageUrl)}" alt="${escapeHtml(first.title)}" loading="lazy" onerror="this.parentNode.style.display='none'">
-                        <span class="u-chip"><svg class="ic"><use href="#i-star"/></svg>Басты жаңалық</span>
+                        <span class="u-chip nf-badge">Басты жаңалық</span>
                     </div>` : ''}
                     <div class="nf-fbody">
                         ${first.rubric ? `<span class="nf-rub" style="background:${rc[0]};color:${rc[1]}">${escapeHtml(first.rubric)}</span>` : ''}
@@ -3884,13 +4228,13 @@
                             <span><svg class="ic"><use href="#i-clock"/></svg>${readingTimeMin(first)} мин</span>
                             <span><svg class="ic"><use href="#i-eye"/></svg>${newsViewsOf(first.id)}</span>
                         </div>
-                        <span class="more">Толық оқу →</span>
+                        <span class="more">Оқып шығайын</span>
                     </div>
                 </article>`;
 
             const sideBox = side.length ? `
                 <div class="nf-box nf-side" style="display:flex;flex-direction:column">
-                    <div class="nf-box-h"><h3 class="u-h3" style="font-size:18px">Соңғы материалдар</h3><span class="u-chip blue">Жаңа</span></div>
+                    <div class="nf-box-h"><h3 class="u-h3" style="font-size:18px">Тағы не жазылды</h3></div>
                     <div class="nf-list">${side.map(newsRowHtml).join('')}</div>
                     ${news.length > NEWS_ON_PAGE ? `
                     <div class="nf-hint">
@@ -3954,6 +4298,7 @@
             const item = allNews.find(n => String(n.id) === String(id));
             if (!item) return;
             currentNewsId = String(id);
+            syncNewsLike();
             // Мекенжай жолағына мақаланың жеке сілтемесін жазамыз
             try { history.replaceState(null, '', '#news-' + encodeURIComponent(String(id))); } catch (e) {}
             pingNewsView(id);
@@ -5094,13 +5439,13 @@
         // Батырма басылса блок ашылады, жоғарыда «Артқа» шығады.
         // Ескі сілтемелер (#news, #heart, #subscribe...) бұрынғыдай жұмыс істейді.
         (function () {
-            const HUB = { home: '__hero', learn: 'learn', write: 'write', subscribe: 'subscribe' };
-            const NAME = { home: 'Басты', learn: 'Оқу', write: 'Жазу', subscribe: 'Жазылу' };
+            const HUB = { home: '__hero', learn: 'learn', write: 'write', best: 'best-reporter', subscribe: 'subscribe' };
+            const NAME = { home: 'Басты', learn: 'Оқу', write: 'Жазу', best: 'Үздіктер', subscribe: 'Газет' };
             // бет: [таб, элементтің id-і (басқаша болса)]
             const R = {
                 '__hero': ['home'], 'safety': ['home'], 'ulantai': ['home'],
                 'learn': ['learn'], 'news': ['learn'], 'heart': ['learn'], 'school': ['learn'], 'certificate': ['learn'],
-                'best-reporter': ['learn'], 'about': ['learn'], 'editorial-team': ['learn'],
+                'best-reporter': ['best'], 'about': ['learn'], 'editorial-team': ['learn'],
                 'write': ['write'], 'write-article': ['write'], 'anonymous-zone': ['write'], 'heart-write': ['write', 'heart'],
                 'subscribe': ['subscribe']
             };
