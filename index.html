@@ -971,9 +971,220 @@
         .u-tabbar.tb4 img.tbi { width: 40px !important; height: 40px !important; border-radius: 0 !important; background: none !important; object-fit: contain; }
         .u-tabbar.tb4 a.on { background: rgba(255,255,255,.95) !important; color: var(--ink) !important; font-weight: 900; box-shadow: 0 4px 14px -6px rgba(40,40,110,.45), inset 0 1px 0 #fff; }
 
+
+        /* ============ 7-НҰСҚА: жарқын, ықшам, Apple стилі (2026-12-21) ============ */
+        .v-ic { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; position: relative;
+            }
+        .v-ic::after { content: none; }
+        .v-ic svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; position: relative; }
+        .v-ic.lg { width: 46px; height: 46px; border-radius: 14px; } .v-ic.lg svg { width: 25px; height: 25px; }
+        .g-pur { background: linear-gradient(160deg,#9B8CFF,#5B47F5); } .g-blue { background: linear-gradient(160deg,#5BB8FF,#0A6CFF); }
+        .g-green { background: linear-gradient(160deg,#5BE08F,#1FA855); } .g-orange { background: linear-gradient(160deg,#FFC04D,#FF8A00); }
+        .g-pink { background: linear-gradient(160deg,#FF9BBE,#F2477F); } .g-teal { background: linear-gradient(160deg,#6BE3EE,#16A8C0); }
+        .g-yel { background: linear-gradient(160deg,#FFE066,#FFB300); } .g-ind { background: linear-gradient(160deg,#8C89FF,#4A45D6); }
+        .v-chev { width: 9px; height: 14px; fill: none; stroke: #C4C4C7; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-left: auto; }
+
+        /* басты: күлгін сәлемдесу */
+        .v-hero { position: relative; overflow: hidden; border-radius: 30px; color: #fff; padding: 18px 20px 62px; min-height: 196px;
+            background: radial-gradient(70% 60% at 100% 0%, #FF9EC9 0%, transparent 60%), radial-gradient(60% 60% at 0% 100%, #5BC8FF 0%, transparent 60%), linear-gradient(165deg,#6A55FF,#8E6BFF 60%,#B39BFF);
+            box-shadow: 0 20px 40px -24px rgba(91,71,245,.8); }
+        .v-hero::before { content: ''; position: absolute; width: 180px; height: 180px; border-radius: 50%; left: -60px; top: -70px; background: rgba(255,255,255,.14); }
+        .v-hero > * { position: relative; }
+        .v-date { display: inline-block; font-size: 12.5px; font-weight: 800; background: rgba(255,255,255,.2); border-radius: 999px; padding: 5px 11px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+        .v-hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.08; margin-top: 10px; max-width: 60%; }
+        .v-hero h1 span { background: linear-gradient(90deg,#FFF,#FFE36E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .v-hero p { font-size: 15px; font-weight: 700; opacity: .9; margin-top: 4px; max-width: 60%; }
+        .v-hero img { position: absolute; right: 6px; bottom: 44px; width: 132px; height: auto; z-index: 1; }
+        .v-stats { position: relative; z-index: 2; margin: -48px 12px 0; display: grid; grid-template-columns: repeat(3,1fr); padding: 12px 6px; border-radius: 22px;
+            background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid #fff; box-shadow: 0 14px 30px -16px rgba(40,30,110,.45); }
+        .v-stats div { text-align: center; position: relative; }
+        .v-stats div + div::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: rgba(60,60,67,.12); }
+        .v-stats b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+        .v-stats small { display: block; font-size: 12px; color: var(--ink2); font-weight: 700; margin-top: 1px; }
+        .v-stats .c1 { color: #0A6CFF; } .v-stats .c2 { color: #F2477F; } .v-stats .c3 { color: #FF8A00; }
+        .v-live { display: flex; align-items: center; gap: 10px; margin-top: 10px; min-height: 50px; padding: 0 8px 0 14px; border-radius: 18px; color: #fff; font-size: 14.5px; font-weight: 800;
+            background: linear-gradient(120deg,#5847F0,#7A68FF); box-shadow: 0 10px 24px -16px rgba(60,40,200,.55); }
+        .v-live .dot { width: 9px; height: 9px; border-radius: 50%; background: #7CFF9E; box-shadow: 0 0 0 5px rgba(124,255,158,.25); flex-shrink: 0; }
+        .v-live em { font-style: normal; margin-left: auto; background: #fff; color: #4E3FE0; border-radius: 999px; height: 34px; display: flex; align-items: center; padding: 0 14px; font-size: 13.5px; }
+        .v-h { font-size: 20px; font-weight: 900; letter-spacing: -.01em; margin: 18px 4px 10px; }
+
+        /* түрлі түсті тақталар */
+        .v-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (min-width: 768px) { .v-tiles { grid-template-columns: repeat(4,1fr); gap: 14px; } }
+        .v-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 92px; padding: 12px; border-radius: 22px; color: #fff; text-align: left;
+            border: 0; font-family: inherit; cursor: pointer; transition: transform .12s ease-out;
+            box-shadow: 0 10px 24px -16px rgba(40,30,110,.5); }
+        .v-tile:active { transform: scale(.97); }
+        @media (hover: hover) { .v-tile:hover { transform: translateY(-2px); } }
+        .v-tile::before { content: ''; position: absolute; width: 120px; height: 120px; border-radius: 50%; right: -46px; bottom: -60px; background: rgba(255,255,255,.12); }
+        .v-tile b { position: relative; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+        .v-tile small { position: relative; font-size: 12.5px; font-weight: 700; opacity: .9; line-height: 1.25; }
+        .v-tile .gi { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; border-radius: 11px; background: rgba(255,255,255,.22);
+            display: flex; align-items: center; justify-content: center; }
+        .v-tile .gi svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        @media (min-width: 768px) { .v-tile { min-height: 130px; padding: 16px; } .v-tile b { font-size: 21px; } .v-tile small { font-size: 13.5px; } }
+        .t-blue { background: linear-gradient(150deg,#4FB2FF,#2B6CFF); } .t-pink { background: linear-gradient(150deg,#FF8FB8,#F2477F); }
+        .t-orange { background: linear-gradient(150deg,#FFC45A,#FF8A00); } .t-pur { background: linear-gradient(150deg,#A08BFF,#5B47F5); }
+
+        /* бөлімдер торы */
+        .v-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        @media (min-width: 768px) { .v-grid { grid-template-columns: repeat(4,1fr); gap: 12px; } }
+        .v-cell { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 10px; border-radius: 18px; background: #fff; color: var(--ink); font-size: 14.5px; font-weight: 800; line-height: 1.15;
+            box-shadow: 0 4px 14px -8px rgba(40,30,110,.3); transition: transform .12s ease-out; }
+        .v-cell:active { transform: scale(.97); }
+        .v-cell small { display: block; font-size: 12px; font-weight: 700; color: var(--ink2); margin-top: 1px; }
+
+        /* жазу: түсті карточкалар */
+        .v-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (min-width: 768px) { .v-cards { grid-template-columns: repeat(4,1fr); gap: 14px; } }
+        .v-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 132px; padding: 12px; border-radius: 22px; color: var(--ink); text-align: left;
+            border: 0; font-family: inherit; cursor: pointer; transition: transform .12s ease-out; }
+        .v-card:active { transform: scale(.97); }
+        .v-card b { font-size: 15.5px; font-weight: 800; line-height: 1.2; margin-top: auto; }
+        .v-card small { font-size: 12.5px; font-weight: 700; color: var(--ink2); line-height: 1.3; margin-top: -6px; }
+        .v-card .arr { position: absolute; right: 12px; top: 12px; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center; }
+        .v-card .arr svg { width: 13px; height: 13px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+        .k-pink { background: linear-gradient(170deg,#FFF0F5,#FFE1EC); } .k-blue { background: linear-gradient(170deg,#EEF6FF,#DCEBFF); }
+        .k-ind { background: linear-gradient(170deg,#F1F0FF,#E2E0FF); } .k-orange { background: linear-gradient(170deg,#FFF7EA,#FFE9C8); }
+        .v-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 14px 10px 10px; border-radius: 18px; background: #fff; color: var(--ink); text-align: left; width: 100%;
+            border: 0; font-family: inherit; cursor: pointer; box-shadow: 0 4px 14px -8px rgba(40,30,110,.3); }
+        .v-row b { display: block; font-size: 15px; font-weight: 900; }
+        .v-row small { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink2); line-height: 1.3; }
+        .v-row.safe { background: #E2F7EA; color: #126B37; box-shadow: none; } .v-row.safe small { color: #1F7A45; }
+
+        /* жазылу */
+        .v-sub { position: relative; overflow: hidden; border-radius: 26px; padding: 18px; min-height: 206px; color: #fff;
+            background: radial-gradient(70% 70% at 100% 0%, #FF9EC9, transparent 60%), linear-gradient(160deg,#6A55FF,#9E7BFF); box-shadow: 0 20px 40px -24px rgba(91,71,245,.8); }
+        .v-sub b { position: relative; z-index: 1; display: block; font-size: 23px; font-weight: 900; letter-spacing: -.02em; line-height: 1.12; max-width: 58%; }
+        .v-sub > small { position: relative; z-index: 1; display: block; font-size: 13px; font-weight: 700; opacity: .9; margin-top: 6px; max-width: 52%; line-height: 1.35; }
+        .v-sub .kb { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 4px 10px 4px 4px; font-size: 12.5px; font-weight: 800; }
+        .v-sub .kb img { width: 22px; height: 22px; border-radius: 7px; }
+        .v-np { position: absolute; width: 104px; height: 136px; border-radius: 8px; background: #FBF8F1; box-shadow: 0 14px 26px -10px rgba(20,10,60,.55); padding: 9px; color: #1C1C1E; }
+        .v-np.a { right: 30px; top: 34px; transform: rotate(-8deg); opacity: .85; } .v-np.b { right: 14px; top: 28px; transform: rotate(5deg); }
+        .v-np em { font-style: normal; font-weight: 900; font-size: 19px; letter-spacing: -.04em; display: block; border-bottom: 1.5px solid #1C1C1E; padding-bottom: 2px; }
+        .v-np i { display: block; height: 4px; border-radius: 2px; background: rgba(28,28,30,.18); margin-top: 5px; } .v-np i.s { width: 60%; }
+        .v-np .ph { height: 34px; border-radius: 4px; margin-top: 6px; background: linear-gradient(135deg,#FFC04D,#F2477F); }
+        @media (min-width: 768px) { .v-sub { min-height: 230px; padding: 28px 32px; } .v-sub b { font-size: 32px; } .v-sub > small { font-size: 15px; } .v-np.a { right: 90px; } .v-np.b { right: 50px; } }
+        .v-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; margin-top: 12px; border-radius: 18px; font-size: 17px; font-weight: 800; border: 0; width: 100%; font-family: inherit; cursor: pointer; }
+        .v-btn.dark { background: #1C1C1E; color: #fff; box-shadow: 0 10px 22px -16px rgba(0,0,0,.5); }
+        .v-btn.dark img { width: 30px; height: 30px; border-radius: 9px; }
+        .v-btn.light { background: #fff; color: var(--ink); margin-top: 10px; box-shadow: 0 4px 14px -8px rgba(40,30,110,.3); }
+        .v-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        @media (min-width: 768px) { .v-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .v-btns .v-btn { margin-top: 12px; } }
+        .v-perks { display: flex; flex-wrap: wrap; gap: 8px; }
+        .v-perks > span { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 999px; padding: 6px 14px 6px 6px; font-size: 13.5px; font-weight: 800; box-shadow: 0 4px 14px -8px rgba(40,30,110,.3); }
+        .v-perks .v-ic { width: 28px; height: 28px; border-radius: 50%; } .v-perks .v-ic svg { width: 15px; height: 15px; }
+
+        /* қауіпсіздік беті */
+        .v-safe { display: flex; flex-direction: column; gap: 10px; }
+        .v-safe > div { display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 20px; background: #fff; box-shadow: 0 4px 14px -8px rgba(40,30,110,.3); }
+        .v-safe p { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink2); }
+        .v-safe b { color: var(--ink); } .v-safe a { color: #4E3FE0; font-weight: 900; text-decoration: underline; }
+
+
+        /* ===== Компьютер нұсқасы ===== */
+        .v-pair .v-row { margin-top: 10px; }
+        @media (min-width: 900px) {
+            .hub-wrap { max-width: 1180px; padding: 0 32px; }
+            body.pg-inner #pgHead .u-wrap { max-width: 1180px; padding: 0 32px; }
+            .hub { min-height: calc(100vh - 150px); }
+            .hb-title { font-size: 48px; }
+            .hb-sub { font-size: 17px; margin: 6px 0 22px; }
+            .v-h { font-size: 24px; margin: 0 2px 14px; }
+
+            /* басты */
+            .v-home { display: grid; grid-template-columns: 1.05fr 1fr; gap: 28px; align-items: start; }
+            .v-hero { min-height: 360px; padding: 32px 34px 90px; border-radius: 36px; }
+            .v-hero h1 { font-size: 54px; margin-top: 16px; }
+            .v-hero p { font-size: 19px; margin-top: 8px; }
+            .v-hero img { width: 230px; right: 18px; bottom: 60px; }
+            .v-date { font-size: 14px; padding: 6px 14px; }
+            .v-stats { margin: -62px 20px 0; padding: 18px 8px; border-radius: 26px; }
+            .v-stats b { font-size: 30px; } .v-stats small { font-size: 13.5px; }
+            .v-right .v-live { margin-top: 0; min-height: 60px; font-size: 16px; border-radius: 20px; padding: 0 10px 0 18px; }
+            .v-right .v-live em { height: 40px; font-size: 14.5px; padding: 0 18px; }
+            .v-right .v-h { margin-top: 26px; }
+            .v-right .v-tiles { grid-template-columns: 1fr 1fr; gap: 14px; }
+            .v-right .v-tile { min-height: 132px; padding: 18px; border-radius: 26px; }
+            .v-right .v-tile b { font-size: 22px; } .v-right .v-tile small { font-size: 14px; }
+            .v-right .v-tile .gi { width: 42px; height: 42px; right: 16px; top: 16px; } .v-right .v-tile .gi svg { width: 22px; height: 22px; }
+            .v-right .v-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px !important; }
+            .v-cell { min-height: 64px; padding: 10px 14px; font-size: 16px; border-radius: 20px; }
+            .v-cell .v-ic { width: 40px; height: 40px; border-radius: 12px; } .v-cell .v-ic svg { width: 21px; height: 21px; }
+            @media (hover: hover) { .v-cell:hover, .v-card:hover, .v-row:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -18px rgba(40,30,110,.45); } }
+            .v-cell, .v-card, .v-row { transition: transform .15s ease-out, box-shadow .15s ease-out; }
+
+            /* оқу */
+            .v-grid.big { grid-template-columns: repeat(4,1fr); gap: 18px; }
+            .v-grid.big .v-cell { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 22px; min-height: 172px; padding: 20px; border-radius: 26px; font-size: 20px; }
+            .v-grid.big .v-cell .v-ic { width: 56px; height: 56px; border-radius: 17px; } .v-grid.big .v-cell .v-ic svg { width: 29px; height: 29px; }
+            .v-grid.big .v-cell small { font-size: 14px; margin-top: 4px; }
+
+            /* жазу */
+            .v-cards { gap: 18px; }
+            .v-card { min-height: 220px; padding: 20px; border-radius: 26px; gap: 10px; }
+            .v-card .v-ic.lg { width: 60px; height: 60px; border-radius: 18px; } .v-card .v-ic.lg svg { width: 31px; height: 31px; }
+            .v-card b { font-size: 20px; } .v-card small { font-size: 14px; }
+            .v-card .arr { width: 34px; height: 34px; right: 18px; top: 18px; }
+            .v-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+            .v-pair .v-row { margin-top: 0; padding: 16px 18px 16px 14px; border-radius: 22px; }
+            .v-row b { font-size: 16.5px; } .v-row small { font-size: 14px; }
+            .v-row .v-ic { width: 44px; height: 44px; border-radius: 13px; }
+
+            /* жазылу */
+            .v-subwrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+            .v-sub { min-height: 340px; padding: 34px; border-radius: 36px; }
+            .v-sub b { font-size: 38px; max-width: 62%; } .v-sub > small { font-size: 16px; max-width: 55%; }
+            .v-sub .kb { font-size: 14px; padding: 5px 14px 5px 5px; margin-top: 18px; } .v-sub .kb img { width: 26px; height: 26px; }
+            .v-np { width: 138px; height: 180px; padding: 12px; } .v-np em { font-size: 25px; } .v-np .ph { height: 46px; }
+            .v-np.a { right: 70px; top: 60px; } .v-np.b { right: 34px; top: 52px; }
+            .v-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; } .v-btns .v-btn { margin-top: 0; min-height: 60px; }
+            .v-subr .v-h { margin-top: 0; }
+            .v-subr .v-row { margin-top: 12px; }
+            .v-subr .hb-qr { margin-top: 16px; }
+            .v-perks > span { font-size: 14.5px; padding: 8px 16px 8px 8px; }
+            .v-perks .v-ic { width: 32px; height: 32px; }
+
+            /* қауіпсіздік */
+            .v-safe { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+            .v-safe > div { flex-direction: column; padding: 22px; border-radius: 26px; }
+            .v-safe .v-ic { width: 48px; height: 48px; border-radius: 14px; }
+        }
+
+        /* төменгі мәзір: жіңішке сызықты иконкалар */
+        .u-tabbar.tb4 svg.tbi { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+        .u-tabbar.tb4 a { color: #8E8E93 !important; font-weight: 700; padding: 7px 2px 6px !important; gap: 2px !important; }
+        .u-tabbar.tb4 a.on { color: #5B47F5 !important; }
+
+        @media (max-width: 767px) {
+            header.u-hero.hub { padding-top: calc(72px + env(safe-area-inset-top)); }
+            .v-hero { padding: 14px 16px 60px; min-height: 184px; }
+            .v-hero h1 { font-size: 28px; }
+        }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden" id="body">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="v-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="v-book" viewBox="0 0 24 24"><path d="M2 5c3-1.5 7-1.5 10 1 3-2.5 7-2.5 10-1v14c-3-1.5-7-1.5-10 1-3-2.5-7-2.5-10-1z"/><path d="M12 6v14"/></symbol>
+  <symbol id="v-pen" viewBox="0 0 24 24"><path d="M16 3l5 5L8 21H3v-5z"/><path d="M13 6l5 5"/></symbol>
+  <symbol id="v-paper" viewBox="0 0 24 24"><rect x="3" y="4" width="15" height="16" rx="2"/><path d="M18 8h3v10a2 2 0 0 1-2 2"/><path d="M7 8h7M7 12h7M7 16h4"/></symbol>
+  <symbol id="v-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+  <symbol id="v-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="v-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="v-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+  <symbol id="v-medal" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M8 3l4 5 4-5"/><path d="M12 11.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></symbol>
+  <symbol id="v-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="v-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="v-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/></symbol>
+  <symbol id="v-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="v-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="v-share" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+  <symbol id="v-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="v-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2z"/><path d="M14 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="v-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="v-chev" viewBox="0 0 8 13"><path d="M1.5 1.5l5 5-5 5"/></symbol>
+</svg>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-pen" viewBox="0 0 48 48"><path d="M12.5 20.3 Q16.2 6.8 23.4 18.7 Q37.3 18.1 28.2 28.6 Q33.2 41.7 20.3 36.3 Q9.4 45.0 10.6 31.1 Q-1.1 23.5 12.5 20.3 Z" fill="#EEF000"/><path d="M30 9 L39 18 L19 38 L10 38 L10 29 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 12 L36 21" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 42 H40" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-home" viewBox="0 0 48 48"><path d="M11.2 22.3 Q18.2 11.6 21.2 24.0 Q33.5 27.4 22.6 34.0 Q23.2 46.8 13.5 38.4 Q1.5 43.0 6.5 31.2 Q-1.5 21.2 11.2 22.3 Z" fill="#EEF000"/><path d="M13 21 V39 H35 V21" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 24 L24 9 L41 24" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="20" y="27" width="8" height="12" rx="1.5" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-news" viewBox="0 0 48 48"><path d="M32.2 7.7 Q39.4 -1.4 41.1 10.1 Q52.0 14.1 41.5 19.2 Q41.1 30.9 33.0 22.5 Q21.8 25.7 27.2 15.4 Q20.7 5.7 32.2 7.7 Z" fill="#EEF000"/><path d="M36 16 H40 V36 a4 4 0 0 1 -4 4" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="9" width="28" height="31" rx="3" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="14" width="9" height="8" rx="1" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 15 H32 M25 20 H32 M12 27 H32 M12 32 H28" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-paper" viewBox="0 0 48 48"><path d="M28.0 23.4 Q34.6 12.5 38.0 24.8 Q50.4 27.8 39.7 34.8 Q40.8 47.5 30.8 39.5 Q19.0 44.5 23.6 32.5 Q15.2 22.8 28.0 23.4 Z" fill="#EEF000"/><path d="M14 7 H38 a2 2 0 0 1 2 2 V34" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="12" width="27" height="30" rx="3" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="17" width="19" height="6" rx="1.5" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 29 H31 M12 34 H31 M12 38 H24" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-star" viewBox="0 0 48 48"><path d="M17.1 15.5 Q24.0 -0.5 30.9 15.5 Q48.3 17.1 35.1 28.6 Q39.0 45.6 24.0 36.7 Q9.0 45.6 12.9 28.6 Q-0.3 17.1 17.1 15.5 Z" fill="#EEF000"/><circle cx="19.5" cy="23.5" r="1.5" fill="#1C1633"/><circle cx="28.5" cy="23.5" r="1.5" fill="#1C1633"/><path d="M20.0 28.0 Q24.0 32.0 28.0 28.0" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-love" viewBox="0 0 48 48"><path d="M31.9 7.3 Q36.0 -2.3 40.1 7.3 Q50.6 8.3 42.7 15.2 Q45.0 25.4 36.0 20.0 Q27.0 25.4 29.3 15.2 Q21.4 8.3 31.9 7.3 Z" fill="#EEF000"/><rect x="7" y="16" width="30" height="23" rx="3" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 18 L22 29 L37 18" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 22 C29 16 31 8 37 12 C43 8 45 16 37 22 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-hand" viewBox="0 0 48 48"><path d="M18.9 18.2 Q26.3 5.0 30.8 19.5 Q45.6 22.4 33.3 31.1 Q35.0 46.1 22.9 37.1 Q9.2 43.4 14.1 29.1 Q3.8 18.0 18.9 18.2 Z" fill="#EEF000"/><path d="M17 37 C13 33 11 29 13 27 C14.5 25.5 16.5 26.5 18 28.5 V14 a2.2 2.2 0 0 1 4.4 0 V24 V11 a2.2 2.2 0 0 1 4.4 0 V24 V13 a2.2 2.2 0 0 1 4.4 0 V25 V18 a2.2 2.2 0 0 1 4.4 0 V30 C35.6 37 31 41 25.5 41 C21.5 41 19 39.5 17 37 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14 l3 2 M7 21 h3.5" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cal" viewBox="0 0 48 48"><path d="M8.4 27.7 Q13.0 17.0 17.6 27.7 Q29.2 28.7 20.4 36.4 Q23.0 47.8 13.0 41.8 Q3.0 47.8 5.6 36.4 Q-3.2 28.7 8.4 27.7 Z" fill="#EEF000"/><rect x="10" y="12" width="29" height="27" rx="4" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20 V16 a4 4 0 0 1 4 -4 H35 a4 4 0 0 1 4 4 V20 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 8 V15 M32 8 V15" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="27" r="1.7" fill="#1C1633"/><circle cx="24.5" cy="27" r="1.7" fill="#1C1633"/><circle cx="31" cy="27" r="1.7" fill="#1C1633"/><circle cx="18" cy="33" r="1.7" fill="#1C1633"/></symbol><symbol id="i-rocket" viewBox="0 0 48 48"><path d="M11.9 26.5 Q19.8 18.0 20.5 29.6 Q31.0 34.6 20.1 38.8 Q18.7 50.3 11.3 41.3 Q-0.1 43.5 6.2 33.7 Q0.6 23.5 11.9 26.5 Z" fill="#EEF000"/><path d="M18 26 L11 33 H18 Z M30 26 L37 33 H30 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 5 C33 11 35 22 30 33 H18 C13 22 15 11 24 5 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="18" r="3.8" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 37 Q24 45 27 37" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-chat" viewBox="0 0 48 48"><path d="M32.9 31.3 Q37.0 21.7 41.1 31.3 Q51.6 32.3 43.7 39.2 Q46.0 49.4 37.0 44.0 Q28.0 49.4 30.3 39.2 Q22.4 32.3 32.9 31.3 Z" fill="#EEF000"/><path d="M12 9 H36 a4 4 0 0 1 4 4 V27 a4 4 0 0 1 -4 4 H21 L14 37 V31 H12 a4 4 0 0 1 -4 -4 V13 a4 4 0 0 1 4 -4 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="20" r="2.1" fill="#FFFFFF"/><circle cx="24" cy="20" r="2.1" fill="#FFFFFF"/><circle cx="31" cy="20" r="2.1" fill="#FFFFFF"/></symbol><symbol id="i-medal" viewBox="0 0 48 48"><path d="M18.5 23.4 Q24.0 10.6 29.5 23.4 Q43.4 24.7 32.9 33.9 Q36.0 47.5 24.0 40.4 Q12.0 47.5 15.1 33.9 Q4.6 24.7 18.5 23.4 Z" fill="#EEF000"/><path d="M14 5 H21 L26 18 H19 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 5 H34 L29 18 H22 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="29" r="10" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.1 26.8 Q24.0 22.4 25.9 26.8 Q30.8 27.3 27.1 30.5 Q28.2 35.3 24.0 32.8 Q19.8 35.3 20.9 30.5 Q17.2 27.3 22.1 26.8 Z" fill="#2F5BFF"/></symbol><symbol id="i-trophy" viewBox="0 0 48 48"><path d="M7.4 24.7 Q12.0 14.0 16.6 24.7 Q28.2 25.7 19.4 33.4 Q22.0 44.8 12.0 38.8 Q2.0 44.8 4.6 33.4 Q-4.2 25.7 7.4 24.7 Z" fill="#EEF000"/><path d="M15 12 H10 a4.5 4.5 0 0 0 5.5 8 M33 12 H38 a4.5 4.5 0 0 1 -5.5 8" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 8 H33 V18 a9 9 0 0 1 -18 0 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 27 V33" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16.5" y="33" width="15" height="6" rx="2" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cap" viewBox="0 0 48 48"><path d="M30.9 25.3 Q35.0 15.7 39.1 25.3 Q49.6 26.3 41.7 33.2 Q44.0 43.4 35.0 38.0 Q26.0 43.4 28.3 33.2 Q20.4 26.3 30.9 25.3 Z" fill="#EEF000"/><path d="M13 22 V31 C13 36 35 36 35 31 V22" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18 L24 9 L44 18 L24 27 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 20 V31" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="32.5" r="2" fill="#1C1633"/></symbol><symbol id="i-people" viewBox="0 0 48 48"><path d="M32.9 5.3 Q37.0 -4.3 41.1 5.3 Q51.6 6.3 43.7 13.2 Q46.0 23.4 37.0 18.0 Q28.0 23.4 30.3 13.2 Q22.4 6.3 32.9 5.3 Z" fill="#EEF000"/><circle cx="31" cy="18" r="4.6" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 39 a8 8 0 0 1 16 0 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="16" r="5.2" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 39 a10 10 0 0 1 20 0 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-doc" viewBox="0 0 48 48"><path d="M8.4 25.7 Q13.0 15.0 17.6 25.7 Q29.2 26.7 20.4 34.4 Q23.0 45.8 13.0 39.8 Q3.0 45.8 5.6 34.4 Q-3.2 26.7 8.4 25.7 Z" fill="#EEF000"/><path d="M14 6 H28 L36 14 V40 a2 2 0 0 1 -2 2 H14 a2 2 0 0 1 -2 -2 V8 a2 2 0 0 1 2 -2 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 6 V14 H36" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="21" width="16" height="7" rx="1.5" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 33 H30 M16 37 H26" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bulb" viewBox="0 0 48 48"><path d="M18.0 11.8 Q24.0 -2.1 30.0 11.8 Q45.0 13.2 33.6 23.1 Q37.0 37.9 24.0 30.1 Q11.0 37.9 14.4 23.1 Q3.0 13.2 18.0 11.8 Z" fill="#EEF000"/><path d="M24 7 a10 10 0 0 0 -6 18 V30 H30 V25 a10 10 0 0 0 -6 -18 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="30" width="12" height="7" rx="2" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 41 H27 M7 10 l3 3 M41 10 l-3 3 M5 21 h4 M43 21 h-4" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-note" viewBox="0 0 48 48"><path d="M30.9 28.3 Q35.0 18.7 39.1 28.3 Q49.6 29.3 41.7 36.2 Q44.0 46.4 35.0 41.0 Q26.0 46.4 28.3 36.2 Q20.4 29.3 30.9 28.3 Z" fill="#EEF000"/><rect x="10" y="9" width="26" height="31" rx="3" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="5" width="12" height="8" rx="2" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 20 H31 M15 26 H31 M15 32 H25" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-mic" viewBox="0 0 48 48"><path d="M10.0 10.1 Q15.0 -1.7 20.0 10.1 Q32.8 11.2 23.2 19.7 Q26.0 32.1 15.0 25.6 Q4.0 32.1 6.8 19.7 Q-2.8 11.2 10.0 10.1 Z" fill="#EEF000"/><path d="M13 20 a11 11 0 0 0 22 0 M24 31 V40 M17 41 H31" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="5" width="12" height="21" rx="6" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12 H24 M21 17 H24" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></symbol><symbol id="i-download" viewBox="0 0 48 48"><path d="M10.4 7.7 Q15.0 -3.0 19.6 7.7 Q31.2 8.7 22.4 16.4 Q25.0 27.8 15.0 21.8 Q5.0 27.8 7.6 16.4 Q-1.2 8.7 10.4 7.7 Z" fill="#EEF000"/><rect x="7" y="30" width="34" height="11" rx="4" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 6 V27 M16 19 L24 27 L32 19" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-clock" viewBox="0 0 48 48"><path d="M30.9 7.3 Q35.0 -2.3 39.1 7.3 Q49.6 8.3 41.7 15.2 Q44.0 25.4 35.0 20.0 Q26.0 25.4 28.3 15.2 Q20.4 8.3 30.9 7.3 Z" fill="#EEF000"/><rect x="19" y="5" width="7" height="5" rx="1.2" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22.5" cy="26" r="14" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.5 17 V26 L29 30" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-search" viewBox="0 0 48 48"><path d="M14.0 12.1 Q19.0 0.3 24.0 12.1 Q36.8 13.2 27.2 21.7 Q30.0 34.1 19.0 27.6 Q8.0 34.1 10.8 21.7 Q1.2 13.2 14.0 12.1 Z" fill="#EEF000"/><path d="M27 31 L31 27 L41 37 a2.8 2.8 0 0 1 -4 4 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="11" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 17 a7 7 0 0 1 5 -4.5" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-like" viewBox="0 0 48 48"><path d="M10.0 21.1 Q15.0 9.3 20.0 21.1 Q32.8 22.2 23.2 30.7 Q26.0 43.1 15.0 36.6 Q4.0 43.1 6.8 30.7 Q-2.8 22.2 10.0 21.1 Z" fill="#EEF000"/><path d="M18 22 L24 9 a3 3 0 0 1 5 2.2 L27.5 20 H36.5 a3 3 0 0 1 3 3.6 L37.5 36 a3 3 0 0 1 -3 2.6 H18 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="9" y="21" width="9" height="18" rx="2" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-lock" viewBox="0 0 48 48"><path d="M30.9 7.3 Q35.0 -2.3 39.1 7.3 Q49.6 8.3 41.7 15.2 Q44.0 25.4 35.0 20.0 Q26.0 25.4 28.3 15.2 Q20.4 8.3 30.9 7.3 Z" fill="#EEF000"/><path d="M16 22 V15 a8 8 0 0 1 16 0 V22" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="11" y="21" width="26" height="19" rx="4" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="29" r="2.6" fill="#FFFFFF"/><path d="M24 31 V35" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/></symbol><symbol id="i-scales" viewBox="0 0 48 48"><path d="M19.9 27.3 Q24.0 17.7 28.1 27.3 Q38.6 28.3 30.7 35.2 Q33.0 45.4 24.0 40.0 Q15.0 45.4 17.3 35.2 Q9.4 28.3 19.9 27.3 Z" fill="#EEF000"/><path d="M24 8 V38 M16 40 H32 M9 14 H39 M9 14 L4.5 26 M9 14 L13.5 26 M39 14 L34.5 26 M39 14 L43.5 26" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 26 a6 5 0 0 0 12 0 Z M33 26 a6 5 0 0 0 12 0 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.2" fill="#1C1633"/></symbol><symbol id="i-mailbox" viewBox="0 0 48 48"><path d="M8.9 9.3 Q13.0 -0.3 17.1 9.3 Q27.6 10.3 19.7 17.2 Q22.0 27.4 13.0 22.0 Q4.0 27.4 6.3 17.2 Q-1.6 10.3 8.9 9.3 Z" fill="#EEF000"/><path d="M18 12 H32 a8 8 0 0 1 8 8 V34 H18 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 20 a8 8 0 0 1 16 0 V34 H10 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 34 V43 M34 18 V8 H40 V12 H34" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-sparkle" viewBox="0 0 48 48"><path d="M9.3 31.0 Q13.0 22.4 16.7 31.0 Q25.9 31.8 18.9 37.9 Q21.0 47.0 13.0 42.2 Q5.0 47.0 7.1 37.9 Q0.1 31.8 9.3 31.0 Z" fill="#EEF000"/><path d="M24 5 C25 15 28 18 38 19 C28 20 25 23 24 33 C23 23 20 20 10 19 C20 18 23 15 24 5 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 29 C37.5 33 38.5 34 42 34.5 C38.5 35 37.5 36 37 40 C36.5 36 35.5 35 32 34.5 C35.5 34 36.5 33 37 29 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-pin" viewBox="0 0 48 48"><path d="M26.9 30.3 Q31.0 20.7 35.1 30.3 Q45.6 31.3 37.7 38.2 Q40.0 48.4 31.0 43.0 Q22.0 48.4 24.3 38.2 Q16.4 31.3 26.9 30.3 Z" fill="#EEF000"/><path d="M24 43 C16 33 11 27 11 19 a13 13 0 0 1 26 0 C37 27 32 33 24 43 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="19" r="5" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-user" viewBox="0 0 48 48"><path d="M28.9 9.3 Q33.0 -0.3 37.1 9.3 Q47.6 10.3 39.7 17.2 Q42.0 27.4 33.0 22.0 Q24.0 27.4 26.3 17.2 Q18.4 10.3 28.9 9.3 Z" fill="#EEF000"/><path d="M10 41 a14 12 0 0 1 28 0 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="16" r="7.5" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-phone" viewBox="0 0 48 48"><path d="M8.0 23.1 Q13.0 11.3 18.0 23.1 Q30.8 24.2 21.2 32.7 Q24.0 45.1 13.0 38.6 Q2.0 45.1 4.8 32.7 Q-4.8 24.2 8.0 23.1 Z" fill="#EEF000"/><rect x="15" y="5" width="19" height="38" rx="4.5" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="18.5" y="10" width="12" height="24" rx="1.5" fill="#FFFFFF"/><path d="M22 38.5 H27" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/></symbol><symbol id="i-school" viewBox="0 0 48 48"><path d="M32.3 8.0 Q36.0 -0.6 39.7 8.0 Q48.9 8.8 41.9 14.9 Q44.0 24.0 36.0 19.2 Q28.0 24.0 30.1 14.9 Q23.1 8.8 32.3 8.0 Z" fill="#EEF000"/><path d="M8 40 V22 L24 12 L40 22 V40 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 40 V32 a4 4 0 0 1 8 0 V40 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="25" width="5.5" height="5.5" rx="1" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="30.5" y="25" width="5.5" height="5.5" rx="1" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 12 V4 H31 V8 H24" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-heart" viewBox="0 0 48 48"><path d="M32.9 5.3 Q37.0 -4.3 41.1 5.3 Q51.6 6.3 43.7 13.2 Q46.0 23.4 37.0 18.0 Q28.0 23.4 30.3 13.2 Q22.4 6.3 32.9 5.3 Z" fill="#EEF000"/><path d="M24 40 C8 29 6 18 13 13 C18 10 22 12 24 16 C26 12 30 10 35 13 C42 18 40 29 24 40 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-dad" viewBox="0 0 48 48"><path d="M17.1 16.5 Q24.0 0.5 30.9 16.5 Q48.3 18.1 35.1 29.6 Q39.0 46.6 24.0 37.7 Q9.0 46.6 12.9 29.6 Q-0.3 18.1 17.1 16.5 Z" fill="#EEF000"/><circle cx="19" cy="24" r="3.8" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="24" r="3.8" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.8 24 H25.2" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 31 Q24 34 27.5 31" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 10 Q24 4 31 10 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-mom" viewBox="0 0 48 48"><path d="M16.1 17.5 Q23.0 1.5 29.9 17.5 Q47.3 19.1 34.1 30.6 Q38.0 47.6 23.0 38.7 Q8.0 47.6 11.9 30.6 Q-1.3 19.1 16.1 17.5 Z" fill="#EEF000"/><path d="M16.5 25 q2.2 -2.2 4.4 0 M25.5 25 q2.2 -2.2 4.4 0" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 30.5 Q23 34 26.5 30.5" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 17 C31 12.5 32.5 5.5 38 9 C43.5 5.5 45 12.5 38 17 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-friends" viewBox="0 0 48 48"><path d="M9.4 23.6 Q12.0 12.3 18.4 22.0 Q30.0 21.0 22.7 30.1 Q27.2 40.8 16.4 36.7 Q7.5 44.3 8.1 32.7 Q-1.8 26.6 9.4 23.6 Z" fill="#EEF000"/><path d="M29.8 14.9 Q36.5 5.4 38.8 16.8 Q49.9 20.2 39.8 25.9 Q39.9 37.5 31.4 29.6 Q20.4 33.4 25.2 22.8 Q18.3 13.5 29.8 14.9 Z" fill="#EEF000"/><circle cx="11.6" cy="27.9" r="1.1" fill="#1C1633"/><circle cx="18.4" cy="27.9" r="1.1" fill="#1C1633"/><path d="M12.0 31.2 Q15.0 34.2 18.0 31.2" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29.6" cy="20.9" r="1.1" fill="#1C1633"/><circle cx="36.4" cy="20.9" r="1.1" fill="#1C1633"/><path d="M30.0 24.2 Q33.0 27.2 36.0 24.2" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 40 C19 37.5 19.5 35 22 36 C24.5 35 25 37.5 22 40 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-other" viewBox="0 0 48 48"><path d="M15.0 20.8 Q21.0 6.9 27.0 20.8 Q42.0 22.2 30.6 32.1 Q34.0 46.9 21.0 39.1 Q8.0 46.9 11.4 32.1 Q-0.0 22.2 15.0 20.8 Z" fill="#EEF000"/><circle cx="16.9" cy="27.6" r="1.4" fill="#1C1633"/><circle cx="25.1" cy="27.6" r="1.4" fill="#1C1633"/><path d="M17.4 31.7 Q21.0 35.3 24.6 31.7" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="11" r="8" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M34.5 9 a2.6 2.6 0 1 1 3.8 2.3 C37.3 11.8 37 12.5 37 13.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="37" cy="16.3" r="1.3" fill="#FFFFFF"/></symbol><symbol id="i-thought" viewBox="0 0 48 48"><path d="M32.3 30.0 Q36.0 21.4 39.7 30.0 Q48.9 30.8 41.9 36.9 Q44.0 46.0 36.0 41.2 Q28.0 46.0 30.1 36.9 Q23.1 30.8 32.3 30.0 Z" fill="#EEF000"/><path d="M14 31 a7 7 0 0 1 -2 -14 a10 10 0 0 1 18 -4 a7.5 7.5 0 0 1 9 10 a6.5 6.5 0 0 1 -4 8 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="37" r="2.6" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="42" r="1.6" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="22" r="2" fill="#2F5BFF"/><circle cx="25.5" cy="22" r="2" fill="#2F5BFF"/><circle cx="32" cy="22" r="2" fill="#2F5BFF"/></symbol><symbol id="i-mail" viewBox="0 0 48 48"><path d="M33.9 4.3 Q38.0 -5.3 42.1 4.3 Q52.6 5.3 44.7 12.2 Q47.0 22.4 38.0 17.0 Q29.0 22.4 31.3 12.2 Q23.4 5.3 33.9 4.3 Z" fill="#EEF000"/><rect x="8" y="14" width="32" height="23" rx="3" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 16 L24 28 L40 16" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-call" viewBox="0 0 48 48"><path d="M27.4 10.7 Q32.0 0.0 36.6 10.7 Q48.2 11.7 39.4 19.4 Q42.0 30.8 32.0 24.8 Q22.0 30.8 24.6 19.4 Q15.8 11.7 27.4 10.7 Z" fill="#EEF000"/><path d="M14 8 H19 L22 16 L18.5 19 C20.5 23.5 24.5 27.5 29 29.5 L32 26 L40 29 V34 a4 4 0 0 1 -4 4 C22 37 11 26 10 12 a4 4 0 0 1 4 -4 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 7 a11 11 0 0 1 11 11 M30 13 a5 5 0 0 1 5 5" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-book" viewBox="0 0 48 48"><path d="M19.0 7.1 Q24.0 -4.7 29.0 7.1 Q41.8 8.2 32.2 16.7 Q35.0 29.1 24.0 22.6 Q13.0 29.1 15.8 16.7 Q6.2 8.2 19.0 7.1 Z" fill="#EEF000"/><path d="M24 15 C19 11 12 11 6 13 V39 C12 37 19 37 24 41 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 15 C29 11 36 11 42 13 V39 C36 37 29 37 24 41 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 20 C32 19 35 19 37 20 M29 26 C32 25 35 25 37 26" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cake" viewBox="0 0 48 48"><path d="M10.9 7.3 Q15.0 -2.3 19.1 7.3 Q29.6 8.3 21.7 15.2 Q24.0 25.4 15.0 20.0 Q6.0 25.4 8.3 15.2 Q0.4 8.3 10.9 7.3 Z" fill="#EEF000"/><path d="M24 9 V15" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 3 C26.5 5 26.5 7.5 24 8.5 C21.5 7.5 21.5 5 24 3 Z" fill="#EEF000" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="25" width="32" height="15" rx="3" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="15" width="24" height="10" rx="3" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 30 q4 3 8 0 q4 3 8 0 q4 3 8 0 q4 3 8 0" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-camera" viewBox="0 0 48 48"><path d="M33.3 8.0 Q37.0 -0.6 40.7 8.0 Q49.9 8.8 42.9 14.9 Q45.0 24.0 37.0 19.2 Q29.0 24.0 31.1 14.9 Q24.1 8.8 33.3 8.0 Z" fill="#EEF000"/><path d="M17 15 L20 9 H28 L31 15 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="15" width="36" height="25" rx="5" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="27.5" r="7.5" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="27.5" r="2.6" fill="#FFFFFF"/><circle cx="36" cy="20.5" r="1.7" fill="#1C1633"/></symbol><symbol id="i-globe" viewBox="0 0 48 48"><path d="M33.9 32.3 Q38.0 22.7 42.1 32.3 Q52.6 33.3 44.7 40.2 Q47.0 50.4 38.0 45.0 Q29.0 50.4 31.3 40.2 Q23.4 33.3 33.9 32.3 Z" fill="#EEF000"/><circle cx="25" cy="25" r="15" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="25" cy="25" rx="6.5" ry="15" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 25 H40 M12.5 17 H37.5 M12.5 33 H37.5" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-share" viewBox="0 0 48 48"><path d="M31.9 27.3 Q36.0 17.7 40.1 27.3 Q50.6 28.3 42.7 35.2 Q45.0 45.4 36.0 40.0 Q27.0 45.4 29.3 35.2 Q21.4 28.3 31.9 27.3 Z" fill="#EEF000"/><path d="M17 18 H13 a2 2 0 0 0 -2 2 V39 a2 2 0 0 0 2 2 H35 a2 2 0 0 0 2 -2 V20 a2 2 0 0 0 -2 -2 H31" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 30 V6 M17 13 L24 6 L31 13" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-link" viewBox="0 0 48 48"><path d="M19.0 17.1 Q24.0 5.3 29.0 17.1 Q41.8 18.2 32.2 26.7 Q35.0 39.1 24.0 32.6 Q13.0 39.1 15.8 26.7 Q6.2 18.2 19.0 17.1 Z" fill="#EEF000"/><rect x="20" y="12.5" width="20" height="11" rx="5.5" transform="rotate(-45 30 18)" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="24.5" width="20" height="11" rx="5.5" transform="rotate(-45 18 30)" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-image" viewBox="0 0 48 48"><path d="M32.3 7.0 Q36.0 -1.6 39.7 7.0 Q48.9 7.8 41.9 13.9 Q44.0 23.0 36.0 18.2 Q28.0 23.0 30.1 13.9 Q23.1 7.8 32.3 7.0 Z" fill="#EEF000"/><rect x="6" y="10" width="36" height="29" rx="4" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 37 L18 24 L26 32 L31 27 L41 37 Z" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="19" r="3.2" fill="#EEF000" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-check" viewBox="0 0 48 48"><path d="M6.9 5.3 Q11.0 -4.3 15.1 5.3 Q25.6 6.3 17.7 13.2 Q20.0 23.4 11.0 18.0 Q2.0 23.4 4.3 13.2 Q-3.6 6.3 6.9 5.3 Z" fill="#EEF000"/><circle cx="26" cy="26" r="14" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 26.5 L24 31.5 L33 21" stroke="#FFFFFF" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-send" viewBox="0 0 48 48"><path d="M8.9 28.3 Q13.0 18.7 17.1 28.3 Q27.6 29.3 19.7 36.2 Q22.0 46.4 13.0 41.0 Q4.0 46.4 6.3 36.2 Q-1.6 29.3 8.9 28.3 Z" fill="#EEF000"/><path d="M5 22 L43 7 L33 41 L22 29 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 29 L24 39 L29 34" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 29 L43 7" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-eye" viewBox="0 0 48 48"><path d="M34.3 7.0 Q38.0 -1.6 41.7 7.0 Q50.9 7.8 43.9 13.9 Q46.0 23.0 38.0 18.2 Q30.0 23.0 32.1 13.9 Q25.1 7.8 34.3 7.0 Z" fill="#EEF000"/><path d="M4 25 C10 15 17 12 24 12 C31 12 38 15 44 25 C38 35 31 38 24 38 C17 38 10 35 4 25 Z" fill="none" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="25" r="7.5" fill="#2F5BFF" stroke="#1C1633" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="25" r="2.7" fill="#1C1633"/><circle cx="26.5" cy="22.5" r="1.2" fill="#FFFFFF"/></symbol></svg>
 
 
@@ -997,10 +1208,10 @@
 
     <!-- Мобильді таб-бар: әр батырма жеке бетті ашады -->
     <div class="u-tabbar tb4" aria-label="Мобильді мәзір">
-        <a href="#body" data-pg="home"><img class="tbi" src="img/stk/tab-home.webp" alt="">Басты</a>
-        <a href="#learn" data-pg="learn"><img class="tbi" src="img/stk/tab-read.webp" alt="">Оқу</a>
-        <a href="#write" data-pg="write"><img class="tbi" src="img/stk/tab-write.webp" alt="">Жазу</a>
-        <a href="#subscribe" data-pg="subscribe"><img class="tbi" src="img/stk/tab-sub.webp" alt="">Жазылу</a>
+        <a href="#body" data-pg="home"><svg class="tbi" aria-hidden="true"><use href="#v-home"/></svg>Басты</a>
+        <a href="#learn" data-pg="learn"><svg class="tbi" aria-hidden="true"><use href="#v-book"/></svg>Оқу</a>
+        <a href="#write" data-pg="write"><svg class="tbi" aria-hidden="true"><use href="#v-pen"/></svg>Жазу</a>
+        <a href="#subscribe" data-pg="subscribe"><svg class="tbi" aria-hidden="true"><use href="#v-paper"/></svg>Жазылу</a>
     </div>
 
     <!-- Ішкі беттің басы: бөлім ішіндегі ауыстырғыштар (JS толтырады) -->
@@ -1009,23 +1220,34 @@
     <!-- ============ БАСТЫ: Балақай және төрт үлкен есік ============ -->
     <header class="u-hero hub">
         <div class="hub-wrap">
-            <div class="hb-hello">
-                <div class="hb-say"><b>Сәлем! Мен Балақаймын</b><span>Бүгін не істейміз, ә?</span></div>
+            <div class="v-home"><div class="v-left">
+            <div class="v-hero">
+                <span class="v-date" id="vDate">«Ұлан» газеті</span>
+                <h1>Сәлем,<br><span>досым!</span></h1>
+                <p>Бүгін не істейміз, ә?</p>
                 <img src="balaqai.png" alt="Балақай қол бұлғап тұр" fetchpriority="high">
             </div>
-            <a href="#write" class="hb-live gl" id="hbLive"><span class="hb-dot"></span><p>Қазір <b id="liveCount">24</b> досың хат жазуда</p></a>
-            <div class="hb-tiles four">
-                <a href="#learn" class="hb-tile gl c-sky"><img src="img/stk/read-glasses.webp" alt=""><span><b>Оқы</b><small>жаңалық, хат, сабақ</small></span></a>
-                <a href="#write" class="hb-tile gl c-pink"><img src="img/stk/big-pen.webp" alt=""><span><b>Жаз</b><small>мақала, сыр, хат</small></span></a>
-                <a href="#subscribe" class="hb-tile gl c-yel"><img src="img/stk/news-joy.webp" alt=""><span><b>Жазыл</b><small>газет үйіңе келеді</small></span></a>
-                <button type="button" onclick="openUlantChat()" class="hb-tile gl c-lav"><img src="img/stk/question.webp" alt=""><span><b>Ұлантайдан сұра</b><small>жазуға көмектеседі</small></span></button>
+            <div class="v-stats">
+                <div><b class="c1">1930</b><small>жылдан бері</small></div>
+                <div><b class="c2" id="certCountHome">300+</b><small>сертификат</small></div>
+                <div><b class="c3">4</b><small>жазу жолы</small></div>
             </div>
-            <div class="hb-mini">
-                <a href="#editorial-team" class="gl"><img src="img/stk/editorial.webp" alt="" class="wide">Редакция</a>
-                <a href="#best-reporter" class="gl"><img src="img/stk/trophy.webp" alt="">Үздік тілші</a>
-                <a href="#about" class="gl"><img src="img/stk/clock.webp" alt="">Тарихы</a>
-                <a href="#safety" class="gl"><img src="img/stk/shield.webp" alt="">Қауіпсіз</a>
+            </div><div class="v-right">
+            <a href="#write" class="v-live" id="hbLive"><span class="dot"></span>Қазір <b id="liveCount">24</b> досың хат жазуда<em>Қосыл</em></a>
+            <h2 class="v-h">Не істейміз?</h2>
+            <div class="v-tiles">
+                <a href="#learn" class="v-tile t-blue"><span class="gi" aria-hidden="true"><svg><use href="#v-book"/></svg></span><b>Оқы</b><small>жаңалық, хат, сабақ</small></a>
+                <a href="#write" class="v-tile t-pink"><span class="gi" aria-hidden="true"><svg><use href="#v-pen"/></svg></span><b>Жаз</b><small>мақала, сыр, хат</small></a>
+                <a href="#subscribe" class="v-tile t-orange"><span class="gi" aria-hidden="true"><svg><use href="#v-truck"/></svg></span><b>Жазыл</b><small>газет үйіңе келеді</small></a>
+                <button type="button" onclick="openUlantChat()" class="v-tile t-pur"><span class="gi" aria-hidden="true"><svg><use href="#v-spark"/></svg></span><b>Ұлантайдан сұра</b><small>жазуға көмектеседі</small></button>
             </div>
+            <div class="v-grid" style="margin-top:10px">
+                <a href="#editorial-team" class="v-cell"><span class="v-ic g-green" aria-hidden="true"><svg><use href="#v-users"/></svg></span>Редакция</a>
+                <a href="#best-reporter" class="v-cell"><span class="v-ic g-yel" aria-hidden="true"><svg><use href="#v-star"/></svg></span>Үздік тілші</a>
+                <a href="#about" class="v-cell"><span class="v-ic g-teal" aria-hidden="true"><svg><use href="#v-clock"/></svg></span>Тарихы</a>
+                <a href="#safety" class="v-cell"><span class="v-ic g-green" aria-hidden="true"><svg><use href="#v-shield"/></svg></span>Қауіпсіз</a>
+            </div>
+            </div></div>
         </div>
     </header>
 
@@ -1034,14 +1256,15 @@
         <div class="hub-wrap">
             <h1 class="hb-title">Оқу</h1>
             <p class="hb-sub">Не оқығың келеді? Таңда</p>
-            <div class="hb-tiles three">
-                <a href="#news" class="hb-tile gl c-sky"><img src="img/stk/news-coffee.webp" alt=""><span><b>Жаңалықтар</b><small>мектептерден</small></span></a>
-                <a href="#heart" class="hb-tile gl c-lav"><img src="img/stk/envelope.webp" alt=""><span><b>Ай хаттары</b><small>айдың ең жылы хаттары</small></span></a>
-                <a href="#school" class="hb-tile gl c-yel"><img src="img/stk/reporter-mic.webp" alt=""><span><b>Медиа мектеп</b><small>тілші болып көр</small></span></a>
-                <a href="#certificate" class="hb-tile gl c-peach"><img src="img/stk/medal.webp" alt=""><span><b>Сертификат</b><small>өз атыңмен ал</small></span></a>
-                <a href="#best-reporter" class="hb-tile gl c-mint"><img src="img/stk/star.webp" alt=""><span><b>Үздік тілші</b><small>айдың жұлдызы</small></span></a>
-                <a href="#about" class="hb-tile gl c-pink"><img src="img/stk/map.webp" alt=""><span><b>«Ұлан» тарихы</b><small>1930 жылдан бері</small></span></a>
-                <a href="#editorial-team" class="hb-tile gl wide"><img src="img/stk/editorial.webp" alt=""><span><b>Редакция</b><small>газетті кімдер жасайтынын біл</small></span></a>
+            <div class="v-grid big">
+                <a href="#news" class="v-cell"><span class="v-ic g-blue" aria-hidden="true"><svg><use href="#v-paper"/></svg></span><span>Жаңалықтар<small>мектептерден</small></span></a>
+                <a href="#heart" class="v-cell"><span class="v-ic g-pink" aria-hidden="true"><svg><use href="#v-heart"/></svg></span><span>Ай хаттары<small>айдың жылы хаттары</small></span></a>
+                <a href="#school" class="v-cell"><span class="v-ic g-ind" aria-hidden="true"><svg><use href="#v-cap"/></svg></span><span>Медиа мектеп<small>тілші болып көр</small></span></a>
+                <a href="#certificate" class="v-cell"><span class="v-ic g-orange" aria-hidden="true"><svg><use href="#v-medal"/></svg></span><span>Сертификат<small>өз атыңмен ал</small></span></a>
+                <a href="#best-reporter" class="v-cell"><span class="v-ic g-yel" aria-hidden="true"><svg><use href="#v-star"/></svg></span><span>Үздік тілші<small>айдың жұлдызы</small></span></a>
+                <a href="#about" class="v-cell"><span class="v-ic g-teal" aria-hidden="true"><svg><use href="#v-clock"/></svg></span><span>«Ұлан» тарихы<small>1930 жылдан бері</small></span></a>
+                <a href="#editorial-team" class="v-cell"><span class="v-ic g-green" aria-hidden="true"><svg><use href="#v-users"/></svg></span><span>Редакция<small>газетті кім жасайды</small></span></a>
+                <a href="#safety" class="v-cell"><span class="v-ic g-pur" aria-hidden="true"><svg><use href="#v-shield"/></svg></span><span>Қауіпсіздік<small>мұнда сені қорғаймыз</small></span></a>
             </div>
         </div>
     </section>
@@ -1050,25 +1273,28 @@
     <section id="write" class="hub">
         <div class="hub-wrap">
             <h1 class="hb-title">Жазу</h1>
-            <button type="button" class="hb-help" onclick="openUlantChat()"><img src="img/stk/idea.webp" alt=""><span class="gl">Ойыңда бірдеңе жүр ме? Таңда, бірге жазайық! Көмек керек болса, мені бас</span></button>
-            <div class="hb-tiles two">
-                <a href="#write-article" class="hb-tile gl c-pink"><img src="img/stk/writing.webp" alt=""><span><b>Мақала жаз</b><small>газетке шығады, астында өз атың тұрады</small></span></a>
-                <button type="button" onclick="scOpen()" class="hb-tile gl c-sky"><img src="img/stk/newspaper.webp" alt=""><span><b>Мектебімнің жаңалығы</b><small>70 сөз бен бір сурет</small></span></button>
-                <a href="#anonymous-zone" class="hb-tile gl c-lav"><img src="img/stk/diary-lock.webp" alt=""><span><b>«Ержеттім... Бойжеттім...»</b><small>есімсіз сыр айт</small></span></a>
-                <a href="#heart-write" class="hb-tile gl c-yel"><img src="img/stk/mailbox.webp" alt=""><span><b>Жүректен жүрекке</b><small>есім жазбай хат жібер</small></span></a>
+            <p class="hb-sub">Ойыңда бірдеңе жүр ме? Таңда</p>
+            <div class="v-cards">
+                <a href="#write-article" class="v-card k-pink"><span class="arr" aria-hidden="true"><svg><use href="#v-arrow"/></svg></span><span class="v-ic lg g-pink" aria-hidden="true"><svg><use href="#v-pen"/></svg></span><b>Мақала жаз</b><small>газетке шығады, астында өз атың тұрады</small></a>
+                <button type="button" onclick="scOpen()" class="v-card k-blue"><span class="arr" aria-hidden="true"><svg><use href="#v-arrow"/></svg></span><span class="v-ic lg g-blue" aria-hidden="true"><svg><use href="#v-paper"/></svg></span><b>Мектебімнің жаңалығы</b><small>70 сөз бен бір сурет</small></button>
+                <a href="#anonymous-zone" class="v-card k-ind"><span class="arr" aria-hidden="true"><svg><use href="#v-arrow"/></svg></span><span class="v-ic lg g-ind" aria-hidden="true"><svg><use href="#v-lock"/></svg></span><b>«Ержеттім... Бойжеттім...»</b><small>есімсіз сыр айт</small></a>
+                <a href="#heart-write" class="v-card k-orange"><span class="arr" aria-hidden="true"><svg><use href="#v-arrow"/></svg></span><span class="v-ic lg g-orange" aria-hidden="true"><svg><use href="#v-mail"/></svg></span><b>Жүректен жүрекке</b><small>есім жазбай хат жібер</small></a>
             </div>
-            <a href="#safety" class="hb-safe gl"><img src="img/stk/shield.webp" alt=""><span><b>Атыңды ешкім көрмейді</b><small>Сыр мен хатқа есім жазбайсың. Әр жазбаны алдымен редакция оқиды</small></span></a>
+            <div class="v-pair">
+            <button type="button" class="v-row" onclick="openUlantChat()"><span class="v-ic g-pur" aria-hidden="true"><svg><use href="#v-spark"/></svg></span><span><b>Көмек керек пе?</b><small>Ұлантаймен бірге жазайық</small></span><svg class="v-chev" aria-hidden="true"><use href="#v-chev"/></svg></button>
+            <a href="#safety" class="v-row safe"><span class="v-ic g-green" aria-hidden="true"><svg><use href="#v-shield"/></svg></span><span><b>Атыңды ешкім көрмейді</b><small>Сыр мен хатқа есім жазбайсың. Әр жазбаны алдымен редакция оқиды</small></span></a>
+            </div>
         </div>
     </section>
 
     <!-- ============ ҚАУІПСІЗДІК ============ -->
     <section id="safety" class="hub">
         <div class="hub-wrap">
-            <div class="hb-safehead"><img src="img/stk/shield.webp" alt=""><div><h1 class="hb-title">Мұнда қауіпсіз</h1><p class="hb-sub">Сен жазған әр сөзге біз жауаптымыз</p></div></div>
-            <div class="hb-list">
-                <div class="gl"><img src="img/stk/newspaper.webp" alt=""><p><b>Әр жазбаны алдымен редакция оқиды.</b> Тексерілмеген мақала да, хат та сайтқа шықпайды.</p></div>
-                <div class="gl"><img src="img/stk/diary-lock.webp" alt=""><p><b>Сыр мен хатқа есім жазбайсың.</b> Кері байланыс қалдырсаң, оны тек редакция көреді. Оқырман сенің кім екеніңді білмейді.</p></div>
-                <div class="gl"><img src="img/stk/phone.webp" alt=""><p><b>Қиын жағдайда жалғыз қалма.</b> Балалардың тегін сенім телефонына хабарлас, <a href="tel:111">111</a>.</p></div>
+            <div class="hb-safehead"><span class="v-ic lg g-green" aria-hidden="true"><svg><use href="#v-shield"/></svg></span><div><h1 class="hb-title">Мұнда қауіпсіз</h1><p class="hb-sub">Сен жазған әр сөзге біз жауаптымыз</p></div></div>
+            <div class="v-safe">
+                <div><span class="v-ic g-blue" aria-hidden="true"><svg><use href="#v-paper"/></svg></span><p><b>Әр жазбаны алдымен редакция оқиды.</b> Тексерілмеген мақала да, хат та сайтқа шықпайды.</p></div>
+                <div><span class="v-ic g-ind" aria-hidden="true"><svg><use href="#v-lock"/></svg></span><p><b>Сыр мен хатқа есім жазбайсың.</b> Кері байланыс қалдырсаң, оны тек редакция көреді. Оқырман сенің кім екеніңді білмейді.</p></div>
+                <div><span class="v-ic g-green" aria-hidden="true"><svg><use href="#v-phone"/></svg></span><p><b>Қиын жағдайда жалғыз қалма.</b> Балалардың тегін сенім телефонына хабарлас, <a href="tel:111">111</a>.</p></div>
             </div>
         </div>
     </section>
@@ -1472,17 +1698,26 @@
     <section id="subscribe" class="hub">
         <div class="hub-wrap">
             <h1 class="hb-title">Жазылу</h1>
-            <div class="hb-subhero"><b>«Ұлан» газетін үйіңе жеткізіп ал</b><img src="img/stk/tab-sub.webp" alt=""></div>
-            <div class="hb-tiles four">
-                <a href="https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR" target="_blank" rel="noopener" class="hb-tile gl c-yel"><img src="kaspi_logo.png" alt="Kaspi.kz" class="kaspi"><span><b>Kaspi арқылы жазылу</b><small>жазылым бірден ресімделеді</small></span></a>
-                <button type="button" onclick="shareKaspi()" class="hb-tile gl c-mint"><img src="img/stk/phone-heart.webp" alt=""><span><b>Ата-анаға жібер</b><small>WhatsApp не басқа мессенджер</small></span></button>
-                <a href="https://ulan.kazgazeta.kz/subscribe" target="_blank" rel="noopener" class="hb-tile gl c-sky"><img src="img/stk/laptop.webp" alt=""><span><b>PDF газет</b><small>телефоннан оқы</small></span></a>
-                <a href="#editorial-team" class="hb-tile gl c-lav"><img src="img/stk/phone.webp" alt=""><span><b>Байланыс</b><small>сұрағың болса жаз</small></span></a>
+            <div class="v-subwrap"><div class="v-subl">
+            <div class="v-sub">
+                <b>«Ұлан» апта сайын үйіңе келеді</b>
+                <small>Мақалаң шықса, өз атыңды қағаздан оқисың</small>
+                <span class="kb"><img src="kaspi_logo.png" alt="">бір минутта</span>
+                <div class="v-np a" aria-hidden="true"><em>ҰЛАН</em><i></i><i></i><i class="s"></i></div>
+                <div class="v-np b" aria-hidden="true"><em>ҰЛАН</em><div class="ph"></div><i></i><i></i><i class="s"></i></div>
             </div>
-            <div class="hb-perks">
-                <div class="gl"><img src="img/stk/bike.webp" alt="">Қағаз газетті үйіңе әкеліп береді</div>
-                <div class="gl"><img src="img/stk/newspaper.webp" alt="">Мақалаң шықса, оны қағаз газеттен оқисың</div>
+            <div class="v-btns">
+                <a href="https://kaspi.kz/pay/KAZAKHGAZETTERI?9446=3&started_from=QR" target="_blank" rel="noopener" class="v-btn dark"><img src="kaspi_logo.png" alt="Kaspi.kz">Kaspi арқылы жазылу</a>
+                <button type="button" onclick="shareKaspi()" class="v-btn light"><svg aria-hidden="true"><use href="#v-share"/></svg>Ата-анаға жіберу</button>
             </div>
+            </div><div class="v-subr">
+            <h2 class="v-h">Жазылсаң</h2>
+            <div class="v-perks">
+                <span><span class="v-ic g-orange" aria-hidden="true"><svg><use href="#v-truck"/></svg></span>Газет үйге келеді</span>
+                <span><span class="v-ic g-pink" aria-hidden="true"><svg><use href="#v-star"/></svg></span>Мақалаң қағазға шығады</span>
+            </div>
+            <a href="https://ulan.kazgazeta.kz/subscribe" target="_blank" rel="noopener" class="v-row" style="margin-top:14px"><span class="v-ic g-blue" aria-hidden="true"><svg><use href="#v-paper"/></svg></span><span><b>PDF газет</b><small>телефоннан оқы</small></span><svg class="v-chev" aria-hidden="true"><use href="#v-chev"/></svg></a>
+            <a href="#editorial-team" class="v-row"><span class="v-ic g-green" aria-hidden="true"><svg><use href="#v-phone"/></svg></span><span><b>Байланыс</b><small>сұрағың болса жаз</small></span><svg class="v-chev" aria-hidden="true"><use href="#v-chev"/></svg></a>
             <div class="hb-qr gl">
                 <div class="u-qr">
 <svg viewBox="0 0 37 37" class="w-full h-full"><path class="qrline" stroke="#1c1633" d="M2 2.5h7m2 0h3m1 0h4m1 0h1m1 0h2m1 0h2m1 0h7m-33 1h1m5 0h1m2 0h1m3 0h5m2 0h1m5 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m2 0h5m1 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h4m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m4 0h1m3 0h3m1 0h1m-24 1h1m1 0h5m2 0h2m1 0h1m1 0h2m3 0h1m2 0h1m1 0h1m1 0h5m-27 1h1m2 0h3m5 0h2m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m-30 1h4m1 0h1m1 0h1m1 0h2m3 0h4m1 0h3m1 0h2m2 0h1m1 0h2m-32 1h2m1 0h2m3 0h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h3m-31 1h1m2 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m-31 1h1m1 0h2m4 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h5m1 0h4m-33 1h1m2 0h1m2 0h5m4 0h1m2 0h1m6 0h2m2 0h3m-28 1h2m5 0h4m5 0h11m-30 1h1m2 0h4m2 0h2m1 0h3m4 0h1m1 0h1m2 0h1m1 0h4m1 0h1m-29 1h2m3 0h1m1 0h2m1 0h4m1 0h5m2 0h2m1 0h3m-32 1h4m1 0h5m1 0h1m3 0h1m1 0h1m2 0h2m3 0h1m1 0h2m1 0h2m-30 1h4m3 0h1m3 0h1m1 0h1m5 0h4m2 0h4m-27 1h3m1 0h2m2 0h2m2 0h2m4 0h1m5 0h2m1 0h1m-32 1h4m3 0h1m3 0h3m1 0h6m1 0h6m2 0h1m1 0h1m-33 1h1m3 0h1m1 0h2m1 0h1m5 0h4m1 0h1m5 0h1m1 0h1m2 0h1m-32 1h1m2 0h1m3 0h1m2 0h6m2 0h1m1 0h2m3 0h2m1 0h5m-33 1h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h2m7 0h6m1 0h1m1 0h1m-25 1h2m2 0h1m2 0h7m1 0h2m3 0h1m1 0h2m-32 1h7m2 0h1m1 0h2m2 0h2m6 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m2 0h1m1 0h1m7 0h1m1 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h6m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m2 0h2m1 0h4m2 0h1m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h2m-31 1h1m5 0h1m2 0h5m1 0h2m3 0h4m1 0h1m2 0h1m1 0h1m-31 1h7m1 0h1m1 0h1m1 0h1m7 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1"/></svg>
@@ -1490,6 +1725,7 @@
                 <p><b>Компьютерден отырсың ба?</b> Kaspi.kz қолданбасының камерасымен осы кодты сканерле де, «Ұлан» газетін таңда.</p>
             </div>
             <p class="hb-hint">Төлем Kaspi.kz ресми бетінде өтеді</p>
+            </div></div>
         </div>
     </section>
 
@@ -1729,7 +1965,7 @@
     <div id="shareSheet" class="u-modal-bg fixed inset-0 hidden" style="z-index:75" onclick="if(event.target===this)closeShare()">
         <div class="u-sheet u-install-sheet">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-                <img src="img/stk/phone-heart.webp" alt="" style="width:56px;height:56px;object-fit:contain">
+                <span class="v-ic lg g-pink" aria-hidden="true"><svg><use href="#v-heart"/></svg></span>
                 <div style="flex-grow:1"><h3 class="u-h3">Ата-анаңа жібер</h3><p class="u-muted" style="font-size:13px;font-weight:700">Kaspi сілтемесі хатпен бірге барады</p></div>
                 <button onclick="closeShare()" class="u-x">✕</button>
             </div>
@@ -2325,6 +2561,8 @@
         function applyPublicStats() {
             const cc = document.getElementById('certCountPublic');
             if (cc) cc.textContent = publicStats.certCount || 0;
+            const ch = document.getElementById('certCountHome');
+            if (ch && publicStats.certCount) ch.textContent = publicStats.certCount;
             // Жаңалық карточкаларындағы 👁 сандарын жаңарту
             if (Array.isArray(allNews) && allNews.length) renderNews(allNews);
         }
@@ -3946,6 +4184,15 @@
             document.getElementById('installBanner').classList.add('hidden');
         });
         maybeShowInstallBanner();
+
+        // Басты бетте бүгінгі күн
+        (function () {
+            const el = document.getElementById('vDate');
+            if (!el) return;
+            const M = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+            const d = new Date();
+            el.textContent = d.getDate() + ' ' + M[d.getMonth()] + ', ' + d.getFullYear();
+        })();
 
         // «Қазір N досың хат жазуда». Сан 1 мен 73 аралығында 20-30 секунд сайын ауысады
         (function () {

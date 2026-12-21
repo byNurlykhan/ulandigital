@@ -1,7 +1,7 @@
 // «Ұлан digital» – қосымша (PWA) ретінде жұмыс істеуге арналған Service Worker.
 // Беттің өзі әрқашан желіден алынады (жаңа нұсқа бірден көрінеді),
 // желі болмаса – соңғы сақталған нұсқасы ашылады.
-const CACHE = 'ulan-v6';
+const CACHE = 'ulan-v7';
 const SHELL = [
   '/',
   '/balaqai.png',
@@ -10,11 +10,7 @@ const SHELL = [
   '/kaspi_logo.png',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
-  '/manifest.webmanifest',
-  '/img/stk/tab-home.webp',
-  '/img/stk/tab-read.webp',
-  '/img/stk/tab-write.webp',
-  '/img/stk/tab-sub.webp'
+  '/manifest.webmanifest'
 ];
 
 self.addEventListener('install', (e) => {
