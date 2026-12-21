@@ -1767,6 +1767,26 @@
             .jh-foot > span:not(.jh-from):not(.jh-star) { display: none; }
             .jh-from { display: inline; font-weight: 800; font-size: 13px; color: color-mix(in srgb, var(--k) 70%, #1C1633); margin-right: auto; }
         }
+
+        /* v11 компьютер: ретсіз орындарды түзету */
+        @media (min-width: 900px) {
+            body:not(.paged) #anonymous-zone > .u-wrap { background: linear-gradient(180deg,#2A1E5C 0%,#5233B8 250px,#FFFDF9 250px) !important; }
+            body:not(.paged) #anonymous-zone .u-head h2, body:not(.paged) #anonymous-zone .u-head p { color: #fff !important; }
+            #school .u-rules { grid-template-columns: 1fr !important; gap: 12px; max-width: 860px; }
+            #school .u-rule:not(.ms-done) { display: grid; grid-template-columns: 56px 1fr; column-gap: 18px; row-gap: 4px; align-items: start; padding: 20px 24px; }
+            #school .u-rule:not(.ms-done) .top { grid-row: 1 / span 2; display: block; margin: 0; }
+            #school .u-rule:not(.ms-done) .top .num { display: none; }
+            #school .u-rule:not(.ms-done) .u-tile { width: 56px; height: 56px; }
+            #school .u-rule:not(.ms-done) h3 { margin: 4px 0 0; font-size: 19px; }
+            #school .u-rule:not(.ms-done) p { margin: 0; }
+            #school .ms-done { max-width: 860px; }
+            #school .ms-next { max-width: 860px; margin-left: 0; margin-right: 0; width: 100%; }
+            #school .ms-bar { max-width: 860px; }
+            #subscribe .v-btns { display: flex; flex-direction: column; gap: 10px; }
+            #subscribe .v-btns > * { width: 100%; height: 56px; white-space: nowrap; justify-content: center; }
+            #subscribe .v-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+            #subscribe .v-perks > span { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 22px; background: #fff; line-height: 1.3; }
+        }
     </style>
 </head>
 <body class="antialiased overflow-x-hidden" id="body">
